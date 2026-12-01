@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.awt.Point;
 import java.util.Iterator;
 import necesse.engine.GameLog;
-import necesse.engine.GlobalData;
 import necesse.engine.journal.listeners.CraftedRecipeJournalChallengeListener;
 import necesse.engine.network.NetworkClient;
 import necesse.engine.network.Packet;
@@ -27,6 +26,7 @@ import necesse.level.maps.Level;
 import necesse.level.maps.LevelObject;
 import necesse.level.maps.levelData.settlementData.settler.romancePersonalities.PlayerRomanceManager;
 import opusliews.crafting.CraftingTime;
+import opusliews.crafting.ServerCraftTimer;
 import opusliews.progression.GuideProgressionSystem;
 import opusliews.forge.ForgeRequirementSystem;
 import opusliews.network.PacketCrudeAnvilOutput;
@@ -40,11 +40,9 @@ public class CrudeAnvilContainer extends CraftingStationContainer {
 	public final PointCustomAction setForge;
 	public final BooleanCustomAction setSelectingForge;
 
-	private boolean crafting;
+	private final ServerCraftTimer craftTimer;
 	private int craftingRecipeID = -1;
 	private int craftingRecipeHash;
-	private long craftingStartTime;
-	private long craftingDurationMs = CraftingTime.DEFAULT_TIME_MS;
 	private boolean selectingForge;
 
 	public CrudeAnvilContainer(NetworkClient client, int uniqueSeed, SettlementDataEvent settlement, LevelObject anvil, PacketReader reader) {
@@ -82,11 +80,14 @@ public class CrudeAnvilContainer extends CraftingStationContainer {
 		OUTPUT_SLOT = addSlot(new ExtractOnlyContainerSlot(outputInventory, 0));
 		addQuickTransferOption(slot -> slot != null && slot.getContainerIndex() == OUTPUT_SLOT, OUTPUT_SLOT, OUTPUT_SLOT, CLIENT_HOTBAR_START, CLIENT_HOTBAR_END);
 		addQuickTransferOption(slot -> slot != null && slot.getContainerIndex() == OUTPUT_SLOT, OUTPUT_SLOT, OUTPUT_SLOT, CLIENT_INVENTORY_START, CLIENT_INVENTORY_END);
+
+		// Registered last so the IDs of any actions above stay unchanged.
+		craftTimer = new ServerCraftTimer(this);
 	}
 
 	@Override
 	public int applyCraftingAction(int recipeID, int recipeHash, int craftAmount, boolean transferToInventory) {
-		if (crafting) return 0;
+		if (craftTimer.isActive()) return 0;
 
 		Recipe recipe = getRecipe(recipeID);
 		if (recipe == null) {
@@ -106,21 +107,21 @@ public class CrudeAnvilContainer extends CraftingStationContainer {
 			}
 		}
 
-		crafting = true;
+		// The client only predicts the result; the server owns the timer and syncs it back.
+		if (!client.isServer()) return 1;
+
 		craftingRecipeID = recipeID;
 		craftingRecipeHash = recipeHash;
-		craftingStartTime = System.currentTimeMillis();
-		craftingDurationMs = CraftingTime.get(recipe);
+		craftTimer.start(CraftingTime.get(recipe));
 		return 1;
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
-		if (!crafting || System.currentTimeMillis() - craftingStartTime < craftingDurationMs) return;
-		if (client.isServer()) completeCraftServer();
+		if (!client.isServer() || !craftTimer.isFinished()) return;
+		completeCraftServer();
 		cancelCraft();
-		if (client.isClient()) GlobalData.updateCraftable();
 	}
 
 	@Override
@@ -208,22 +209,26 @@ public class CrudeAnvilContainer extends CraftingStationContainer {
 	}
 
 	public float getCraftProgress() {
-		if (!crafting) return 0.0F;
-		if (craftingDurationMs <= 0L) return 1.0F;
-		return Math.min(1.0F, (float)(System.currentTimeMillis() - craftingStartTime) / (float)craftingDurationMs);
+		return craftTimer.getProgress();
 	}
 
+	public boolean isCrafting() {
+		return craftTimer.isActive();
+	}
+
+	/** Server: ends the current craft and tells the client. */
 	private void cancelCraft() {
-		crafting = false;
+		craftTimer.stop();
 		craftingRecipeID = -1;
 		craftingRecipeHash = 0;
-		craftingStartTime = 0L;
-		craftingDurationMs = CraftingTime.DEFAULT_TIME_MS;
 	}
 
 	@Override
 	public void onClose() {
-		cancelCraft();
+		// The client is leaving this container, so only clear local state.
+		craftTimer.reset();
+		craftingRecipeID = -1;
+		craftingRecipeHash = 0;
 		super.onClose();
 	}
 }

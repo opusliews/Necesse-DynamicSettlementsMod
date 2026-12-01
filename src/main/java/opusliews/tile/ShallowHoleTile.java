@@ -112,7 +112,8 @@ public class ShallowHoleTile extends DirtTile {
 			int tileX,
 			int tileY,
 			GameCamera camera,
-			TickManager tickManager
+			TickManager tickManager,
+			PlayerMob perspective
 	) {
 		super.addDrawables(
 				underLiquidList,
@@ -124,7 +125,8 @@ public class ShallowHoleTile extends DirtTile {
 				tileX,
 				tileY,
 				camera,
-				tickManager
+				tickManager,
+				perspective
 		);
 
 		int drawX = camera.getTileDrawX(tileX);

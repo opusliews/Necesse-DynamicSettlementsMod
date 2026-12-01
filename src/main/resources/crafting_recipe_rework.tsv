@@ -1,11 +1,10 @@
 #	Dynamic	Settlements	vanilla	recipe	ingredient	replacements
 #	resultItemID	techStringID	ingredientID:amount,ingredientID:amount
-agedchampionshield	fallenanvil	dsanyplank:1,leather:1,bioessence:1
 alchemytable	workstation	dsanyplank:8,healthpotion:2,anystone:10
 amethysthelmet	fallenanvil	amethystplate:2,leather:2,pearlescentdiamond:1,omnicrystal:1
 amethyststaff	demonicanvil	dsanyshaft:1,magicfocus:1,quartz:1,amethyst:1
 amethystsword	demonicanvil	amethystblade:1,dsanyshaft:1,amethyst:1
-ammobag	fallen	ammopouch:1,shadowessence:5,cryoessence:5,bioessence:5,primordialessence:5
+ammobag	fallen	ammopouch:1,slimeessence:5,bloodessence:5,spideressence:5,shadowessence:5
 ancestorsboots	tungstenanvil	ancientfossilplate:4,leather:2,wormcarapace:1
 ancestorshat	tungstenanvil	ancientfossilplate:2,leather:2,string:1,wormcarapace:1
 ancestorsrobe	tungstenanvil	ancientfossilpanel:4,string:1,wormcarapace:1
@@ -20,9 +19,9 @@ ancientfossilshovel	tungstenanvil	ancientfossilshovelhead:1,woodenshaft:1
 ancientrelics	tungstenworkstation	airvessel:1,templependant:1
 ancientruindoor	fallen	crystalstone:15,nail:8,hinge:2
 ancientruinwall	fallen	crystalstone:5
+ancientskeletonstaff	fallenanvil	skeletonstaff:1,ancientfossilbar:1,wormcarapace:1,primordialessence:1
 ancientstatue	demonic	demonicbar:4,quartz:4,voidshard:4
 andgate	demonic	copperbar:1,wire:5
-antiquerifle	fallenanvil	demonicplate:1,dsanyplate:1,dsanyplank:1,primordialessence:1
 apiary	demonic	anylog:20,ironbar:10,honey:5
 apiaryframe	demonic	anylog:5,wool:5
 arachnidchestplate	demonicanvil	leather:1,spiderchestplate:1,frostshard:1,cavespidergland:1
@@ -124,7 +123,7 @@ bonsaitree2	tungstencarpenter	clay:1,anysapling:1
 boulderstaff	demonicanvil	dsanyshaft:1,magicfocus:1,swampsludge:1,voidshard:1
 bouncingarrow	demonicanvil	stonearrow:25,halffish:1
 bouncingbullet	demonicanvil	metalcasing:1,groundfiremone:1,simplebullet:1,halffish:1
-bowofdualism	fallenanvil	primordialessence:1
+bowofunity	fallenanvil	bowofdualism:1,ancientfossilbar:1,wormcarapace:1,string:1,primordialessence:1
 brazier	tungstencarpenter	stone:1,torch:1
 brownbearcarpet	carpenter	leather:1
 bucket	workstation	ironbar:3
@@ -142,7 +141,6 @@ chefsspecial	tungstenanvil	rollingpin:1,butcherscleaver:1
 chieftainmap	demonic	mapfragment:4,runestone:4
 chromaticspellbook	tungstenanvil	bloodvolley:1,shadowbolt:1,swamptome:1
 claygauntlet	workstation	clay:25
-clockworkheart	fallen	primordialessence:20
 clothboots	ironanvil	clothpanel:2,string:2
 clothboots	workstation	clothpanel:2,string:2
 clothhat	ironanvil	clothpanel:2,string:1
@@ -164,14 +162,16 @@ coppershovel	ironanvil	coppershovelhead:1,woodenshaft:1
 copperspear	ironanvil	coppershaft:1,woodenshaft:1
 copperstreetlamp	carpenter	coppershaft:1,glass:1,string:1
 coppersword	ironanvil	copperblade:1,dsanyshaft:1
+corrupteddeepsandstonecolumn	fallencarpenter	deepsandstone:1
+corrupteddeepsnowstonecolumn	fallencarpenter	deepsnowstone:1
+corrupteddeepstonecolumn	fallencarpenter	deepstone:1
+corrupteddeepswampstonecolumn	fallencarpenter	deepswampstone:1
 countergate	demonic	ironbar:2,wire:10
 craftingguide	workstation	anylog:2,leather:5
 cronemap	tungstenworkstation	mapfragment:4,amber:8
-cryoblaster	fallenanvil	cryoessence:1
-cryoglaive	fallenanvil	dsanymetalshaft:1,woodenshaft:1,cryoessence:1
-cryoquake	fallenanvil	cryoessence:1
-cryospear	fallenanvil	dsanymetalshaft:1,woodenshaft:1,cryoessence:1
+cryocannon	fallenanvil	cryoblaster:1,glacialplate:1,glacialshard:1,cryoessence:1
 cryostaff	tungstenanvil	dsanyshaft:1,magicfocus:1,glacialshard:1
+cryostorm	fallenanvil	cryoquake:1,magicfocus:1,glacialshard:1,cryoessence:1
 cryowitchhat	tungstenanvil	glacialplate:2,leather:2,string:1,witchhat:1,icecrown:1
 cryowitchrobe	tungstenanvil	glacialpanel:4,string:1,witchrobe:1,glacialshard:1
 cryowitchshoes	tungstenanvil	glacialplate:4,leather:2,witchshoes:1,glacialshard:1
@@ -201,7 +201,6 @@ deadwooddresser	fallencarpenter	deadwoodplank:1,nail:4,hinge:2
 deadwoodfloor	tungstenworkstation	deadwoodlog:1
 deadwoodmodulartable	fallencarpenter	deadwoodplank:4,woodenshaft:4,nail:4
 deadwoodtoilet	fallencarpenter	deadwoodlog:1
-deathripper	fallenanvil	shadowessence:1
 decayingleaf	tungstenworkstation	myceliumbar:4,silk:8,bone:8
 decorativepot1	carpenter	clay:1
 decorativepot2	carpenter	clay:1
@@ -246,14 +245,9 @@ demonicshovel	demonicanvil	demonicshovelhead:1,woodenshaft:1
 demonicspear	demonicanvil	demonicshaft:1,woodenshaft:1
 demonicsword	demonicanvil	demonicblade:1,dsanyshaft:1
 demonicworkstationduo	demonic	workstationduo:1,demonicplate:4
-depthscatcher	fallenanvil	shadowessence:1
 desertcandlepedestal	carpenter	wax:1,string:1,honey:1
-diggingclaw	fallen	primordialessence:20
-dragonlance	fallenanvil	primordialessence:1
 dragonsouls	tungstenworkstation	ancientfossilbar:4,wormcarapace:4,bone:8
-dragonsrebound	fallenanvil	primordialessence:1
 dreamcatcher	workstation	anysapling:5,wool:5
-druidsgreatbow	fallenanvil	woodenshaft:1,string:1,bioessence:1
 dryadaxe	tungstenanvil	dryadaxehead:1,woodenshaft:1,amber:1
 dryadbanner	tungstencarpenter	clothpanel:1,woodenshaft:1,string:1,dryadsapling:1
 dryadbarrage	tungstenanvil	amber:1,dryadlog:1
@@ -292,7 +286,6 @@ dungeonmap	demonic	mapfragment:2
 duskdoor	fallen	duskwall:5,nail:8,hinge:2
 eggcellentbanner	carpenter	clothpanel:1,woodenshaft:1,string:1,egg:1
 eggnest	workstation	wheat:10
-elderlywand	fallenanvil	dsanyshaft:1,magicfocus:1,shadowessence:1
 emeraldmask	fallenanvil	emeraldplate:2,leather:2,pearlescentdiamond:1,omnicrystal:1
 emeraldstaff	tungstenanvil	dsanyshaft:1,magicfocus:1,myceliumore:1,lifequartz:1,emerald:1
 emeraldwand	tungstenanvil	dsanyshaft:1,magicfocus:1,emerald:1
@@ -314,7 +307,6 @@ firechalice	tungstencarpenter	stone:1,torch:1
 fireflyjarblue	tungstencarpenter	emptyglassdisplay:1,fireflyblue:1
 fireflyjargreen	carpenter	emptyglassdisplay:1,fireflygreen:1
 fireflyjaryellow	carpenter	emptyglassdisplay:1,fireflyyellow:1
-firestone	fallen	shadowessence:20
 fireworkdispenser	tungstenworkstation	ironbar:5,wire:10
 fishianbanner	tungstencarpenter	clothpanel:1,woodenshaft:1,string:1,glowcoral:1
 flowerpot	carpenter	clay:1
@@ -337,7 +329,6 @@ frostpickaxe	ironanvil	frostpickaxehead:1,woodenshaft:1,frostshard:1
 frostshovel	ironanvil	frostshovelhead:1,woodenshaft:1,frostshard:1
 frostspear	ironanvil	ironshaft:1,woodenshaft:1,frostshard:1
 froststaff	ironanvil	dsanyshaft:1,magicfocus:1,frostshard:1,batwing:1
-froststone	fallen	cryoessence:20
 frostsword	ironanvil	ironblade:1,dsanyshaft:1,frostshard:1
 frozensoul	tungstenworkstation	lifeline:1,frozenheart:1
 galvanichammer	tungstenanvil	tungstenbar:4,woodenshaft:1,lightninghammer:1,runestone:1
@@ -391,7 +382,6 @@ hivescepter	ironanvil	honey:1,queenbee:1,goldbar:1
 hysteriatablet	tungstenworkstation	mesmertablet:1,inducingamulet:1
 icecrown	tungstenworkstation	glacialbar:4,glacialshard:8,bone:8
 icedoor	demonic	snowstone:10,frostshard:1,nail:8,hinge:2
-icepickaxe	fallenanvil	woodenshaft:1,cryoessence:1
 icewall	demonic	snowstone:3,frostshard:1
 iciclestaff	tungstenanvil	dsanyshaft:1,magicfocus:1,glacialshard:1
 ignitionkey	fallenanvil	fuelskull:1,pristinegear:1,radiatedessence:1
@@ -450,7 +440,6 @@ leathershirt	workstation	leatherpanel:4,string:4
 ledpanel	demonic	torch:5,wire:5,ironbar:2
 lifeelixir	tungstenworkstation	lifequartz:10,sunflower:10,glassbottle:1
 lifependant	tungstenworkstation	lifequartz:10,tungstenbar:4,regenpendant:1
-livingshotty	fallenanvil	bioessence:1
 luckycape	workstation	fuzzydice:1,noblehorseshoe:1
 makeshiftboots	fallenanvil	leather:1,fuelskull:1,pristinegear:1
 makeshiftchestplate	fallenanvil	clothpanel:1,leather:1,string:1,fuelskull:1,pristinegear:3
@@ -572,7 +561,7 @@ pinewall	workstation	pineplank:2
 piratebanner	carpenter	clothpanel:1,woodenshaft:1,string:1,goldore:1
 piratemap	demonic	mapfragment:4,coin:500
 poisonarrow	demonicanvil	stonearrow:50,cavespidergland:1
-potionbag	fallen	potionpouch:1,shadowessence:5,cryoessence:5,bioessence:5,primordialessence:5
+potionbag	fallen	potionpouch:1,slimeessence:5,bloodessence:5,spideressence:5,shadowessence:5
 pottedcactus1	carpenter	clay:1,cactussapling:1
 pottedcactus2	carpenter	clay:1,cactussapling:1
 pottedcactus3	carpenter	clay:1,cactussapling:1
@@ -612,8 +601,8 @@ ravenlordsheaddress	fallenanvil	ravenfeather:1,anytier2essence:1
 ravenwall	fallen	anystone:10,ravenfeather:1
 ravenwinggreatsword	fallenanvil	dsanymetalblade:1,dsanyshaft:1,ravenfeather:1,bloodessence:1
 reanimationbow	tungstenanvil	woodenshaft:1,string:1,necroticbow:1,bone:1
-reaperscall	fallenanvil	shadowessence:1
-reaperscythe	fallenanvil	shadowessence:1
+reaperscry	fallenanvil	reaperscall:1,tungstenbar:1,ectoplasm:1,shadowessence:1
+reapersravager	fallenanvil	reaperscythe:1,tungstenblade:1,ectoplasm:1,shadowessence:1
 redyarncarpet	tungstencarpenter	wool:1,chilipepper:1
 refractor	fallenanvil	emerald:1,pearlescentdiamond:1,omnicrystal:1,crystalessence:1
 regenpendant	workstation	goldbar:10,healthregenpotion:5
@@ -648,10 +637,8 @@ sapphireeyepatch	fallenanvil	sapphire:1,pearlescentdiamond:1,omnicrystal:1
 sapphirerevolver	demonicanvil	sapphire:1,goldbar:1
 sapphirestaff	ironanvil	dsanyshaft:1,magicfocus:1,sapphire:1
 scryingcards	demonic	prophecyslab:1,magicmanual:1
-scryingmirror	fallen	primordialessence:20
 sensorgate	demonic	ironbar:2,wire:10
 settlementflag	workstation	anystone:50,goldbar:10,coin:1000,demonicshaft:2,clothpanel:4
-shadowbeam	fallenanvil	shadowessence:1
 shadowbolt	tungstenanvil	ectoplasm:1,book:1
 shadowboots	tungstenanvil	leather:1,string:1,ectoplasm:1,bone:1
 shadowgate	tungstenworkstation	tungstenbar:4,ectoplasm:8,bone:8
@@ -671,8 +658,6 @@ shellofretribution	demonic	cactusshield:1,spidercharm:1
 sickle	workstation	ironsickleblade:1,anylog:1
 sign	carpenter	dsanyplank:1
 simplebullet	ironanvil	metalcasing:1,groundfiremone:1
-siphonshield	fallenanvil	dsanyplank:1,leather:1,cryoessence:1
-skeletonstaff	fallenanvil	dsanyshaft:1,magicfocus:1,primordialessence:1
 slimeboots	fallenanvil	slimeplate:4,leather:2,slimeum:1
 slimechestplate	fallenanvil	slimepanel:4,string:1,slimeum:1
 slimeglaive	fallenanvil	slimeshaft:1,woodenshaft:1,slimeessence:1,slimematter:1,slimeum:1
@@ -716,7 +701,6 @@ spideritehelmet	fallenanvil	spideriteplate:2,leather:2,spidervenom:1
 spideritehood	fallenanvil	spideriteplate:2,leather:2,string:1,spidervenom:1
 spiderstaff	ironanvil	dsanyshaft:1,magicfocus:1,cavespidergland:1
 spikedbatboots	tungstenworkstation	vampiresgift:1,spikedboots:1
-spikedboots	fallen	cryoessence:20
 spikedfossil	demonic	demonicbar:4,ivybar:4,voidshard:4
 spiriturn	tungstenworkstation	amber:8,dryadlog:8
 sprinkler	demonicanvil	sapphire:1,sparkler:1
@@ -757,8 +741,6 @@ strawtile	workstation	wheat:1
 swampcandlepedestal	carpenter	wax:1,string:1,honey:1
 swampcandlestand	carpenter	wax:1,string:1
 swampcandlestandduo	carpenter	wax:1,string:1
-swampdwellerstaff	fallenanvil	dsanyshaft:1,magicfocus:1,bioessence:1
-swampsgrasp	fallenanvil	bioessence:1
 swampstonebrickfloor	demonic	swampstone:1
 swampstonecolumn	carpenter	swampstone:1
 swampstonedoor	demonic	swampstone:15,nail:8,hinge:2
@@ -804,8 +786,8 @@ upgradestation	fallen	upgradeshard:10,alchemyshard:10
 vampiricbanner	fallencarpenter	clothpanel:1,woodenshaft:1,string:1,batwing:1,phantomdust:1
 vampiriclamp	tungstenanvil	dsanymetalshaft:1,glass:1,string:1,genielamp:1,batwing:1,lifequartz:1
 velourcarpet	tungstencarpenter	wool:1,eggplant:1
-venomshower	fallenanvil	bioessence:1
-venomslasher	fallenanvil	bioessence:1
+venomburster	fallenanvil	venomshower:1,magicfocus:1,silk:1,bioessence:1
+venomslicer	fallenanvil	venomslasher:1,myceliumbar:1,silk:1,bioessence:1
 venomstaff	ironanvil	dsanyshaft:1,magicfocus:1,cavespidergland:1
 villagemap	demonic	mapfragment:2
 voidboomerang	demonicanvil	voidshaft:1,voidshard:1

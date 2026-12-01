@@ -10,6 +10,8 @@ public class CrudeWorkbenchProxyObject extends CraftingStationObject {
 	public CrudeWorkbenchProxyObject() {
 		super();
 		displayMapTooltip = false;
+		// Virtual station that never exists in the world: no material sounds.
+		materialType = null;
 	}
 
 	@Override

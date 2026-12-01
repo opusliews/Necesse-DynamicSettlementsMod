@@ -6,6 +6,7 @@ import java.awt.Point;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameObject.WallTorchObject;
+import necesse.level.gameObject.materialTypes.MaterialTypes;
 import necesse.level.maps.Level;
 
 public class WarningBellObject extends WallTorchObject {
@@ -18,6 +19,7 @@ public class WarningBellObject extends WallTorchObject {
 		this.roomProperties.remove("lights");
 		this.mapColor = new Color(214, 170, 45);
 		this.objectHealth = 20;
+		this.materialType = MaterialTypes.METAL;
 		this.setItemCategory(new String[]{"objects", "misc"});
 		this.setCraftingCategory(new String[]{"objects", "misc"});
 	}

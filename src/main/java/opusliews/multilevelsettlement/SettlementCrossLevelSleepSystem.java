@@ -121,7 +121,8 @@ public final class SettlementCrossLevelSleepSystem {
 	}
 
 	private static boolean shouldSleepNow(HumanMob human) {
-		return human != null && !human.isOnStrike() && (human.isHiding || human.getWorldEntity().isNight());
+		// Mirrors vanilla HumanSleepAINode.shouldSleep; isRestingTime() accounts for nocturnal (Insomniac) settlers.
+		return human != null && !human.isOnStrike() && (human.isHiding || human.isRestingTime());
 	}
 
 	private static SleepTarget getSleepTarget(HumanMob human) {

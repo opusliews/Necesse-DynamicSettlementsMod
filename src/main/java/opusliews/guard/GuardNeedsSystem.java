@@ -140,7 +140,8 @@ public final class GuardNeedsSystem {
 			return null;
 		}
 
-		if (guard.objectUser != null || guard.isHiding || guard.isVisitor() || guard.hasCommandOrders()) {
+		// isDowned() mirrors the downed check vanilla HumanMob.findJob gained in 1.4.0.
+		if (guard.objectUser != null || guard.isDowned() || guard.isTrapped() || guard.isHiding || guard.isVisitor() || guard.hasCommandOrders()) {
 			releaseBreak(guard, false);
 			return null;
 		}

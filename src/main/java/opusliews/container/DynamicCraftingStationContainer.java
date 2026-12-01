@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import necesse.engine.GameLog;
-import necesse.engine.GlobalData;
 import necesse.engine.Settings;
 import necesse.engine.journal.listeners.CraftedRecipeJournalChallengeListener;
 import necesse.engine.network.NetworkClient;
@@ -35,6 +34,7 @@ import opusliews.progression.GuideProgressionSystem;
 import opusliews.worldgengating.WorldgenStationProgressionSystem;
 import opusliews.object.AnvilObjectEntity;
 import opusliews.crafting.CraftingTime;
+import opusliews.crafting.ServerCraftTimer;
 import opusliews.crafting.CraftingStoragePool;
 import opusliews.forge.ForgeRequirementSystem;
 
@@ -50,11 +50,9 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 	public final BooleanCustomAction setAutoStockMissingIngredients;
 
 	private final String stationName;
-	private boolean crafting;
+	private final ServerCraftTimer craftTimer;
 	private int craftingRecipeID = -1;
 	private int craftingRecipeHash;
-	private long craftingStartTime;
-	private long craftingDurationMs = CraftingTime.DEFAULT_TIME_MS;
 	private boolean selectingStorage;
 
 	public DynamicCraftingStationContainer(
@@ -131,6 +129,9 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 				}
 			}
 		});
+
+		// Registered last so the IDs of the actions above stay unchanged.
+		craftTimer = new ServerCraftTimer(this);
 	}
 
 
@@ -169,7 +170,7 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 
 	@Override
 	public int applyCraftingAction(int recipeID, int recipeHash, int craftAmount, boolean transferToInventory) {
-		if (crafting || !isCurrentStationEntity()) return 0;
+		if (craftTimer.isActive() || !isCurrentStationEntity()) return 0;
 
 		Recipe recipe = getRecipe(recipeID);
 		if (recipe == null) {
@@ -197,13 +198,13 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 		}
 		if (!stationEntity.canStartPlayerCraft(client.playerMob, recipe)) return 0;
 
-		crafting = true;
+		// The client only predicts the result; the server owns the timer and syncs it back.
+		if (!client.isServer()) return 1;
+
 		craftingRecipeID = recipeID;
 		craftingRecipeHash = recipeHash;
-		craftingStartTime = System.currentTimeMillis();
-		craftingDurationMs = CraftingTime.get(recipe);
-
-		if (client.isServer()) stationEntity.onPlayerCraftStarted(client.playerMob, recipe);
+		craftTimer.start(CraftingTime.get(recipe));
+		stationEntity.onPlayerCraftStarted(client.playerMob, recipe);
 		return 1;
 	}
 
@@ -211,11 +212,9 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 	public void tick() {
 		super.tick();
 
-		if (!crafting || System.currentTimeMillis() - craftingStartTime < craftingDurationMs) return;
-		if (client.isServer()) completeCraftServer();
-
+		if (!client.isServer() || !craftTimer.isFinished()) return;
+		completeCraftServer();
 		cancelCraft();
-		if (client.isClient()) GlobalData.updateCraftable();
 	}
 
 	public void setSelectingStorage(boolean selectingStorage) {
@@ -402,26 +401,26 @@ public class DynamicCraftingStationContainer extends CraftingStationContainer {
 	}
 
 	public boolean isCrafting() {
-		return crafting;
+		return craftTimer.isActive();
 	}
 
 	public float getCraftProgress() {
-		if (!crafting) return 0.0F;
-		if (craftingDurationMs <= 0L) return 1.0F;
-		return Math.min(1.0F, (float)(System.currentTimeMillis() - craftingStartTime) / (float)craftingDurationMs);
+		return craftTimer.getProgress();
 	}
 
+	/** Server: ends the current craft and tells the client. */
 	private void cancelCraft() {
-		crafting = false;
+		craftTimer.stop();
 		craftingRecipeID = -1;
 		craftingRecipeHash = 0;
-		craftingStartTime = 0L;
-		craftingDurationMs = CraftingTime.DEFAULT_TIME_MS;
 	}
 
 	@Override
 	public void onClose() {
-		cancelCraft();
+		// The client is leaving this container, so only clear local state.
+		craftTimer.reset();
+		craftingRecipeID = -1;
+		craftingRecipeHash = 0;
 		super.onClose();
 	}
 }

@@ -1,5 +1,6 @@
 package opusliews;
 
+import necesse.engine.GlobalData;
 import necesse.engine.loading.ClientLoader;
 import necesse.engine.commands.CommandsManager;
 import necesse.engine.localization.message.LocalMessage;
@@ -428,6 +429,7 @@ public class DynamicSettlements {
 		PacketRegistry.registerPacket(PacketClayDiggingSound.class);
 		PacketRegistry.registerPacket(PacketCrudeWorkbenchOutput.class);
 		PacketRegistry.registerPacket(PacketCrudeAnvilOutput.class);
+		PacketRegistry.registerPacket(PacketInventoryCraftSync.class);
 		PacketRegistry.registerPacket(PacketCompleteGuideObjective.class);
 		PacketRegistry.registerPacket(PacketCompleteJournalSection.class);
 		PacketRegistry.registerPacket(PacketGuideJournalEvent.class);
@@ -483,9 +485,12 @@ public class DynamicSettlements {
 		);
 		DSRecipeRegistry.registerRecipes();
 		makeGrassObjectsCompostable();
-		loadSounds();
+		// Sounds and textures come from client resources, which a dedicated server never loads.
+		if (!GlobalData.isServer()) {
+			loadSounds();
 
-		outlinedArrowTexture = GameTexture.fromFile("ui/outlinedarrow");
+			outlinedArrowTexture = GameTexture.fromFile("ui/outlinedarrow");
+		}
 	}
 
 	private static void makeGrassObjectsCompostable() {

@@ -5,12 +5,13 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.stream.Stream;
 
+import necesse.engine.GameTileRange;
 import necesse.engine.util.GameRandom;
 import necesse.entity.mobs.Mob;
-import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.JobTypeHandler;
 import necesse.level.maps.Level;
 import necesse.level.maps.levelData.jobs.GoJoggingTileLevelJob;
+import necesse.level.maps.levelData.jobs.RoamingRecreationTileLevelJob;
 import necesse.level.maps.levelData.settlementData.ZoneTester;
 
 public final class SettlementJoggingSystem {
@@ -22,21 +23,44 @@ public final class SettlementJoggingSystem {
 	}
 
 	public static Point findNextTargetTile(Mob mob, ZoneTester zoneTester) {
+		if (mob == null) return null;
+		return findTargetTile(
+				mob,
+				mob.getTileX(),
+				mob.getTileY(),
+				GoJoggingTileLevelJob.NEXT_SEARCH_RANGE,
+				zoneTester,
+				GoJoggingTileLevelJob::isJoggingTerrain
+		);
+	}
+
+	/**
+	 * Mirrors vanilla RoamingRecreationTileLevelJob.findTargetTile, but accepts cave tiles as well as outside tiles.
+	 */
+	public static Point findTargetTile(
+			Mob mob,
+			int centerTileX,
+			int centerTileY,
+			GameTileRange range,
+			ZoneTester zoneTester,
+			RoamingRecreationTileLevelJob.TerrainFilter terrainFilter
+	) {
 		if (mob == null || mob.getLevel() == null) return null;
+		Level level = mob.getLevel();
 		Point pathOffset = mob.getPathMoveOffset();
-		ArrayList<Point> tiles = new ArrayList<>(GoJoggingTileLevelJob.NEXT_SEARCH_RANGE.size());
+		ArrayList<Point> tiles = new ArrayList<>(range.size());
 		int startTileX = mob.getTileX();
 		int startTileY = mob.getTileY();
-		Iterator<Point> iterator = GoJoggingTileLevelJob.NEXT_SEARCH_RANGE.getValidTiles(startTileX, startTileY).iterator();
+		Iterator<Point> iterator = range.getValidTiles(centerTileX, centerTileY).iterator();
 
 		while (iterator.hasNext()) {
 			Point tile = iterator.next();
 			if (zoneTester != null && !zoneTester.containsTile(tile.x, tile.y)) continue;
 			if (startTileX == tile.x && startTileY == tile.y) continue;
-			if (mob.getLevel().isSolidTile(tile.x, tile.y)) continue;
-			if (mob.getLevel().isLiquidTile(tile.x, tile.y)) continue;
-			if (!isOutsideOrCave(mob.getLevel(), tile.x, tile.y)) continue;
-			if (mob.collidesWith(mob.getLevel(), tile.x * 32 + pathOffset.x, tile.y * 32 + pathOffset.y)) continue;
+			if (level.isSolidTile(tile.x, tile.y)) continue;
+			if (terrainFilter != null && !terrainFilter.isValid(level, tile.x, tile.y)) continue;
+			if (!isOutsideOrCave(level, tile.x, tile.y)) continue;
+			if (mob.collidesWith(level, tile.x * 32 + pathOffset.x, tile.y * 32 + pathOffset.y)) continue;
 			tiles.add(tile);
 		}
 

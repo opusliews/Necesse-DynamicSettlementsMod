@@ -356,7 +356,7 @@ public final class SettlerStarvationSystem {
 		boolean sleeping = isSleepingInBed(human);
 		boolean usesNightSchedule = human instanceof GuardHumanMob && GuardDutySystem.usesNightSchedule((GuardHumanMob)human);
 		boolean night = human.getWorldEntity().isNight();
-		boolean vanillaOrGuardDrainActive = usesNightSchedule ? night : !night;
+		boolean vanillaOrGuardDrainActive = usesNightSchedule ? night : !human.isRestingTime();
 		boolean workInventoryFood = hasWorkInventoryFood(human);
 		boolean storageFood = hasReachableStorageFood(human);
 		boolean remoteFood = !workInventoryFood && !storageFood && SettlementCrossLevelJobSystem.hasReachableFoodOnOtherLevel(human);
@@ -422,10 +422,11 @@ public final class SettlerStarvationSystem {
 			}
 		}
 
-		// Vanilla already drains ordinary settlers during the day, while the custom night-guard
-		// hunger patch drains night-duty guards during the night. Only fill the sleeping gap.
+		// Vanilla already drains ordinary settlers outside their resting time (day, or night for nocturnal
+		// settlers), while the custom night-guard hunger patch drains night-duty guards during the night.
+		// Only fill the sleeping gap.
 		boolean usesNightSchedule = human instanceof GuardHumanMob && GuardDutySystem.usesNightSchedule((GuardHumanMob)human);
-		boolean hungerAlreadyDrains = usesNightSchedule ? human.getWorldEntity().isNight() : !human.getWorldEntity().isNight();
+		boolean hungerAlreadyDrains = usesNightSchedule ? human.getWorldEntity().isNight() : !human.isRestingTime();
 		if (hungerAlreadyDrains) return;
 		if (human.hungerLevel <= state.sleepMinimumHunger) return;
 

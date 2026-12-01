@@ -7,6 +7,7 @@ import necesse.engine.save.SaveData;
 import necesse.engine.util.GameRandom;
 import necesse.engine.world.worldData.SettlementsWorldData;
 import necesse.entity.mobs.friendly.human.HumanMob;
+import opusliews.crafting.CraftingWorkSchedule;
 import necesse.entity.mobs.job.*;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
@@ -87,8 +88,8 @@ public class CraftingStationLevelJob extends TileLevelJob {
 			Logging.logMessage("[CraftingJob] Worker " + uniqueID + " rejected job " + tileX + "," + tileY + ": board missing");
 			return false;
 		}
-		if (getLevel().getWorldEntity().isNight()) {
-			Logging.logMessage("[CraftingJob] Worker " + uniqueID + " rejected board " + boardX + "," + boardY + ": night");
+		if (CraftingWorkSchedule.isResting(worker.getMobWorker(), getLevel())) {
+			Logging.logMessage("[CraftingJob] Worker " + uniqueID + " rejected board " + boardX + "," + boardY + ": resting time");
 			return false;
 		}
 		if (!board.canBeClaimedBy(uniqueID)) {
@@ -145,8 +146,8 @@ public class CraftingStationLevelJob extends TileLevelJob {
 			Logging.logMessage("[CraftingJob] Sequence rejected: worker " + uniqueID + " is not valid for linked station");
 			return null;
 		}
-		if (job.getLevel().getWorldEntity().isNight()) {
-			Logging.logMessage("[CraftingJob] Sequence rejected: night");
+		if (CraftingWorkSchedule.isResting(human, job.getLevel())) {
+			Logging.logMessage("[CraftingJob] Sequence rejected: worker resting time");
 			return null;
 		}
 		if (!board.hasActionableTasks()) {
@@ -213,7 +214,7 @@ public class CraftingStationLevelJob extends TileLevelJob {
 						&& currentBoard.isAssignedTo(uniqueID)
 						&& currentStation != null
 						&& currentStation.canSettlerPerformCrafting(human)
-						&& !job.getLevel().getWorldEntity().isNight();
+						&& !CraftingWorkSchedule.isResting(human, job.getLevel());
 			}
 
 			@Override
@@ -228,7 +229,7 @@ public class CraftingStationLevelJob extends TileLevelJob {
 			@Override
 			public ActiveJobResult perform() {
 				CraftingTaskBoardObjectEntity currentBoard = job.getBoard();
-				if (currentBoard == null || job.getLevel().getWorldEntity().isNight()) {
+				if (currentBoard == null || CraftingWorkSchedule.isResting(human, job.getLevel())) {
 					if (currentBoard != null) {
 						currentBoard.releaseWorker();
 					}
@@ -397,7 +398,7 @@ public class CraftingStationLevelJob extends TileLevelJob {
 	}
 
 	private static boolean hasAvailableCraftingWork(HumanMob workerMob) {
-		if (workerMob.getLevel() == null || workerMob.getLevel().getWorldEntity().isNight()) return false;
+		if (workerMob.getLevel() == null || CraftingWorkSchedule.isResting(workerMob, workerMob.getLevel())) return false;
 
 		int uniqueID = workerMob.getUniqueID();
 		for (Object object : workerMob.getLevel().entityManager.objectEntities) {

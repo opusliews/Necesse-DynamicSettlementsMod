@@ -17,5 +17,8 @@ public class TrapdoorPlayerMovementPatch {
 		player.moveY = 0.0F;
 		player.dx = 0.0F;
 		player.dy = 0.0F;
+		// Drop any collision push queued before the player hid (applied later in this tick).
+		player.pendingColDx = 0.0F;
+		player.pendingColDy = 0.0F;
 	}
 }

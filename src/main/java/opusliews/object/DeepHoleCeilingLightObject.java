@@ -16,6 +16,8 @@ public class DeepHoleCeilingLightObject extends GameObject {
 		this.isLightTransparent = true;
 		this.lightLevel = 75;
 		this.hoverHitbox = new Rectangle(0, 0, 0, 0);
+		// Invisible helper object: no place/hit/destroy sounds.
+		this.materialType = null;
 	}
 
 	@Override

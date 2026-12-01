@@ -294,7 +294,7 @@ public final class CraftingGuideExtension {
 
              LinkedHashMap<String, ArrayList<Recipe>> recipesByTech = new LinkedHashMap<>();
              for (Recipe recipe : resultRecipes) {
-                String techName = recipe.tech.displayName.translate();
+                String techName = recipe.tech.getDisplayName().translate();
                 recipesByTech.computeIfAbsent(techName, key -> new ArrayList<>()).add(recipe);
              }
 
@@ -693,8 +693,8 @@ public final class CraftingGuideExtension {
              CanCraft canCraft = state.container.canCraftRecipe(recipe, state.container.getCraftInventories(), true);
              ListGameTooltips tooltips = new ListGameTooltips(recipe.getTooltip(canCraft, perspective, new GameBlackboard()));
              tooltips.add((recipe.isHidden
-                   ? new LocalMessage("tech", "madeinhidden", "tech", recipe.tech.displayName)
-                   : new LocalMessage("tech", "madein", "tech", recipe.tech.displayName)).translate());
+                   ? new LocalMessage("tech", "madeinhidden", "tech", recipe.tech.getDisplayName())
+                   : new LocalMessage("tech", "madein", "tech", recipe.tech.getDisplayName())).translate());
              GameTooltipManager.addTooltip(tooltips, GameBackground.getItemTooltipBackground(), TooltipLocation.FORM_FOCUS);
              return;
           }
@@ -815,8 +815,8 @@ public final class CraftingGuideExtension {
        for (Recipe recipe : recipes) {
           tooltips.add(new SpacerGameTooltip(8));
           tooltips.add((recipe.isHidden
-                ? new LocalMessage("tech", "madeinhidden", "tech", recipe.tech.displayName)
-                : new LocalMessage("tech", "madein", "tech", recipe.tech.displayName)).translate());
+                ? new LocalMessage("tech", "madeinhidden", "tech", recipe.tech.getDisplayName())
+                : new LocalMessage("tech", "madein", "tech", recipe.tech.getDisplayName())).translate());
           if (recipe.resultAmount == 1) tooltips.add(Localization.translate("misc", "recipecostsing"));
           else tooltips.add(Localization.translate("misc", "recipecostmult", "amount", recipe.resultAmount));
 

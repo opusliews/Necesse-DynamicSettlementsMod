@@ -14,6 +14,7 @@ import necesse.engine.world.worldData.SettlementsWorldData;
 import necesse.entity.mobs.Mob;
 import necesse.entity.objectEntity.ObjectEntity;
 import necesse.level.maps.Level;
+import opusliews.crafting.CraftingWorkSchedule;
 import necesse.level.maps.LevelObject;
 import necesse.level.maps.levelData.jobs.TileLevelJob;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
@@ -219,7 +220,9 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 		}
 
 		int day = getLevel().getWorldEntity().getDay();
-		if (getLevel().getWorldEntity().isNight()) {
+		// Release the worker once their resting time starts (night for most settlers,
+		// day for nocturnal ones such as Insomniacs).
+		if (assignedWorkerID != null && CraftingWorkSchedule.isResting(getLevel(), assignedWorkerID)) {
 			releaseWorker();
 			assignedDay = day;
 			return;
@@ -723,7 +726,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 	public boolean claimWorker(int uniqueID) {
 
-		if (getLevel().getWorldEntity().isNight()) {
+		if (CraftingWorkSchedule.isResting(getLevel(), uniqueID)) {
 			return false;
 		}
 		if (!canBeClaimedBy(uniqueID)) {

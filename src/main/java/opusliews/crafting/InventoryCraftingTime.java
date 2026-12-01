@@ -22,11 +22,15 @@ import necesse.level.maps.Level;
 import opusliews.worldgengating.WorldgenStationProgressionSystem;
 import opusliews.progression.GuideProgressionSystem;
 import opusliews.logging.Logging;
+import opusliews.network.PacketInventoryCraftSync;
 import necesse.level.maps.levelData.settlementData.settler.romancePersonalities.PlayerRomanceManager;
 
 public final class InventoryCraftingTime {
 	private static final Map<Container, CraftState> states = new WeakHashMap<>();
 	private static final Map<Client, ClientProgressState> clientProgressStates = new WeakHashMap<>();
+
+	/** Client-side safety: stop showing a full bar if the server's stop message never arrives. */
+	private static final long CLIENT_STALE_GRACE_MS = 3000L;
 
 	private InventoryCraftingTime() {
 	}
@@ -43,31 +47,26 @@ public final class InventoryCraftingTime {
 
 		CraftState state = getState(container);
 		if (state.completing) return -1;
-		if (state.crafting) return 0;
+
+		boolean isClient = !container.client.isServer();
+		// On the client the server's synced progress is the source of truth.
+		if (isClient ? isClientProgressActive(container) : state.crafting) return 0;
 		if (craftAmount <= 0) return 0;
 
 		Recipe recipe = container.getRecipe(recipeID);
 		if (recipe == null || recipe.getRecipeHash() != recipeHash) return 0;
 		if (!container.canCraftRecipe(recipe, container.getCraftInventories(), false).canCraft()) return 0;
 
+		// The client only predicts the result. The server starts the craft and syncs progress back.
+		if (isClient) return 1;
+
 		state.crafting = true;
 		state.recipeID = recipeID;
 		state.recipeHash = recipeHash;
 		state.startTime = System.currentTimeMillis();
 		state.durationMs = CraftingTime.get(recipe);
-
-		if (container.client.isClient() && container.client.playerMob != null) {
-			Client client = container.client.playerMob.getClient();
-			if (client != null) {
-				synchronized (clientProgressStates) {
-					ClientProgressState progressState = clientProgressStates.computeIfAbsent(client, ignored -> new ClientProgressState());
-					progressState.startTime = state.startTime;
-					progressState.durationMs = state.durationMs;
-					progressState.active = true;
-				}
-				if (Logging.logEnabled) Logging.logMessage("[InventoryCrafting] Client progress started recipe=" + recipeID + " durationMs=" + state.durationMs);
-			}
-		}
+		sendSync(container, state);
+		if (Logging.logEnabled) Logging.logMessage("[InventoryCrafting] Server craft started recipe=" + recipeID + " durationMs=" + state.durationMs);
 		return 1;
 	}
 
@@ -140,21 +139,67 @@ public final class InventoryCraftingTime {
 	}
 
 	public static void tick(Container container) {
-		if (!isInventoryContainer(container)) return;
+		if (!isInventoryContainer(container) || !container.client.isServer()) return;
 
 		CraftState state = getExistingState(container);
-		if (state == null || !state.crafting || state.completing) return;
-		if (System.currentTimeMillis() - state.startTime < state.durationMs) return;
+		if (state == null) return;
 
-		state.completing = true;
-		try {
-			completeCraft(container, state);
+		if (state.crafting && !state.completing && System.currentTimeMillis() - state.startTime >= state.durationMs) {
+			state.completing = true;
+			try {
+				completeCraft(container, state);
+			}
+			finally {
+				state.resetCraft();
+			}
+			sendSync(container, state);
 		}
-		finally {
-			state.resetCraft();
+		else if (state.outputInventory.isDirty()) {
+			// The output changed some other way, e.g. the player took the item.
+			sendSync(container, state);
+		}
+	}
+
+	/** Server: sends the current progress and output slot contents to the owning client. */
+	private static void sendSync(Container container, CraftState state) {
+		state.outputInventory.clean();
+		if (!container.client.isServer()) return;
+		ServerClient serverClient = container.client.getServerClient();
+		if (serverClient == null) return;
+		long timer = state.crafting
+				? ServerCraftTimer.encode(state.durationMs, System.currentTimeMillis() - state.startTime)
+				: -1L;
+		serverClient.sendPacket(new PacketInventoryCraftSync(timer, state.outputInventory.getItem(0)));
+	}
+
+	/** Client: applies the server's progress and output slot contents. */
+	public static void applyClientSync(Client client, long timer, InventoryItem output) {
+		if (client == null) return;
+		synchronized (clientProgressStates) {
+			ClientProgressState progressState = clientProgressStates.computeIfAbsent(client, ignored -> new ClientProgressState());
+			if (timer < 0L) {
+				progressState.active = false;
+			} else {
+				long[] decoded = ServerCraftTimer.decode(timer);
+				progressState.active = true;
+				progressState.durationMs = decoded[0];
+				progressState.startTime = System.currentTimeMillis() - decoded[1];
+			}
 		}
 
-		if (container.client.isClient()) GlobalData.updateCraftable();
+		Container container = client.getInventoryContainer();
+		if (isInventoryContainer(container)) {
+			CraftState state = getState(container);
+			state.outputInventory.setItem(0, output);
+			state.outputInventory.markDirty(0);
+			container.getSlot(state.outputSlot).markDirty();
+		}
+		GlobalData.updateCraftable();
+	}
+
+	private static boolean isClientProgressActive(Container container) {
+		if (container.client.playerMob == null) return false;
+		return getClientProgress(container.client.playerMob.getClient()) > 0.0F;
 	}
 
 	public static float getProgress(Container container) {
@@ -176,12 +221,13 @@ public final class InventoryCraftingTime {
 			state = clientProgressStates.get(client);
 			if (state == null || !state.active) return 0.0F;
 			long elapsed = System.currentTimeMillis() - state.startTime;
-			if (state.durationMs <= 0L) return 1.0F;
-			if (elapsed >= state.durationMs) {
+			if (elapsed >= state.durationMs + CLIENT_STALE_GRACE_MS) {
+				// The server's "craft ended" message never arrived; stop showing the bar.
 				state.active = false;
 				return 0.0F;
 			}
-			return Math.min(1.0F, (float)elapsed / (float)state.durationMs);
+			if (state.durationMs <= 0L) return 1.0F;
+			return Math.max(0.001F, Math.min(1.0F, (float)elapsed / (float)state.durationMs));
 		}
 	}
 
@@ -211,6 +257,7 @@ public final class InventoryCraftingTime {
 
 		state.resetCraft();
 		collectOutput(container, state);
+		if (networkClient.isServer()) sendSync(container, state);
 
 		if (networkClient.isClient() && player.getClient() != null) {
 			synchronized (clientProgressStates) {
@@ -268,6 +315,13 @@ public final class InventoryCraftingTime {
 	private static void collectOutput(Container container, CraftState state) {
 		InventoryItem item = state.outputInventory.getItem(0);
 		if (item == null) return;
+
+		if (!container.client.isServer()) {
+			// The server adds the item to the player's inventory, which Necesse syncs to the client.
+			state.outputInventory.clearSlot(0);
+			container.getSlot(state.outputSlot).markDirty();
+			return;
+		}
 
 		PlayerMob player = container.client.playerMob;
 		player.getInv().addItem(item, true, "addback", (InventoryAddConsumer)null);
