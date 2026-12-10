@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.InventoryCraftingTime;
 
-@ModMethodPatch(target = PlayerMob.class, name = "setInventoryExtended", arguments = {boolean.class})
+@DSMethodPatch(target = PlayerMob.class, name = "setInventoryExtended", arguments = {boolean.class})
 public class InventoryCraftingClosePatch {
 	@Advice.OnMethodEnter
 	public static boolean onEnter(@Advice.This PlayerMob player) {

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.server.ServerClient;
 import necesse.inventory.container.settlement.actions.workstation.AssignWorkstationAction;
@@ -10,7 +10,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 import opusliews.multilevelsettlement.SettlementLevelWorkstationActionSupport;
 
-@ModMethodPatch(target = AssignWorkstationAction.class, name = "executePacket", arguments = {PacketReader.class})
+@DSMethodPatch(target = AssignWorkstationAction.class, name = "executePacket", arguments = {PacketReader.class})
 public class AssignWorkstationMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This AssignWorkstationAction action, @Advice.Argument(0) PacketReader reader) {

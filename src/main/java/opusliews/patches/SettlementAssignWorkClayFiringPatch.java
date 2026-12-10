@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.components.FormContentBox;
 import necesse.gfx.forms.components.FormFlow;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementAssignWorkForm;
 import net.bytebuddy.asm.Advice;
 import opusliews.clayfiring.ClayFiringUI;
 
-@ModMethodPatch(target = SettlementAssignWorkForm.class, name = "setupButtons", arguments = {FormFlow.class, FormContentBox.class})
+@DSMethodPatch(target = SettlementAssignWorkForm.class, name = "setupButtons", arguments = {FormFlow.class, FormContentBox.class})
 public class SettlementAssignWorkClayFiringPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

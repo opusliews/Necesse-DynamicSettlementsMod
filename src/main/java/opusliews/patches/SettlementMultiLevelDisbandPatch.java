@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 
-@ModMethodPatch(target = ServerSettlementData.class, name = "onDisbanded", arguments = {})
+@DSMethodPatch(target = ServerSettlementData.class, name = "onDisbanded", arguments = {})
 public class SettlementMultiLevelDisbandPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This ServerSettlementData settlement) {

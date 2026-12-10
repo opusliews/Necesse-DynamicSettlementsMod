@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.engine.util.GameMath;
 import necesse.entity.mobs.PlayerMob;
@@ -12,7 +12,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.object.PlacedLogRegistry;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PlayerMob.class,
 		name = "runClientInteract",
 		arguments = {int.class, int.class, boolean.class}

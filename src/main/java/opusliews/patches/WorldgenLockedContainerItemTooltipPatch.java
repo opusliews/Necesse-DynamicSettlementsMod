@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.GameBlackboard;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.gameTooltips.ListGameTooltips;
@@ -9,7 +9,7 @@ import necesse.inventory.item.placeableItem.objectItem.ObjectItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ObjectItem.class,
 		name = "getTooltips",
 		arguments = {InventoryItem.class, PlayerMob.class, GameBlackboard.class}

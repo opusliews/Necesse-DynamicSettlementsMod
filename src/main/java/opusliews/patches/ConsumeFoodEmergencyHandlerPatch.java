@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.JobTypeHandler;
@@ -9,7 +9,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.hunger.EmergencyFoodCanPerform;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ConsumeFoodLevelJob.class,
 		name = "handler",
 		arguments = {EntityJobWorker.class, JobTypeHandler.class}

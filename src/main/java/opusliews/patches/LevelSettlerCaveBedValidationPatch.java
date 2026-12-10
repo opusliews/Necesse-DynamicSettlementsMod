@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.LevelSettler;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCaveBedSystem;
 
-@ModMethodPatch(target = LevelSettler.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = LevelSettler.class, name = "serverTick", arguments = {})
 public class LevelSettlerCaveBedValidationPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This LevelSettler settler) {

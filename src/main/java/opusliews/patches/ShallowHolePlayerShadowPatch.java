@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.gfx.camera.GameCamera;
 import necesse.gfx.drawables.OrderableDrawables;
@@ -10,7 +10,7 @@ import necesse.level.maps.light.GameLight;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.ShallowHoleTile;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Mob.class,
 		name = "addShadowDrawables",
 		arguments = {

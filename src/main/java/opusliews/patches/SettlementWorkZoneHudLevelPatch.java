@@ -2,14 +2,14 @@ package opusliews.patches;
 
 import java.awt.Color;
 import java.util.function.BooleanSupplier;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.hudManager.HudDrawElement;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import necesse.level.maps.levelData.settlementData.zones.SettlementWorkZone;
 import net.bytebuddy.asm.Advice;
 import opusliews.hud.SurfaceSettlementZoneHudDrawElement;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementWorkZone.class,
 		name = "getHudDrawElement",
 		arguments = {int.class, BooleanSupplier.class, Color.class, Color.class}

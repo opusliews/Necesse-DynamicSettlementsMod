@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.deephole.DeepHoleSystem;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(target = PlayerMob.class, name = "tickMovement", arguments = {float.class})
+@DSMethodPatch(target = PlayerMob.class, name = "tickMovement", arguments = {float.class})
 public class TrapdoorPlayerMovementPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(@Advice.This PlayerMob player) {

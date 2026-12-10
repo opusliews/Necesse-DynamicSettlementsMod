@@ -3,7 +3,7 @@ package opusliews.patches;
 import java.awt.Point;
 
 import necesse.engine.GameTileRange;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.level.maps.levelData.jobs.RoamingRecreationTileLevelJob;
 import necesse.level.maps.levelData.settlementData.ZoneTester;
@@ -15,7 +15,7 @@ import opusliews.multilevelsettlement.SettlementJoggingSystem;
  * non-outside tiles. In caves, use the mod's variant so jogging settlers can keep moving.
  * Vanilla streamers only start roaming jobs outside, so in caves this is only reached by the mod's jogging streamer.
  */
-@ModMethodPatch(
+@DSMethodPatch(
 		target = RoamingRecreationTileLevelJob.class,
 		name = "findTargetTile",
 		arguments = {Mob.class, int.class, int.class, GameTileRange.class, ZoneTester.class, RoamingRecreationTileLevelJob.TerrainFilter.class}

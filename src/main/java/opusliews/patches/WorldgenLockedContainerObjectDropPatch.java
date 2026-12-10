@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.InventoryItem;
 import necesse.level.gameObject.GameObject;
 import necesse.level.maps.Level;
@@ -10,7 +10,7 @@ import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
 import java.util.ArrayList;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = GameObject.class,
 		name = "getObjectDroppedItems",
 		arguments = {Level.class, int.class, int.class, int.class, String.class}

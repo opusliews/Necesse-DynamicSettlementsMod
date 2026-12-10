@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
@@ -18,7 +18,7 @@ import opusliews.breaching.ZombieBreaching;
 import opusliews.damage.WeatheringMaterialTier;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Projectile.class,
 		name = "onHit",
 		arguments = {Mob.class, LevelObjectHit.class, float.class, float.class, boolean.class, ServerClient.class}

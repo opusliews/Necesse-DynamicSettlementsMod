@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.hostile.ItemAttackerRaiderMob;
 import necesse.entity.mobs.itemAttacker.ItemAttackerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.raids.MultiLevelRaidSystem;
 
-@ModMethodPatch(target = ItemAttackerMob.class, name = "getAttackingMovementModifier", arguments = {})
+@DSMethodPatch(target = ItemAttackerMob.class, name = "getAttackingMovementModifier", arguments = {})
 public class RaiderEscapeAttackMovementPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This ItemAttackerMob mob, @Advice.Return(readOnly = false) float result) {

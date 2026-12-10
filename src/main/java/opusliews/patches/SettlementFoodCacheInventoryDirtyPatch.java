@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.Inventory;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlementFoodAvailabilityCache;
 
-@ModMethodPatch(target = Inventory.class, name = "markDirty", arguments = {int.class})
+@DSMethodPatch(target = Inventory.class, name = "markDirty", arguments = {int.class})
 public class SettlementFoodCacheInventoryDirtyPatch {
     @Advice.OnMethodExit
     public static void onExit(@Advice.This Inventory inventory, @Advice.Argument(0) int slot) {

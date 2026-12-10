@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.camera.GameCamera;
 import necesse.level.gameObject.GameObject;
@@ -8,7 +8,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(target = GameObject.class, name = "onMouseHover", arguments = {Level.class, int.class, int.class, GameCamera.class, PlayerMob.class, boolean.class})
+@DSMethodPatch(target = GameObject.class, name = "onMouseHover", arguments = {Level.class, int.class, int.class, GameCamera.class, PlayerMob.class, boolean.class})
 public class WorldgenLockedContainerHoverPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

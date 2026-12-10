@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.drawOptions.DrawOptions;
 import necesse.inventory.container.settlement.data.SettlementSettlerData;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementBedLevelIndicatorSystem;
 
-@ModMethodPatch(target = SettlementSettlerData.class, name = "getIconDrawOptions", arguments = {Level.class, int.class, int.class, int.class})
+@DSMethodPatch(target = SettlementSettlerData.class, name = "getIconDrawOptions", arguments = {Level.class, int.class, int.class, int.class})
 public class SettlementSettlerDataBedPortraitIndicatorPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementSettlerData data,

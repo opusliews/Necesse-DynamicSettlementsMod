@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
@@ -10,7 +10,7 @@ import necesse.entity.mobs.itemAttacker.ItemAttackerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(target = SummonTargetFinderAINode.class, name = "tickNode", arguments = {Mob.class, Blackboard.class})
+@DSMethodPatch(target = SummonTargetFinderAINode.class, name = "tickNode", arguments = {Mob.class, Blackboard.class})
 public class TrapdoorSummonAITargetPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

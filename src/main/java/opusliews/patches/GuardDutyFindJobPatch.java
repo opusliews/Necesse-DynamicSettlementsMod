@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.util.function.Consumer;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.entity.mobs.job.JobSequence;
@@ -10,7 +10,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 import opusliews.guard.GuardNeedsSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanMob.class,
 		name = "findJob",
 		arguments = {boolean.class, Consumer.class}

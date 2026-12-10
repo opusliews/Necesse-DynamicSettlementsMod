@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledIncineratorObjectEntity;
 import necesse.level.maps.levelData.settlementData.SettlementRequestOptions;
 import necesse.level.maps.levelData.settlementData.storage.SettlementStorageItemIDIndex;
@@ -9,7 +9,7 @@ import necesse.level.maps.levelData.settlementData.storage.SettlementStorageReco
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.CharcoalFuelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FueledIncineratorObjectEntity.class,
 		name = "getSettlementFuelRequestOptions",
 		arguments = {}

@@ -4,7 +4,7 @@ import java.awt.Rectangle;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.engine.util.LevelIdentifier;
 import necesse.entity.mobs.PlayerMob;
@@ -16,7 +16,7 @@ import opusliews.multilevelsettlement.SettlementLevelDomain;
 import opusliews.multilevelsettlement.SettlementLevelType;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 
-@ModMethodPatch(target = NetworkSettlementData.class, name = "streamTeamMembersAndInSettlement", arguments = {})
+@DSMethodPatch(target = NetworkSettlementData.class, name = "streamTeamMembersAndInSettlement", arguments = {})
 public class NetworkSettlementInCavePlayersPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This NetworkSettlementData data,

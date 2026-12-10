@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.leaves.ChaserAINode;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.FireHazardPathing;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ChaserAINode.class,
 		name = "getDirectChaseDirection",
 		arguments = {Mob.class, Mob.class, float.class, boolean.class}

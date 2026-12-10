@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlerBedReservationSystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "setHealthHidden", arguments = {int.class, float.class, float.class, Attacker.class, boolean.class})
+@DSMethodPatch(target = HumanMob.class, name = "setHealthHidden", arguments = {int.class, float.class, float.class, Attacker.class, boolean.class})
 public class HumanDownedBedReservationPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(@Advice.This HumanMob human, @Advice.Argument(0) int health) {

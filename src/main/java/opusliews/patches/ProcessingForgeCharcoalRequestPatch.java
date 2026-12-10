@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.gameObject.ProcessingForgeObject;
 import necesse.level.maps.Level;
 import necesse.level.maps.levelData.settlementData.SettlementRequestOptions;
@@ -10,7 +10,7 @@ import necesse.level.maps.levelData.settlementData.storage.SettlementStorageReco
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.CharcoalFuelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ProcessingForgeObject.class,
 		name = "getFuelRequestOptions",
 		arguments = {Level.class, int.class, int.class}

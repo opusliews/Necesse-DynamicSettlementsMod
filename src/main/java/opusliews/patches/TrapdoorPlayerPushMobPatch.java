@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
@@ -11,7 +11,7 @@ import opusliews.trapdoor.TrapdoorSystem;
  * A player hidden under a closed trapdoor (or in a deep hole) is out of reach of mobs walking
  * over it, so vanilla mob collision pushing must not move them, or let them shove those mobs.
  */
-@ModMethodPatch(target = PlayerMob.class, name = "canPushMob", arguments = {Mob.class})
+@DSMethodPatch(target = PlayerMob.class, name = "canPushMob", arguments = {Mob.class})
 public class TrapdoorPlayerPushMobPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This PlayerMob player, @Advice.Return(readOnly = false) boolean result) {

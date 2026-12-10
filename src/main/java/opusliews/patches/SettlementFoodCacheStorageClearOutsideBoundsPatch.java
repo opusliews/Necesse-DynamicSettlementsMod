@@ -1,12 +1,12 @@
 package opusliews.patches;
 
 import java.awt.Rectangle;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementStorageManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlementFoodAvailabilityCache;
 
-@ModMethodPatch(target = SettlementStorageManager.class, name = "clearOutsideBounds", arguments = {Rectangle.class})
+@DSMethodPatch(target = SettlementStorageManager.class, name = "clearOutsideBounds", arguments = {Rectangle.class})
 public class SettlementFoodCacheStorageClearOutsideBoundsPatch {
     @Advice.OnMethodEnter
     public static int onEnter(@Advice.This SettlementStorageManager manager) {

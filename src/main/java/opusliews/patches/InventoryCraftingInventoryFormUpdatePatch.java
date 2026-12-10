@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.MainGameFormManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.InventoryCraftingUI;
 
-@ModMethodPatch(target = MainGameFormManager.class, name = "updateInventoryForm", arguments = {})
+@DSMethodPatch(target = MainGameFormManager.class, name = "updateInventoryForm", arguments = {})
 public class InventoryCraftingInventoryFormUpdatePatch {
 	@Advice.OnMethodExit
 	public static void onExit(

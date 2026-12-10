@@ -2,14 +2,14 @@ package opusliews.patches;
 
 import java.util.function.Consumer;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.level.maps.LevelObject;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 import opusliews.breaching.ZombieBreachingDamageLimiter;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Mob.class,
 		name = "pathBreakDown",
 		arguments = {LevelObject.class, boolean.class, Consumer.class}

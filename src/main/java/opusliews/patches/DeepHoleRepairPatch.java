@@ -9,7 +9,7 @@
 //import opusliews.tile.DeepHoleTile;
 //import opusliews.tile.ShallowHoleTile;
 //
-//@ModMethodPatch(target = Level.class, name = "serverTick", arguments = {})
+//@DSMethodPatch(target = Level.class, name = "serverTick", arguments = {})
 //public class DeepHoleRepairPatch {
 //
 //	public static boolean hasRun = false;

@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledIncineratorObjectEntity;
 import necesse.inventory.InventoryItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.CharcoalFuelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FueledIncineratorObjectEntity.class,
 		name = "isValidFuelItem",
 		arguments = {InventoryItem.class}

@@ -1,12 +1,12 @@
 package opusliews.patches;
 
 import necesse.engine.localization.Localization;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.gameTooltips.ListGameTooltips;
 import necesse.inventory.item.toolItem.shovelToolItem.ShovelToolItem;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ShovelToolItem.class,
 		name = "addToolTooltips",
 		arguments = {ListGameTooltips.class}

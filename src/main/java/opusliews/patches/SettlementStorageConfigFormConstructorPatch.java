@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.awt.Point;
 import necesse.engine.localization.message.GameMessage;
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementStorageConfigForm;
 import necesse.inventory.Inventory;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockUI;
 import opusliews.logging.Logging;
 
-@ModConstructorPatch(
+@DSConstructorPatch(
 		target = SettlementStorageConfigForm.class,
 		arguments = {
 				String.class,

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.GameRandom;
 import necesse.inventory.lootTable.LootTable;
 import necesse.inventory.lootTable.LootTablePresets;
@@ -8,7 +8,7 @@ import necesse.level.maps.presets.Preset;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenPresetMarker;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Preset.class,
 		name = "addInventory",
 		arguments = {LootTable.class, GameRandom.class, int.class, int.class, Object[].class}

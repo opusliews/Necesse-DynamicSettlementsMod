@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.progression.EarlyHealthProgressionSystem;
 import opusliews.progression.GuideProgressionSystem;
 
-@ModMethodPatch(target = PlayerMob.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = PlayerMob.class, name = "serverTick", arguments = {})
 public class PlayerMobEarlyProgressionTickPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This PlayerMob player) {

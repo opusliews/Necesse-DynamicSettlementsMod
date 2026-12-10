@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.Packet;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.PacketWriter;
@@ -13,7 +13,7 @@ import opusliews.multilevelsettlement.SettlementLevelStorageActionSupport;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 import opusliews.network.PacketSettlementStorageSync;
 
-@ModMethodPatch(target = RemoveSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
+@DSMethodPatch(target = RemoveSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
 public class RemoveSettlementStorageMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This RemoveSettlementStorageAction action, @Advice.Argument(0) PacketReader reader) {

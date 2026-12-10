@@ -3,7 +3,7 @@ package opusliews.patches;
 import java.awt.Rectangle;
 import java.util.LinkedList;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.window.WindowManager;
 import necesse.gfx.forms.MainGameFormManager;
 import necesse.gfx.forms.components.FormComponent;
@@ -11,7 +11,7 @@ import necesse.gfx.forms.components.FormContentBox;
 import necesse.gfx.forms.presets.sidebar.SidebarComponent;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(target = MainGameFormManager.class, name = "fixSidebar", arguments = {})
+@DSMethodPatch(target = MainGameFormManager.class, name = "fixSidebar", arguments = {})
 public class StoryObjectiveSidebarWidthPatch {
 	public static final float expandedSidebarWidthFraction = 0.40F;
 	public static final int minExpandedSidebarWidth = 500;

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.TileDamageResult;
 import necesse.entity.mobs.Attacker;
@@ -9,7 +9,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.damage.DamageRepairLevelData;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Level.class,
 		name = "onTileDamaged",
 		arguments = {GameTile.class, int.class, int.class, Attacker.class, ServerClient.class, TileDamageResult.class}

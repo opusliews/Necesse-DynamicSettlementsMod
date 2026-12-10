@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import necesse.engine.input.Input;
 import necesse.engine.input.controller.ControllerInput;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectLayerRegistry;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.engine.util.GameMath;
@@ -22,7 +22,7 @@ import java.awt.*;
 import java.awt.geom.Point2D;
 
 /** Bridges custom right-click wood actions to directional controller attack only. */
-@ModMethodPatch(target = PlayerMob.class, name = "runClientControllerAttack", arguments = {PlayerInventorySlot.class})
+@DSMethodPatch(target = PlayerMob.class, name = "runClientControllerAttack", arguments = {PlayerInventorySlot.class})
 public class ControllerWoodActionsPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean enter(@Advice.This PlayerMob player, @Advice.Argument(0) PlayerInventorySlot slot) {

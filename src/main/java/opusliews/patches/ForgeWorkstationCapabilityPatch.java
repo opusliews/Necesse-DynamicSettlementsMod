@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.container.settlement.SettlementContainerObjectStatusManager;
 import necesse.inventory.container.settlement.SettlementDependantContainer;
 import necesse.engine.network.PacketReader;
@@ -14,7 +14,7 @@ import opusliews.logging.Logging;
  * source: the container capability bit. This leaves settlement storage buttons
  * and Dynamic Settlements task-board automation untouched.
  */
-@ModMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "<init>",
+@DSMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "<init>",
         arguments = {SettlementDependantContainer.class, Level.class, int.class, int.class, PacketReader.class})
 public class ForgeWorkstationCapabilityPatch {
     @Advice.OnMethodExit

@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 import opusliews.guard.GuardNeedsSystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "tickHunger", arguments = {})
+@DSMethodPatch(target = HumanMob.class, name = "tickHunger", arguments = {})
 public class GuardDutyHungerPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This HumanMob mob) {

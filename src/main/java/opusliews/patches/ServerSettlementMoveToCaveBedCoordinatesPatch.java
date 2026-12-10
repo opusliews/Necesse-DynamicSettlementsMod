@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.level.maps.Level;
 import necesse.inventory.container.settlement.events.SettlementSettlerBasicsEvent;
@@ -14,7 +14,7 @@ import opusliews.multilevelsettlement.SettlementLevelType;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 import opusliews.settlement.SettlementPlayerBedSystem;
 
-@ModMethodPatch(target = ServerSettlementData.class, name = "moveSettler", arguments = {int.class, int.class, int.class, ServerClient.class})
+@DSMethodPatch(target = ServerSettlementData.class, name = "moveSettler", arguments = {int.class, int.class, int.class, ServerClient.class})
 public class ServerSettlementMoveToCaveBedCoordinatesPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This ServerSettlementData settlement,

@@ -4,7 +4,7 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.GameMath;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.leaves.ChaserAINode;
@@ -14,7 +14,7 @@ import necesse.level.maps.LevelObjectHit;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ChaserAINode.class,
 		name = "hasLineOfSightToTarget",
 		arguments = {Mob.class, float.class, float.class, float.class, Mob.class, float.class}

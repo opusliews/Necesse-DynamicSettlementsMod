@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.AINode;
 import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
@@ -16,7 +16,7 @@ import opusliews.breaching.ZombieBreaching;
 
 import java.awt.*;
 
-@ModConstructorPatch(target = BehaviourTreeAI.class, arguments = {Mob.class, AINode.class, AIMover.class})
+@DSConstructorPatch(target = BehaviourTreeAI.class, arguments = {Mob.class, AINode.class, AIMover.class})
 public class ZombieBreachingAIPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Argument(0) Mob mob, @Advice.Argument(1) AINode tree) {

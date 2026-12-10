@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.MobWasHitEvent;
@@ -14,7 +14,7 @@ import opusliews.durability.DurabilityAction;
 import opusliews.durability.DurabilityContext;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Mob.class,
 		name = "isServerHit",
 		arguments = {GameDamage.class, float.class, float.class, float.class, Attacker.class}

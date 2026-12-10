@@ -3,12 +3,12 @@ package opusliews.patches;
 import java.util.ArrayList;
 
 import necesse.engine.journal.JournalEntry;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.JournalRegistry;
 import net.bytebuddy.asm.Advice;
 import opusliews.journal.GuideJournalRegistry;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = JournalRegistry.class,
 		name = "getJournalEntries",
 		arguments = {}

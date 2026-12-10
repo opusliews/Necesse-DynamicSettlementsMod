@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.ChickenMob;
 import necesse.inventory.lootTable.LootTable;
 import necesse.inventory.lootTable.lootItem.LootItem;
@@ -8,7 +8,7 @@ import net.bytebuddy.asm.Advice;
 
 import static opusliews.DSItemRegistry.featherStringID;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ChickenMob.class,
 		name = "getLootTable",
 		arguments = {}

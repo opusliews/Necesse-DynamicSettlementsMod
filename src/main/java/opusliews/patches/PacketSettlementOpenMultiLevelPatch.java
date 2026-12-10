@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.NetworkPacket;
 import necesse.engine.network.packet.PacketOpenContainer;
 import necesse.engine.network.packet.PacketSettlementOpen;
@@ -15,7 +15,7 @@ import opusliews.multilevelsettlement.SettlementLevelDomain;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 
 /** Allows the normal settlement hotkey to open the canonical settlement while on its cave level. */
-@ModMethodPatch(target = PacketSettlementOpen.class, name = "processServer", arguments = {NetworkPacket.class, Server.class, ServerClient.class})
+@DSMethodPatch(target = PacketSettlementOpen.class, name = "processServer", arguments = {NetworkPacket.class, Server.class, ServerClient.class})
 public class PacketSettlementOpenMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.Argument(1) Server server, @Advice.Argument(2) ServerClient client) {

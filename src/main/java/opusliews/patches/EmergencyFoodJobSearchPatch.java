@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
 import necesse.entity.mobs.ai.behaviourTree.leaves.HumanJobSearchingAINode;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlerStarvationSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanJobSearchingAINode.class,
 		name = "tick",
 		arguments = {HumanMob.class, Blackboard.class}

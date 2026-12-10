@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import java.awt.geom.Line2D;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
@@ -10,7 +10,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.CharcoalPitSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = TileItem.class,
 		name = "canPlace",
 		arguments = {Level.class, int.class, int.class, PlayerMob.class, Line2D.class, InventoryItem.class, GNDItemMap.class}

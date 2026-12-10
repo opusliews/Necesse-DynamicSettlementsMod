@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.save.SaveData;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
@@ -8,7 +8,7 @@ import opusliews.progression.EarlyHealthProgressionSystem;
 import opusliews.progression.GuideProgressionSystem;
 import opusliews.worldgengating.WorldgenStationProgressionSystem;
 
-@ModMethodPatch(target = PlayerMob.class, name = "addLoadedCharacterSaveData", arguments = {SaveData.class})
+@DSMethodPatch(target = PlayerMob.class, name = "addLoadedCharacterSaveData", arguments = {SaveData.class})
 public class PlayerMobEarlyProgressionCharacterSavePatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This PlayerMob player, @Advice.Argument(0) SaveData save) {

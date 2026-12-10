@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import necesse.engine.localization.message.LocalMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.gfx.forms.presets.containerComponent.mob.ShopContainerForm;
 import necesse.inventory.container.mob.ShopContainer;
@@ -15,7 +15,7 @@ import opusliews.network.PacketBuilderRoadRepairToggle;
 import opusliews.network.PacketGuardDutyToggle;
 import opusliews.network.PacketGuardLevelAssignment;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ShopContainerForm.class,
 		name = "addAdventurePartyDialogueOptions",
 		arguments = {}

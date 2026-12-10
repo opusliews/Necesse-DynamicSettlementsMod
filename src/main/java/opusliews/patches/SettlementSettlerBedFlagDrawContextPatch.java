@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.camera.GameCamera;
 import necesse.inventory.container.settlement.data.SettlementSettlerData;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementBedLevelIndicatorSystem;
 
-@ModMethodPatch(target = SettlementSettlerData.class, name = "getSettlerFlagDrawOptionsTile", arguments = {int.class, int.class, GameCamera.class, SettlementSettlerData.FaceDrawOptionsGetter.class})
+@DSMethodPatch(target = SettlementSettlerData.class, name = "getSettlerFlagDrawOptionsTile", arguments = {int.class, int.class, GameCamera.class, SettlementSettlerData.FaceDrawOptionsGetter.class})
 public class SettlementSettlerBedFlagDrawContextPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter() {

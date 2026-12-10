@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import necesse.level.maps.levelData.settlementData.zones.SettlementWorkZone;
 import net.bytebuddy.asm.Advice;
@@ -8,7 +8,7 @@ import opusliews.logging.Logging;
 import opusliews.zones.SettlementIndependentZoneSystem;
 import opusliews.zones.LevelScopedWorkZoneManager;
 
-@ModMethodPatch(target = SettlementWorkZoneManager.class, name = "getZone", arguments = {int.class})
+@DSMethodPatch(target = SettlementWorkZoneManager.class, name = "getZone", arguments = {int.class})
 public class SettlementWorkZoneManagerGetZoneIndependentPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementWorkZoneManager manager, @Advice.Argument(0) int uniqueID, @Advice.Return(readOnly = false) SettlementWorkZone result) {

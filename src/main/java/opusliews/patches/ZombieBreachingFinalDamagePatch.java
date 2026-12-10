@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.PathBreakDownLevelData;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreachingDamageLimiter;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PathBreakDownLevelData.class,
 		name = "getFinalDamage",
 		arguments = {int.class, int.class, int.class}

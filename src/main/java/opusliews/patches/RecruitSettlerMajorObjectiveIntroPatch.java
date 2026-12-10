@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.gfx.forms.presets.HelpForms;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
         target = HelpForms.class,
         name = "openHelpForm",
         arguments = {String.class, Client.class, GNDItemMap.class}

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledProcessingInventoryObjectEntity;
 import necesse.entity.objectEntity.ProcessingForgeObjectEntity;
 import necesse.inventory.InventoryItem;
@@ -9,7 +9,7 @@ import necesse.inventory.container.slots.ContainerSlot;
 import net.bytebuddy.asm.Advice;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ContainerSlot.class,
 		name = "getItemStackLimit",
 		arguments = {InventoryItem.class}

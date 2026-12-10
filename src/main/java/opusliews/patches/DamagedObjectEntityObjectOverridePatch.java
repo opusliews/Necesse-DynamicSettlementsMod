@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.DamagedObjectEntity;
 import necesse.entity.ObjectDamageResult;
 import net.bytebuddy.asm.Advice;
 import opusliews.damage.DamageRepairLevelData;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = DamagedObjectEntity.class,
 		name = "doObjectDamageOverride",
 		arguments = {int.class, int.class, boolean.class}

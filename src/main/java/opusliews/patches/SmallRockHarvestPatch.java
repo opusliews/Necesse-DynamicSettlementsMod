@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameObject.SingleRockSmall;
@@ -8,7 +8,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.EarlyGameStoneSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = GameObject.class,
 		name = "interact",
 		arguments = {Level.class, int.class, int.class, PlayerMob.class}

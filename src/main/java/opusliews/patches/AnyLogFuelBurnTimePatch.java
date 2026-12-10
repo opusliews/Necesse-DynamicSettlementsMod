@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.AnyLogFueledInventoryObjectEntity;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.CharcoalFuelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = AnyLogFueledInventoryObjectEntity.class,
 		name = "getNextFuelBurnTime",
 		arguments = {boolean.class}

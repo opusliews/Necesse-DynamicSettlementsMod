@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
@@ -20,7 +20,7 @@ import opusliews.DynamicSettlements;
 import opusliews.earlygame.EarlyGameStoneSystem;
 import opusliews.item.SharpenedStoneItem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = StonePlaceableItem.class,
 		name = "onAttack",
 		arguments = {
@@ -99,7 +99,7 @@ public class StoneKnappingPatch {
 		level.entityManager.pickups.add(item.getPickupEntity(level, tileX * 32.0F + 16.0F, tileY * 32.0F + 16.0F));
 	}
 
-	@ModMethodPatch(
+	@DSMethodPatch(
 			target = Item.class,
 			name = "getAttackCooldownTime",
 			arguments = {InventoryItem.class, ItemAttackerMob.class}

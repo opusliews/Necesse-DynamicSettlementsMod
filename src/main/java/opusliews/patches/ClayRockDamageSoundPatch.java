@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.level.gameObject.GameObject;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = GameObject.class,
 		name = "playDamageSound",
 		arguments = {Level.class, int.class, int.class, boolean.class}

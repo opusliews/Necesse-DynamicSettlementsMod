@@ -4,7 +4,7 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.Locale;
 
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.gameAreaSearch.GameAreaStream;
 import necesse.entity.mobs.Mob;
@@ -30,7 +30,7 @@ import necesse.entity.mobs.friendly.PolarBearMob;
 import necesse.level.maps.levelData.settlementData.ZoneTester;
 import net.bytebuddy.asm.Advice;
 
-@ModConstructorPatch(
+@DSConstructorPatch(
 		target = BehaviourTreeAI.class,
 		arguments = {Mob.class, AINode.class, AIMover.class}
 )

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
@@ -8,7 +8,7 @@ import opusliews.zones.LevelScopedWorkZoneManager;
 import opusliews.zones.SettlementIndependentZoneActionSupport;
 import opusliews.zones.SettlementIndependentZoneSystem;
 
-@ModMethodPatch(target = SettlementWorkZoneManager.class, name = "removeZone", arguments = {int.class})
+@DSMethodPatch(target = SettlementWorkZoneManager.class, name = "removeZone", arguments = {int.class})
 public class SettlementWorkZoneManagerRemoveIndependentPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

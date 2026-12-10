@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.util.Collection;
 import java.util.function.Predicate;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.Inventory;
 import necesse.inventory.InventoryItem;
@@ -12,7 +12,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.MeltablePartSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Item.class,
 		name = "removeInventoryAmount",
 		arguments = {Level.class, PlayerMob.class, InventoryItem.class, Inventory.class, int.class, Ingredient.class, Predicate.class, int.class, Collection.class}

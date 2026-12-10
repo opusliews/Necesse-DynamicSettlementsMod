@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.zones.LevelScopedWorkZoneManager;
 import opusliews.zones.SettlementIndependentZoneSystem;
 
-@ModMethodPatch(target = SettlementWorkZoneManager.class, name = "tickJobs", arguments = {})
+@DSMethodPatch(target = SettlementWorkZoneManager.class, name = "tickJobs", arguments = {})
 public class SettlementWorkZoneManagerJobsIndependentPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementWorkZoneManager manager) {

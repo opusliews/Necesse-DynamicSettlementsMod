@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.itemAttacker.ItemAttackerMob;
@@ -8,7 +8,7 @@ import necesse.entity.mobs.summon.summonFollowingMob.attackingFollowingMob.Attac
 import net.bytebuddy.asm.Advice;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(target = AttackingFollowingMob.class, name = "canTarget", arguments = {Mob.class})
+@DSMethodPatch(target = AttackingFollowingMob.class, name = "canTarget", arguments = {Mob.class})
 public class TrapdoorSummonTargetPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

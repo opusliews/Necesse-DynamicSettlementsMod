@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.save.LoadData;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.SettlementInventory;
 import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementInventory.class,
 		name = "fromLoadData",
 		arguments = {ServerSettlementData.class, LoadData.class, int.class, int.class}

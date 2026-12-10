@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = InventoryItem.class,
 		name = "draw",
 		arguments = {PlayerMob.class, int.class, int.class, boolean.class, boolean.class}

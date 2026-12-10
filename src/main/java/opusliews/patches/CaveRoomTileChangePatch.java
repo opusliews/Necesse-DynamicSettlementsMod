@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.packet.PacketTileDamage;
 import necesse.entity.DamagedObjectEntity;
 import necesse.level.maps.Level;
@@ -8,7 +8,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCaveBedSystem;
 import opusliews.tile.DirtDensityLevelData;
 
-@ModMethodPatch(target = Level.class, name = "setTile", arguments = {int.class, int.class, int.class})
+@DSMethodPatch(target = Level.class, name = "setTile", arguments = {int.class, int.class, int.class})
 public class CaveRoomTileChangePatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(@Advice.This Level level,

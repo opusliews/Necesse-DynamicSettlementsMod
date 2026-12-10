@@ -2,14 +2,14 @@ package opusliews.patches;
 
 import java.util.LinkedList;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.levelEvent.settlementRaidEvent.SettlementRaidLevelEvent;
 import necesse.entity.mobs.hostile.ItemAttackerRaiderMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.raids.MultiLevelRaidSystem;
 import opusliews.sleep.SleepWarningSystem;
 
-@ModMethodPatch(target = SettlementRaidLevelEvent.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = SettlementRaidLevelEvent.class, name = "serverTick", arguments = {})
 public class SettlementRaidServerTickPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

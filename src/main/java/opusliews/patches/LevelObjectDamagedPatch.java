@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.ObjectDamageResult;
 import necesse.entity.mobs.Attacker;
@@ -14,7 +14,7 @@ import opusliews.breaching.ZombieBreaching;
 import opusliews.damage.DamageRepairLevelData;
 import opusliews.progression.EarlyHealthProgressionSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Level.class,
 		name = "onObjectDamaged",
 		arguments = {GameObject.class, int.class, int.class, int.class, Attacker.class, ServerClient.class, ObjectDamageResult.class}

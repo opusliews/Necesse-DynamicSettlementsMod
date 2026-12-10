@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.world.worldData.SettlementsWorldData;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
@@ -14,7 +14,7 @@ import opusliews.logging.Logging;
  * player starts near them. Once instantiated, the existing ensureRegionsLoaded
  * patches keep their surface and cave settlement regions resident and ticking.
  */
-@ModMethodPatch(target = SettlementsWorldData.class, name = "tick", arguments = {})
+@DSMethodPatch(target = SettlementsWorldData.class, name = "tick", arguments = {})
 public class SettlementsAlwaysLoadedPatch {
 	private static final Set<SettlementsWorldData> initialized = Collections.newSetFromMap(new WeakHashMap<>());
 

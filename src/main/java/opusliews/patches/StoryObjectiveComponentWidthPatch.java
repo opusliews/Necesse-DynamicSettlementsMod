@@ -1,10 +1,10 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.components.FormStoryObjectiveComponent;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(target = FormStoryObjectiveComponent.class, name = "reset", arguments = {})
+@DSMethodPatch(target = FormStoryObjectiveComponent.class, name = "reset", arguments = {})
 public class StoryObjectiveComponentWidthPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

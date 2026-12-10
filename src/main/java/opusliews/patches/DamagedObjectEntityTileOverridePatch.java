@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.DamagedObjectEntity;
 import necesse.entity.TileDamageResult;
 import net.bytebuddy.asm.Advice;
 import opusliews.damage.DamageRepairLevelData;
 
-@ModMethodPatch(target = DamagedObjectEntity.class, name = "doTileDamageOverride", arguments = {int.class})
+@DSMethodPatch(target = DamagedObjectEntity.class, name = "doTileDamageOverride", arguments = {int.class})
 public class DamagedObjectEntityTileOverridePatch {
 	@Advice.OnMethodExit
 	static void onExit(

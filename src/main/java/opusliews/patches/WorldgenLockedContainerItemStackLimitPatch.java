@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.Inventory;
 import necesse.inventory.InventoryItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Inventory.class,
 		name = "getItemStackLimit",
 		arguments = {int.class, InventoryItem.class}

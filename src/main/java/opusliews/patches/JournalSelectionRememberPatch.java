@@ -1,14 +1,14 @@
 package opusliews.patches;
 
 import necesse.engine.journal.JournalEntry;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.presets.containerComponent.journal.FormJournalEntryComponent;
 import necesse.inventory.lootTable.LootList;
 import net.bytebuddy.asm.Advice;
 import opusliews.journal.GuideJournalSelectionState;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FormJournalEntryComponent.class,
 		name = "setupBiomeData",
 		arguments = {JournalEntry.class, LootList.class, Client.class}

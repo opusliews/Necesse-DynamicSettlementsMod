@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.Inventory;
 import necesse.inventory.InventoryAddConsumer;
@@ -8,7 +8,7 @@ import necesse.inventory.InventoryItem;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Inventory.class,
 		name = "addItem",
 		arguments = {Level.class, PlayerMob.class, InventoryItem.class, String.class, InventoryAddConsumer.class}

@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.awt.Rectangle;
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.forms.presets.containerComponent.item.CraftingGuideContainerForm;
@@ -11,7 +11,7 @@ import necesse.inventory.container.item.CraftingGuideContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.craftingguide.CraftingGuideExtension;
 
-@ModMethodPatch(target = CraftingGuideContainerForm.class, name = "draw", arguments = {TickManager.class, PlayerMob.class, Rectangle.class})
+@DSMethodPatch(target = CraftingGuideContainerForm.class, name = "draw", arguments = {TickManager.class, PlayerMob.class, Rectangle.class})
 public class CraftingGuideContainerFormDrawPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

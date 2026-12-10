@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.container.mob.ShopContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.clay.ClayPackageSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ShopContainer.class,
 		name = "handleWorkItemsAction",
 		arguments = {ShopContainer.WorkItemsAction.class}

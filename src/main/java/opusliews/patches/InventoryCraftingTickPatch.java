@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.container.Container;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.InventoryCraftingTime;
 
-@ModMethodPatch(target = Container.class, name = "tick", arguments = {})
+@DSMethodPatch(target = Container.class, name = "tick", arguments = {})
 public class InventoryCraftingTickPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This Container container) {

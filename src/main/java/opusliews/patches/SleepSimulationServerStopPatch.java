@@ -2,13 +2,13 @@ package opusliews.patches;
 
 import java.util.function.Consumer;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.packet.PacketDisconnect;
 import necesse.engine.network.server.Server;
 import net.bytebuddy.asm.Advice;
 import opusliews.sleep.SleepSimulationSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Server.class,
 		name = "stop",
 		arguments = {PacketDisconnect.class, Consumer.class}

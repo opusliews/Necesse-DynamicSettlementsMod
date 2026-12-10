@@ -3,13 +3,13 @@ package opusliews.patches;
 import java.awt.Rectangle;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.forms.components.FormLabel;
 import net.bytebuddy.asm.Advice;
 import opusliews.sleep.DaytimeSleepLabelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FormLabel.class,
 		name = "draw",
 		arguments = {TickManager.class, PlayerMob.class, Rectangle.class}

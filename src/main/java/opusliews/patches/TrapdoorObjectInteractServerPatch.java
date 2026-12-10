@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.NetworkPacket;
 import necesse.engine.network.packet.PacketObjectInteract;
 import necesse.engine.network.server.Server;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.object.TrapdoorObject;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PacketObjectInteract.class,
 		name = "processServer",
 		arguments = {NetworkPacket.class, Server.class, ServerClient.class}

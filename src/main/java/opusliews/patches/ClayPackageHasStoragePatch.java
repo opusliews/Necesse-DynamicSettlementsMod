@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import necesse.engine.localization.message.LocalMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.GameObjectReservable;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.FoundJob;
@@ -14,7 +14,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.clay.ClayPackageSystem;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HasStorageLevelJob.class,
 		name = "getJobSequence",
 		arguments = {EntityJobWorker.class, FoundJob.class}

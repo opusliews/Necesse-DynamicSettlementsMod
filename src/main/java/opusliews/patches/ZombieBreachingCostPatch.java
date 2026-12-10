@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.level.gameObject.GameObject;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 
-@ModMethodPatch(target = Mob.class, name = "getPathBreakDownCost", arguments = {Level.class, int.class, int.class, GameObject.class})
+@DSMethodPatch(target = Mob.class, name = "getPathBreakDownCost", arguments = {Level.class, int.class, int.class, GameObject.class})
 public class ZombieBreachingCostPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

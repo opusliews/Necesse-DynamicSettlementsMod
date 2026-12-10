@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.lootTable.LootTable;
 import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.level.gameObject.SurfaceGrassObject;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SurfaceGrassObject.class,
 		name = "getLootTable",
 		arguments = {Level.class, int.class, int.class, int.class}

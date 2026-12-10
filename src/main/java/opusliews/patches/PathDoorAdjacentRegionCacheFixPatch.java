@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PathDoorOption;
 import net.bytebuddy.asm.Advice;
 import opusliews.path.PathDoorAdjacentRegionCacheFix;
 
-@ModMethodPatch(
+@DSMethodPatch(
         target = PathDoorOption.class,
         name = "canMoveToTile",
         arguments = {int.class, int.class, int.class, int.class, boolean.class}

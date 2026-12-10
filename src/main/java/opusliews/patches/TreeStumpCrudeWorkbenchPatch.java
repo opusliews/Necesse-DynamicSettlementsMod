@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.engine.network.Packet;
 import necesse.inventory.InventoryItem;
@@ -12,7 +12,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.DynamicSettlements;
 import opusliews.item.SharpenedStoneItem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ChairObject.class,
 		name = "interact",
 		arguments = {Level.class, int.class, int.class, PlayerMob.class}

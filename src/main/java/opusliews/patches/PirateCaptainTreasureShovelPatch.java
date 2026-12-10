@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.hostile.pirates.PirateCaptainMob;
 import necesse.inventory.lootTable.LootItemInterface;
 import necesse.inventory.lootTable.LootTable;
@@ -8,7 +8,7 @@ import necesse.inventory.lootTable.lootItem.LootItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.item.TreasureShovelItem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PirateCaptainMob.class,
 		name = "getLootTable",
 		arguments = {}

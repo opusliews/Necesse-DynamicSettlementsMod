@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.util.LinkedList;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.levelEvent.settlementRaidEvent.SettlementRaidLevelEvent;
 import necesse.entity.mobs.RaiderMobPhase;
 import necesse.entity.mobs.hostile.ItemAttackerRaiderMob;
@@ -11,7 +11,7 @@ import opusliews.raids.MultiLevelRaidSystem;
 import opusliews.raids.RaidPreparingProtectionSystem;
 import opusliews.sleep.SleepWarningSystem;
 
-@ModMethodPatch(target = SettlementRaidLevelEvent.class, name = "startRaid", arguments = {boolean.class})
+@DSMethodPatch(target = SettlementRaidLevelEvent.class, name = "startRaid", arguments = {boolean.class})
 public class SettlementRaidStartPatch {
 	@Advice.OnMethodEnter
 	public static boolean onEnter(@Advice.FieldValue("started") boolean started) {

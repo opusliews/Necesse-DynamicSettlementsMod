@@ -6,7 +6,7 @@
 //import net.bytebuddy.asm.Advice;
 //import opusliews.item.TreasureShovelItem;
 //
-//@ModMethodPatch(
+//@DSMethodPatch(
 //		target = TreasureShovelItem.class,
 //		name = "addToolTooltips",
 //		arguments = {ListGameTooltips.class}

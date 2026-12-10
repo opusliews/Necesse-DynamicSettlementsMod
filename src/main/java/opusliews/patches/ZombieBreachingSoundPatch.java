@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
 import necesse.engine.sound.gameSound.GameSound;
@@ -12,7 +12,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 import opusliews.damage.WeatheringMaterialTier;
 
-@ModMethodPatch(target = Mob.class, name = "onPathBreakDownHit", arguments = {LevelObject.class, boolean.class, boolean.class})
+@DSMethodPatch(target = Mob.class, name = "onPathBreakDownHit", arguments = {LevelObject.class, boolean.class, boolean.class})
 public class ZombieBreachingSoundPatch {
 	@Advice.OnMethodExit
 	static void onExit(@Advice.This Mob mob, @Advice.Argument(0) LevelObject lo) {

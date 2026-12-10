@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.entity.mobs.job.WorkInventory;
 import net.bytebuddy.asm.Advice;
 import opusliews.mobs.BuilderHumanMob;
 import opusliews.settler.HappinessScaledWorkInventory;
 
-@ModMethodPatch(target = HumanMob.class, name = "getWorkInventory", arguments = {})
+@DSMethodPatch(target = HumanMob.class, name = "getWorkInventory", arguments = {})
 public class HumanWorkInventoryHappinessPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

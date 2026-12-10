@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.gameObject.GameObject;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.CharcoalPitSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = GameObject.class,
 		name = "canPlace",
 		arguments = {Level.class, int.class, int.class, int.class, int.class, boolean.class, boolean.class}

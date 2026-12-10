@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.Packet;
 import necesse.engine.network.server.ServerClient;
 import necesse.inventory.container.object.CraftingStationContainer;
@@ -12,7 +12,7 @@ import opusliews.object.CrudeAnvilObject;
 import opusliews.object.DynamicCraftingStationObjectEntity;
 import necesse.level.maps.LevelObject;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = CraftingStationContainer.class,
 		name = "openAndSendContainer",
 		arguments = {int.class, ServerClient.class, Level.class, int.class, int.class}

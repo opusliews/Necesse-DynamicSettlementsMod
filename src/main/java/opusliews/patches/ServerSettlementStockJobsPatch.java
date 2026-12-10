@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ServerSettlementData.class,
 		name = "tickJobs",
 		arguments = {}

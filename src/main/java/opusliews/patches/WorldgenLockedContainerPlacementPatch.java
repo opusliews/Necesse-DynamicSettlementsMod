@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.placeableItem.objectItem.ObjectItem;
@@ -10,7 +10,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenCarriedStationSystem;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ObjectItem.class,
 		name = "onPlaceObject",
 		arguments = {GameObject.class, Level.class, int.class, int.class, int.class, int.class, ServerClient.class, InventoryItem.class}

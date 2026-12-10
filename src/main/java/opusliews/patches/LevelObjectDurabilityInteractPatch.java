@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerInventoryItemAttackSlot;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
@@ -11,7 +11,7 @@ import opusliews.durability.DurabilityAction;
 import opusliews.durability.DurabilityContext;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(target = LevelObject.class, name = "interact", arguments = {PlayerMob.class})
+@DSMethodPatch(target = LevelObject.class, name = "interact", arguments = {PlayerMob.class})
 public class LevelObjectDurabilityInteractPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This LevelObject levelObject, @Advice.Argument(0) PlayerMob player) {

@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import necesse.level.maps.levelData.settlementData.zones.SettlementHusbandryZone;
 import net.bytebuddy.asm.Advice;
 import opusliews.zones.SettlementWorkZoneLevelContextSupport;
 import opusliews.zones.SettlementWorkZonePersistenceSupport;
 
-@ModMethodPatch(target = SettlementHusbandryZone.class, name = "setSlaughterMaleRatio", arguments = {float.class})
+@DSMethodPatch(target = SettlementHusbandryZone.class, name = "setSlaughterMaleRatio", arguments = {float.class})
 public class SettlementHusbandryRatioLevelContextPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

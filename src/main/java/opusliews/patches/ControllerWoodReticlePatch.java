@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectLayerRegistry;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.entity.mobs.PlayerMob;
@@ -15,7 +15,7 @@ import opusliews.object.PlacedPlankRegistry;
 import java.awt.*;
 
 /** Make the normal red controller reticle show the actual log/plank placement tile. */
-@ModMethodPatch(target = Item.class, name = "getControllerAttackLevelPos",
+@DSMethodPatch(target = Item.class, name = "getControllerAttackLevelPos",
 		arguments = {Level.class, float.class, float.class, PlayerMob.class, InventoryItem.class})
 public class ControllerWoodReticlePatch {
 	@Advice.OnMethodExit

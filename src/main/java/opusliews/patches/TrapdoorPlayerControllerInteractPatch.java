@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import necesse.engine.Settings;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.camera.GameCamera;
 import necesse.gfx.drawOptions.DrawOptions;
@@ -12,7 +12,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.object.TrapdoorObject;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PlayerMob.class,
 		name = "getControllerInteractTarget",
 		arguments = {boolean.class, int.class, GameCamera.class}

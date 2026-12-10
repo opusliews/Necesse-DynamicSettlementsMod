@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.NetworkSettlementData;
 import necesse.level.maps.levelData.settlementData.settler.SettlerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementResidentSystem;
 
-@ModMethodPatch(target = SettlerMob.class, name = "isSettlerWithinSettlement", arguments = {NetworkSettlementData.class})
+@DSMethodPatch(target = SettlerMob.class, name = "isSettlerWithinSettlement", arguments = {NetworkSettlementData.class})
 public class SettlerMultiLevelWithinSettlementPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

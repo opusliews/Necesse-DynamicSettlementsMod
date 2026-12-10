@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.AbstractBeeHiveObjectEntity;
 import necesse.entity.objectEntity.ApiaryObjectEntity;
 import necesse.inventory.InventoryItem;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 import static opusliews.DSItemRegistry.honeycombFragmentStringID;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = AbstractBeeHiveObjectEntity.class,
 		name = "getHarvestSplitItems",
 		arguments = {}

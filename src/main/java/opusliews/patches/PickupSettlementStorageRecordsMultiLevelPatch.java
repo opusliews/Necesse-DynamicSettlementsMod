@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.activeJob.PickupSettlementStorageActiveJob;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 
 /** Returns the storage index for the settler's actual settlement level. */
-@ModMethodPatch(target = PickupSettlementStorageActiveJob.class, name = "getStorageRecords", arguments = {EntityJobWorker.class})
+@DSMethodPatch(target = PickupSettlementStorageActiveJob.class, name = "getStorageRecords", arguments = {EntityJobWorker.class})
 public class PickupSettlementStorageRecordsMultiLevelPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Argument(0) EntityJobWorker worker, @Advice.Return(readOnly = false) SettlementStorageRecords result) {

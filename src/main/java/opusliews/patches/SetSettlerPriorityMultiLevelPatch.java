@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.mobs.Mob;
@@ -24,7 +24,7 @@ import opusliews.logging.Logging;
  * patch can then return the resident mob regardless of which settlement level
  * currently owns it.
  */
-@ModMethodPatch(target = SetSettlerPriorityAction.class, name = "executePacket", arguments = {PacketReader.class, ServerSettlementData.class, ServerClient.class})
+@DSMethodPatch(target = SetSettlerPriorityAction.class, name = "executePacket", arguments = {PacketReader.class, ServerSettlementData.class, ServerClient.class})
 public class SetSettlerPriorityMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

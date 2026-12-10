@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.engine.world.World;
 import necesse.engine.world.WorldEntity;
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-@ModMethodPatch(target = WorldEntity.class, name = "initServer", arguments = {boolean.class})
+@DSMethodPatch(target = WorldEntity.class, name = "initServer", arguments = {boolean.class})
 public class EarlyGameWorldSpawnPatch {
 	@Advice.OnMethodEnter
 	public static boolean onEnter(

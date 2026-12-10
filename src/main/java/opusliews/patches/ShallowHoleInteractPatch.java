@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.FirestarterSystem;
 import opusliews.tile.CharcoalPitSystem;
 import opusliews.tile.ShallowHoleSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PlayerMob.class,
 		name = "runClientInteract",
 		arguments = {int.class, int.class, boolean.class}

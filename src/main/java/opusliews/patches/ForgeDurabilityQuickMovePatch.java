@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.ProcessingForgeObjectEntity;
 import necesse.inventory.container.Container;
 import necesse.inventory.container.object.FueledProcessingOEInventoryContainer;
@@ -8,7 +8,7 @@ import necesse.inventory.container.slots.ContainerSlot;
 import net.bytebuddy.asm.Advice;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Container.class,
 		name = "transferFromAmount",
 		arguments = {int.class, ContainerSlot.class, int.class}

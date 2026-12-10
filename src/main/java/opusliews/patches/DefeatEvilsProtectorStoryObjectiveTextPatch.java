@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import necesse.engine.localization.message.LocalMessage;
 import necesse.engine.localization.message.StaticMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.MobRegistry;
 import necesse.engine.storyObjectives.objectives.bossObjectives.DefeatBossStoryObjective;
 import necesse.engine.storyObjectives.objectives.bossObjectives.DefeatEvilsProtectorStoryObjective;
@@ -11,7 +11,7 @@ import necesse.gfx.forms.components.FormStoryObjectiveComponent;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = DefeatBossStoryObjective.class,
 		name = "setupFormComponent",
 		arguments = {FormStoryObjectiveComponent.class, FormFlow.class}

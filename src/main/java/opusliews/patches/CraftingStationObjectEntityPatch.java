@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.ObjectEntity;
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameObject.container.AlchemyTableObject;
@@ -16,7 +16,7 @@ import opusliews.object.CrudeAnvilObject;
 import opusliews.object.CrudeAnvilObjectEntity;
 import opusliews.object.WorkstationObjectEntity;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = GameObject.class,
 		name = "getNewObjectEntity",
 		arguments = {Level.class, int.class, int.class}

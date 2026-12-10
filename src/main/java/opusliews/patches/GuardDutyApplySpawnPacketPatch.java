@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketReader;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
@@ -13,7 +13,7 @@ import opusliews.guard.GuardLevelAssignmentSystem;
 import opusliews.multilevelsettlement.SettlementLevelPreference;
 import opusliews.multilevelsettlement.SettlementLevelPreferenceSystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "applySpawnPacket", arguments = {PacketReader.class})
+@DSMethodPatch(target = HumanMob.class, name = "applySpawnPacket", arguments = {PacketReader.class})
 public class GuardDutyApplySpawnPacketPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This HumanMob mob, @Advice.Argument(0) PacketReader reader) {

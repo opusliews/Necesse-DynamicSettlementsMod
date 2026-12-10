@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.GameLinkedList;
 import necesse.engine.world.WorldEntity;
 import necesse.inventory.InventoryItem;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementStoragePickupSlot.class,
 		name = "init",
 		arguments = {GameLinkedList.Element.class, WorldEntity.class}

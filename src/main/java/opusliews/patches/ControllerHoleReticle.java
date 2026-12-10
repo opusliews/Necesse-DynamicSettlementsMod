@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.Item;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import java.awt.*;
 
 /** Target the same hole tile as the controller interaction handler. */
-@ModMethodPatch(target = Item.class, name = "getControllerAttackLevelPos",
+@DSMethodPatch(target = Item.class, name = "getControllerAttackLevelPos",
 		arguments = {Level.class, float.class, float.class, PlayerMob.class, InventoryItem.class})
 public class ControllerHoleReticle {
 	@Advice.OnMethodExit

@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.List;
 import necesse.engine.commands.ChatCommand;
 import necesse.engine.commands.CommandsManager;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import net.bytebuddy.asm.Advice;
 import opusliews.commands.RepairCookingGuideCommand;
 
@@ -13,7 +13,7 @@ import opusliews.commands.RepairCookingGuideCommand;
  * This method returns a copy, so removing our hidden command here has no
  * effect on the registered server command used for execution.
  */
-@ModMethodPatch(target = CommandsManager.class, name = "getCommands", arguments = {})
+@DSMethodPatch(target = CommandsManager.class, name = "getCommands", arguments = {})
 public final class HideRepairCookingCommandAutocompletePatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Return List commands) {

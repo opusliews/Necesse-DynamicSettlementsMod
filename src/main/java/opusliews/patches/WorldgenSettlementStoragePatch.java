@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.InventoryRange;
 import necesse.level.maps.levelData.settlementData.SettlementInventory;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(target = SettlementInventory.class, name = "getInventoryRange", arguments = {})
+@DSMethodPatch(target = SettlementInventory.class, name = "getInventoryRange", arguments = {})
 public class WorldgenSettlementStoragePatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementInventory inventory, @Advice.Return(readOnly = false) InventoryRange result) {

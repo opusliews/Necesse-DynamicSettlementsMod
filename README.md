@@ -57,3 +57,6 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Added compatibility with Necesse 1.4.0
  - Fixed bug in crafting sync
  - Fixed bug: being pushed off from inside a closed trapdoor
+
+1.1.1:
+ - Greatly reduced game loading time and memory churn during startup by applying the mod's patches in a single pass.

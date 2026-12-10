@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.gameObject.container.FueledCraftingStationObject;
 import necesse.level.maps.Level;
 import necesse.level.maps.levelData.settlementData.SettlementRequestOptions;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FueledCraftingStationObject.class,
 		name = "getFuelRequestOptions",
 		arguments = {Level.class, int.class, int.class}

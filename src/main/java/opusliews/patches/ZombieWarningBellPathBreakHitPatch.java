@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.level.gameObject.DoorObject;
 import necesse.level.maps.LevelObject;
@@ -9,7 +9,7 @@ import opusliews.breaching.WarningBellSystem;
 import opusliews.breaching.ZombieBreaching;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Mob.class,
 		name = "onPathBreakDownHit",
 		arguments = {LevelObject.class, boolean.class, boolean.class}

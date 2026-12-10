@@ -3,14 +3,14 @@ package opusliews.patches;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.jobCondition.DoWhenThresholdsJobCondition;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 
-@ModMethodPatch(target = DoWhenThresholdsJobCondition.class, name = "isConditionMet", arguments = {EntityJobWorker.class, ServerSettlementData.class})
+@DSMethodPatch(target = DoWhenThresholdsJobCondition.class, name = "isConditionMet", arguments = {EntityJobWorker.class, ServerSettlementData.class})
 public class WorkstationThresholdMultiLevelPatch {
 	private static volatile Field thresholdsField;
 

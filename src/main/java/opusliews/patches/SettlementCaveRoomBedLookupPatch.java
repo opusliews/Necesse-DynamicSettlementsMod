@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.SettlementBed;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCaveBedSystem;
 
-@ModMethodPatch(target = ServerSettlementData.class, name = "addOrValidateBed", arguments = {int.class, int.class, boolean.class})
+@DSMethodPatch(target = ServerSettlementData.class, name = "addOrValidateBed", arguments = {int.class, int.class, boolean.class})
 public class SettlementCaveRoomBedLookupPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This ServerSettlementData settlement,

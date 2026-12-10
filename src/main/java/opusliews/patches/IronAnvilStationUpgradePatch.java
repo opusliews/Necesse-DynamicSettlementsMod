@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.inventory.recipe.Ingredient;
 import necesse.level.gameObject.container.CraftingStationUpgrade;
@@ -8,7 +8,7 @@ import necesse.level.gameObject.container.IronAnvilObject;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(target = IronAnvilObject.class, name = "getStationUpgrade", arguments = {})
+@DSMethodPatch(target = IronAnvilObject.class, name = "getStationUpgrade", arguments = {})
 public class IronAnvilStationUpgradePatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Return(readOnly = false) CraftingStationUpgrade result) {

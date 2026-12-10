@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "tickRecreationUsage", arguments = {})
+@DSMethodPatch(target = HumanMob.class, name = "tickRecreationUsage", arguments = {})
 public class GuardDutyRecreationUsagePatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This HumanMob mob) {

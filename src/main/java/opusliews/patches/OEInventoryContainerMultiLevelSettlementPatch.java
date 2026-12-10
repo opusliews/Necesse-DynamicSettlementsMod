@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.Packet;
 import necesse.engine.network.PacketWriter;
 import necesse.engine.network.packet.PacketOpenContainer;
@@ -15,7 +15,7 @@ import opusliews.logging.Logging;
 import opusliews.multilevelsettlement.SettlementLevelObjectStatusSupport;
 
 /** Supplies the logical surface settlement to chest containers opened on a linked cave level. */
-@ModMethodPatch(target = OEInventoryContainer.class, name = "openAndSendContainer", arguments = {int.class, ServerClient.class, Level.class, int.class, int.class, Packet.class})
+@DSMethodPatch(target = OEInventoryContainer.class, name = "openAndSendContainer", arguments = {int.class, ServerClient.class, Level.class, int.class, int.class, Packet.class})
 public class OEInventoryContainerMultiLevelSettlementPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

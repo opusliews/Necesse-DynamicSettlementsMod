@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementContainerForm;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementWorkPrioritiesForm;
 import necesse.inventory.container.settlement.SettlementContainer;
@@ -8,7 +8,7 @@ import necesse.engine.network.client.Client;
 import net.bytebuddy.asm.Advice;
 import opusliews.charcoal.CharcoalProductionPriorityUI;
 
-@ModConstructorPatch(
+@DSConstructorPatch(
 		target = SettlementWorkPrioritiesForm.class,
 		arguments = {Client.class, SettlementContainer.class, SettlementContainerForm.class}
 )

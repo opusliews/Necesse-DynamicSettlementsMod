@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.lootTable.LootItemInterface;
 import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.inventory.lootTable.lootItem.OneOfTicketLootItems;
@@ -8,7 +8,7 @@ import necesse.inventory.lootTable.presets.DeepCrateLootTable;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(target = DeepCrateLootTable.class, name = "<init>", arguments = {LootItemInterface.class})
+@DSMethodPatch(target = DeepCrateLootTable.class, name = "<init>", arguments = {LootItemInterface.class})
 public class DeepCrateLootTableRemoveTorchPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This DeepCrateLootTable table, @Advice.Argument(0) LootItemInterface bars) {

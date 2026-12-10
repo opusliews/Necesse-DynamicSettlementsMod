@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.awt.Rectangle;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.LevelIdentifier;
 import necesse.entity.objectEntity.ObjectEntity;
 import necesse.entity.objectEntity.interfaces.OEInventory;
@@ -17,7 +17,7 @@ import opusliews.multilevelsettlement.SettlementLevelDomain;
 import opusliews.multilevelsettlement.SettlementLevelType;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 
-@ModMethodPatch(target = ServerSettlementData.class, name = "getRaidOptions", arguments = {boolean.class})
+@DSMethodPatch(target = ServerSettlementData.class, name = "getRaidOptions", arguments = {boolean.class})
 public class SettlementRaidWealthMultiLevelPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This ServerSettlementData settlement,

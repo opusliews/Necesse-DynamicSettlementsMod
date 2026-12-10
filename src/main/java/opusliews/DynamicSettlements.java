@@ -70,6 +70,7 @@ import opusliews.multilevelsettlement.SettlementCaveBedSystem;
 import opusliews.multilevelsettlement.SettlementLevelPreferenceSystem;
 import opusliews.network.*;
 import opusliews.object.*;
+import opusliews.patching.PatchInstaller;
 import opusliews.settler.JobRequestLevelData;
 import opusliews.settler.BuilderSettler;
 import opusliews.settler.CarpenterSettler;
@@ -86,6 +87,8 @@ import java.util.List;
 @ModEntry
 public class DynamicSettlements {
 	public ModSettings initSettings() {
+		// Necesse calls initSettings() before it would apply patches, so this is where the mod applies its own.
+		PatchInstaller.install();
 		return new DynamicSettlementsSettings();
 	}
 
@@ -491,6 +494,12 @@ public class DynamicSettlements {
 
 			outlinedArrowTexture = GameTexture.fromFile("ui/outlinedarrow");
 		}
+
+		// Loading allocates in a short burst, which makes the G1 collector reserve far more heap than the
+		// game keeps using (~1.4 GB reserved vs ~250 MB live), and it does not shrink on its own. One
+		// collection here lets it return that memory to the OS. Necesse launches with
+		// -XX:+ExplicitGCInvokesConcurrent, so this runs concurrently instead of pausing the game.
+		System.gc();
 	}
 
 	private static void makeGrassObjectsCompostable() {

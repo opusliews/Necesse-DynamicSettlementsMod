@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.storyObjectives.StoryObjectiveManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.story.GuideStoryObjectiveRegistry;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = StoryObjectiveManager.class,
 		name = "hasCompletedObjective",
 		arguments = {String.class}

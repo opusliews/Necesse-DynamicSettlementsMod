@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.PickupSettlementStorageActiveJob;
 import net.bytebuddy.asm.Advice;
 import opusliews.clay.ClayPackageSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PickupSettlementStorageActiveJob.class,
 		name = "perform",
 		arguments = {}

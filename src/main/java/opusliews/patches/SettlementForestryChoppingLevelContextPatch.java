@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementWorkZoneManager;
 import necesse.level.maps.levelData.settlementData.zones.SettlementForestryZone;
 import net.bytebuddy.asm.Advice;
 import opusliews.zones.SettlementWorkZoneLevelContextSupport;
 import opusliews.zones.SettlementWorkZonePersistenceSupport;
 
-@ModMethodPatch(target = SettlementForestryZone.class, name = "setChoppingAllowed", arguments = {boolean.class})
+@DSMethodPatch(target = SettlementForestryZone.class, name = "setChoppingAllowed", arguments = {boolean.class})
 public class SettlementForestryChoppingLevelContextPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCrossLevelCommandSystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = HumanMob.class, name = "serverTick", arguments = {})
 public class CrossLevelCommandServerTickPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This HumanMob human) {

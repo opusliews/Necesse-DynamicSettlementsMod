@@ -1,10 +1,10 @@
 package necesse.gfx.forms.presets;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockUI;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ItemCategoriesFilterForm.ItemForm.class,
 		name = "fixDimensions",
 		arguments = {}

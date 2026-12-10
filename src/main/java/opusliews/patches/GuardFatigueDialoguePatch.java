@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 
 import necesse.engine.localization.Localization;
 import necesse.engine.localization.message.StaticMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.gfx.forms.presets.containerComponent.mob.DialogueForm;
@@ -14,7 +14,7 @@ import necesse.gfx.gameTooltips.StringTooltips;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardFatigueSystem;
 
-@ModMethodPatch(target = DialogueForm.class, name = "getPersonalityData", arguments = {HumanMob.class})
+@DSMethodPatch(target = DialogueForm.class, name = "getPersonalityData", arguments = {HumanMob.class})
 public class GuardFatigueDialoguePatch {
 	@Advice.OnMethodExit
 	public static void onExit(

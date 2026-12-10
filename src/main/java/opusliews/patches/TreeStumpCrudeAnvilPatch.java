@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
@@ -12,7 +12,7 @@ import opusliews.DSItemRegistry;
 import opusliews.earlygame.CrudeAnvilFeature;
 import opusliews.forge.MeltablePartSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ChairObject.class,
 		name = "interact",
 		arguments = {Level.class, int.class, int.class, PlayerMob.class}

@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.MaskShaderOptions;
 import necesse.entity.mobs.Mob;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.ShallowHoleTile;
 
-@ModMethodPatch(target = Mob.class, name = "getSwimMaskShaderOptions", arguments = {float.class})
+@DSMethodPatch(target = Mob.class, name = "getSwimMaskShaderOptions", arguments = {float.class})
 public class ShallowHolePlayerMaskPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

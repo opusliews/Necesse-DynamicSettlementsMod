@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementStorageManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.VanillaForgeWorkstationCleanup;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(target = SettlementStorageManager.class, name = "assignWorkstation", arguments = {int.class, int.class, boolean.class})
+@DSMethodPatch(target = SettlementStorageManager.class, name = "assignWorkstation", arguments = {int.class, int.class, boolean.class})
 public class VanillaForgeWorkstationAssignBlockPatch {
     @Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
     public static boolean onEnter(@Advice.This SettlementStorageManager manager,

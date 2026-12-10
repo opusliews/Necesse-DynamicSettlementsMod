@@ -1,13 +1,13 @@
 package opusliews.patches;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.forms.MainGameFormManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.FirstNightDeathSkipSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = MainGameFormManager.class,
 		name = "draw",
 		arguments = {TickManager.class, PlayerMob.class}

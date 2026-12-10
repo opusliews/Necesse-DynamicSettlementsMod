@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.itemAttacker.ItemAttackSlot;
@@ -11,7 +11,7 @@ import opusliews.durability.DurabilityAction;
 import opusliews.durability.DurabilityContext;
 import opusliews.durability.ItemDurabilitySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PlayerMob.class,
 		name = "runItemLevelInteract",
 		arguments = {ItemInteractAction.class, InventoryItem.class, int.class, int.class, int.class, ItemAttackSlot.class, GNDItemMap.class}

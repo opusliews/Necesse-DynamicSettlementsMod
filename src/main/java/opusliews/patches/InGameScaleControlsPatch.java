@@ -4,7 +4,7 @@ import necesse.engine.Settings;
 import necesse.engine.input.Input;
 import necesse.engine.input.InputEvent;
 import necesse.engine.localization.Localization;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.state.MainGame;
 import necesse.engine.util.GameMath;
 import necesse.engine.window.GameWindow;
@@ -23,7 +23,7 @@ public class InGameScaleControlsPatch {
 	public static boolean previousKeypadAddDown;
 	public static boolean previousKeypadSubtractDown;
 
-	@ModMethodPatch(
+	@DSMethodPatch(
 			target = MainGame.class,
 			name = "frameTick",
 			arguments = {necesse.engine.gameLoop.tickManager.TickManager.class, GameWindow.class}

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.DropOffSettlementStorageActiveJob;
@@ -8,7 +8,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.clay.ClayPackageSystem;
 import opusliews.crafting.CraftingAutoStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = DropOffSettlementStorageActiveJob.class,
 		name = "perform",
 		arguments = {}

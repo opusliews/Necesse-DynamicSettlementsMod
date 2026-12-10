@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.inventory.container.customAction.EmptyCustomAction;
 import necesse.inventory.container.settlement.SettlementContainerObjectStatusManager;
@@ -17,7 +17,7 @@ import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 
 /** Replaces object-container workstation configuration with the level-aware cave workstation manager. */
-@ModMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "<init>", arguments = {SettlementDependantContainer.class, necesse.level.maps.Level.class, int.class, int.class, necesse.engine.network.PacketReader.class})
+@DSMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "<init>", arguments = {SettlementDependantContainer.class, necesse.level.maps.Level.class, int.class, int.class, necesse.engine.network.PacketReader.class})
 public class SettlementContainerObjectWorkstationActionMultiLevelPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

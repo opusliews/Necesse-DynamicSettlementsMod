@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameObject.container.CraftingStationObject;
@@ -8,7 +8,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.object.DynamicCraftingStationObjectEntity;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = CraftingStationObject.class,
 		name = "performUpgrade",
 		arguments = {GameObject.class, Level.class, int.class, int.class, ServerClient.class}

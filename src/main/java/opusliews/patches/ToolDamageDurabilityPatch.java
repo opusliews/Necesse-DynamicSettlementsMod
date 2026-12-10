@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.InventoryItem;
@@ -15,7 +15,7 @@ import opusliews.settlement.SettlementChestProtectionSystem;
 
 import java.awt.geom.Line2D;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ToolDamageItem.class,
 		name = "runLevelDamage",
 		arguments = {Level.class, int.class, int.class, int.class, int.class, int.class, PlayerMob.class, Line2D.class, InventoryItem.class, int.class, GNDItemMap.class}

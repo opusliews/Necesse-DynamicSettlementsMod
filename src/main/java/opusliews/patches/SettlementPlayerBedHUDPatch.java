@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementContainerForm;
 import net.bytebuddy.asm.Advice;
 import opusliews.settlement.PlayerSettlementBedHUD;
 
-@ModMethodPatch(target = SettlementContainerForm.class, name = "init", arguments = {})
+@DSMethodPatch(target = SettlementContainerForm.class, name = "init", arguments = {})
 public class SettlementPlayerBedHUDPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementContainerForm form) {

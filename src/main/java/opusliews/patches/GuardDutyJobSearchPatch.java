@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
 import necesse.entity.mobs.ai.behaviourTree.leaves.HumanJobSearchingAINode;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
@@ -9,7 +9,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 import opusliews.guard.GuardNeedsSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanJobSearchingAINode.class,
 		name = "tick",
 		arguments = {HumanMob.class, Blackboard.class}

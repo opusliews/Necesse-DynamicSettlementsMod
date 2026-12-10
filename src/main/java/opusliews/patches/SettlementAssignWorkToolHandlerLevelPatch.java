@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementAssignWorkToolHandler;
 import necesse.level.maps.levelData.settlementData.zones.SettlementWorkZone;
 import net.bytebuddy.asm.Advice;
@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementAssignWorkToolHandler.class,
 		name = "addOptionsAndTooltips",
 		arguments = {Point.class, Consumer.class, Consumer.class}

@@ -1,14 +1,14 @@
 package opusliews.patches;
 
 import necesse.engine.Settings;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.state.MainGame;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.gfx.gameTooltips.GameTooltips;
 import net.bytebuddy.asm.Advice;
 import opusliews.progression.EarlyHealthProgressionSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = MainGame.class,
 		name = "drawStatusIconsCentered",
 		arguments = {int.class, int.class, GameTexture.class, GameTexture.class, float.class, float.class, float.class, int.class, int.class, int.class, GameTooltips.class}

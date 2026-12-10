@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.InventoryRange;
 import necesse.inventory.itemFilter.ItemCategoriesFilter;
@@ -8,7 +8,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ItemCategoriesFilter.class,
 		name = "getAddAmount",
 		arguments = {Level.class, InventoryItem.class, InventoryRange.class, boolean.class}

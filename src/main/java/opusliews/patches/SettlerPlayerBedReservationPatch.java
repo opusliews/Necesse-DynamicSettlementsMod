@@ -2,14 +2,14 @@ package opusliews.patches;
 
 import necesse.engine.localization.message.GameMessage;
 import necesse.engine.localization.message.LocalMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementBed;
 import necesse.level.maps.levelData.settlementData.settler.Settler;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.settlement.SettlementPlayerBedSystem;
 
-@ModMethodPatch(target = Settler.class, name = "canUseBed", arguments = {SettlementBed.class})
+@DSMethodPatch(target = Settler.class, name = "canUseBed", arguments = {SettlementBed.class})
 public class SettlerPlayerBedReservationPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Argument(0) SettlementBed bed, @Advice.Return(readOnly = false) GameMessage result) {

@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementAssignWorkForm;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLadderAssignUI;
 import opusliews.multilevelsettlement.SettlementStorageAssignUI;
 import opusliews.multilevelsettlement.SettlementWorkstationAssignUI;
 
-@ModMethodPatch(target = SettlementAssignWorkForm.class, name = "updateHudElements", arguments = {})
+@DSMethodPatch(target = SettlementAssignWorkForm.class, name = "updateHudElements", arguments = {})
 public class SettlementAssignWorkLadderHudPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(@Advice.This SettlementAssignWorkForm form) {

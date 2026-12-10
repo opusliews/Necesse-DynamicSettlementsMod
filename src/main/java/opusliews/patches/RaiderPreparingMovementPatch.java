@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.RaiderMobPhase;
 import necesse.entity.mobs.ai.behaviourTree.util.AIMover;
 import necesse.entity.mobs.hostile.ItemAttackerRaiderMob;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(target = AIMover.class, name = "tick", arguments = {Mob.class})
+@DSMethodPatch(target = AIMover.class, name = "tick", arguments = {Mob.class})
 public class RaiderPreparingMovementPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.Argument(0) Mob mob, @Advice.Local("result") boolean result) {

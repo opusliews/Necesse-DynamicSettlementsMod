@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.presets.containerComponent.item.CraftingGuideContainerForm;
 import necesse.inventory.container.item.CraftingGuideContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.craftingguide.CraftingGuideExtension;
 
-@ModMethodPatch(target = CraftingGuideContainerForm.class, name = "<init>", arguments = {Client.class, CraftingGuideContainer.class})
+@DSMethodPatch(target = CraftingGuideContainerForm.class, name = "<init>", arguments = {Client.class, CraftingGuideContainer.class})
 public class CraftingGuideContainerFormSetupPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

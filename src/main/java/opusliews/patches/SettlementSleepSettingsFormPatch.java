@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.Form;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementSettingsForm;
 import net.bytebuddy.asm.Advice;
 import opusliews.forms.SettlementSleepSettingsFormSystem;
 
-@ModMethodPatch(target = SettlementSettingsForm.class, name = "update", arguments = {})
+@DSMethodPatch(target = SettlementSettingsForm.class, name = "update", arguments = {})
 public class SettlementSleepSettingsFormPatch {
 	@Advice.OnMethodExit
 	public static void onExit(

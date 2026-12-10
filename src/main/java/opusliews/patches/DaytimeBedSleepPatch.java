@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.container.BedContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.sleep.SleepSimulationSystem;
 
-@ModMethodPatch(target = BedContainer.class, name = "tick", arguments = {})
+@DSMethodPatch(target = BedContainer.class, name = "tick", arguments = {})
 public class DaytimeBedSleepPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(@Advice.This BedContainer container) {

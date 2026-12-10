@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.CampfireObjectEntity;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.Item;
 import net.bytebuddy.asm.Advice;
 import opusliews.earlygame.CharcoalFuelSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = CampfireObjectEntity.class,
 		name = "isSettlementStorageItemDisabled",
 		arguments = {Item.class}

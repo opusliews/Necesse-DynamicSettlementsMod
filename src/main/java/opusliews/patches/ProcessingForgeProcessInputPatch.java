@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledProcessingTechInventoryObjectEntity;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.ForgeCookingSystem;
 
-@ModMethodPatch(target = FueledProcessingTechInventoryObjectEntity.class, name = "processInput", arguments = {})
+@DSMethodPatch(target = FueledProcessingTechInventoryObjectEntity.class, name = "processInput", arguments = {})
 public class ProcessingForgeProcessInputPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This FueledProcessingTechInventoryObjectEntity objectEntity) {

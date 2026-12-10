@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.job.EntityJobWorker;
 import necesse.entity.mobs.job.FoundJob;
 import necesse.entity.mobs.job.JobSequence;
@@ -8,7 +8,7 @@ import necesse.level.maps.levelData.jobs.HaulFromLevelJob;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.CraftingAutoStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HaulFromLevelJob.class,
 		name = "getJobSequence",
 		arguments = {EntityJobWorker.class, FoundJob.class}

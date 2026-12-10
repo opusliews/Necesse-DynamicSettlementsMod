@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.gameObject.furniture.SettlerBedObject;
 import necesse.level.maps.LevelObject;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
@@ -9,7 +9,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 import opusliews.multilevelsettlement.SettlementPersonalityLevelSystem;
 
-@ModMethodPatch(target = ClumsySettlerPersonality.class, name = "isValidObject", arguments = {ServerSettlementData.class, LevelObject.class})
+@DSMethodPatch(target = ClumsySettlerPersonality.class, name = "isValidObject", arguments = {ServerSettlementData.class, LevelObject.class})
 public class ClumsyPersonalityCaveStoragePatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.Argument(0) ServerSettlementData settlement,

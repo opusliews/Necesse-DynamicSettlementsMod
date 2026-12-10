@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledProcessingInventoryObjectEntity;
 import necesse.entity.objectEntity.ProcessingForgeObjectEntity;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.ForgeManualCleanupSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FueledProcessingInventoryObjectEntity.class,
 		name = "serverTick",
 		arguments = {}

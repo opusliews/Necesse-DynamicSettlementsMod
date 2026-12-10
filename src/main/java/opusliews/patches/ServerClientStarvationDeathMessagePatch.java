@@ -1,12 +1,12 @@
 package opusliews.patches;
 
 import necesse.engine.localization.message.GameMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlerStarvationSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
         target = ServerClient.class,
         name = "sendChatMessage",
         arguments = {GameMessage.class}

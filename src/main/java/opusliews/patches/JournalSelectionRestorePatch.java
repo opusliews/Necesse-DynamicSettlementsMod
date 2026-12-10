@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.presets.containerComponent.journal.JournalContainerForm;
 import necesse.inventory.container.AdventureJournalContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.journal.GuideJournalSelectionState;
 
-@ModConstructorPatch(
+@DSConstructorPatch(
 		target = JournalContainerForm.class,
 		arguments = {Client.class, AdventureJournalContainer.class}
 )

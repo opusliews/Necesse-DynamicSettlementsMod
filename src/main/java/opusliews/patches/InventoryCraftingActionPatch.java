@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.container.Container;
 import necesse.inventory.recipe.Recipe;
 import net.bytebuddy.asm.Advice;
@@ -8,7 +8,7 @@ import opusliews.crafting.InventoryCraftingTime;
 import opusliews.progression.GuideProgressionSystem;
 import opusliews.worldgengating.WorldgenStationProgressionSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Container.class,
 		name = "applyCraftingAction",
 		arguments = {int.class, int.class, int.class, boolean.class}

@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.util.List;
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.camera.GameCamera;
 import necesse.gfx.drawables.OrderableDrawables;
@@ -10,7 +10,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.deephole.DeepHoleSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = PlayerMob.class,
 		name = "addDrawables",
 		arguments = {

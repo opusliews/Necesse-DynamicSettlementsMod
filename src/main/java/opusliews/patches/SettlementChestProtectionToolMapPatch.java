@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import necesse.engine.input.InputID;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
 import necesse.engine.window.WindowManager;
 import necesse.inventory.item.toolItem.TileDamageOption;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.settlement.SettlementChestProtectionSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ToolDamageItem.class,
 		name = "setupAttackMapContentHitTile",
 		arguments = {GNDItemMap.class, Level.class, TileDamageOption.class}

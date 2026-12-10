@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.MobWasHitEvent;
 import net.bytebuddy.asm.Advice;
 import opusliews.sleep.SleepAttackWakeSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Mob.class,
 		name = "isHit",
 		arguments = {MobWasHitEvent.class, Attacker.class}

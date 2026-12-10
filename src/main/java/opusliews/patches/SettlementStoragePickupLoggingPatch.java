@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.InventoryRange;
 import necesse.level.maps.levelData.settlementData.SettlementInventory;
@@ -9,7 +9,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementStoragePickupSlot.class,
 		name = "pickupItem",
 		arguments = {}

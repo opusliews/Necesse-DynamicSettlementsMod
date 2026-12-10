@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.GameDamage;
 import necesse.entity.mobs.Mob;
@@ -8,7 +8,7 @@ import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardFatigueSystem;
 
-@ModMethodPatch(target = GameDamage.class, name = "getTotalDamage", arguments = {Mob.class, Attacker.class, float.class})
+@DSMethodPatch(target = GameDamage.class, name = "getTotalDamage", arguments = {Mob.class, Attacker.class, float.class})
 public class GuardFatigueDealtDamagePatch {
 	@Advice.OnMethodExit
 	public static void onExit(

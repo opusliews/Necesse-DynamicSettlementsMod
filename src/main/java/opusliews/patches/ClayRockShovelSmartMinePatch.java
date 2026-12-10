@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.Settings;
 import necesse.engine.input.Input;
 import necesse.engine.input.controller.ControllerInput;
@@ -16,7 +16,7 @@ import necesse.inventory.item.toolItem.ToolType;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ToolDamageItem.class,
 		name = "getFirstSmartHitTile",
 		arguments = {Level.class, PlayerMob.class, InventoryItem.class, int.class, int.class}

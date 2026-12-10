@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.lang.reflect.Field;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.engine.util.LevelIdentifier;
 import necesse.gfx.forms.Form;
@@ -16,7 +16,7 @@ import opusliews.logging.Logging;
 import opusliews.network.PacketOpenSettlementStorage;
 
 /** Uses the level-aware storage packet for the storage button on linked cave inventory forms. */
-@ModMethodPatch(target = SettlementObjectStatusFormManager.class, name = "addStorageConfigButton", arguments = {Form.class, int.class, int.class})
+@DSMethodPatch(target = SettlementObjectStatusFormManager.class, name = "addStorageConfigButton", arguments = {Form.class, int.class, int.class})
 public class SettlementObjectStatusStorageButtonMultiLevelPatch {
 	private static final Field clickedEventsField;
 

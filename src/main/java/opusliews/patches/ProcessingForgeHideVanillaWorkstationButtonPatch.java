@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.Form;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementObjectStatusFormManager;
 import necesse.inventory.container.settlement.SettlementContainerObjectStatusManager;
@@ -10,7 +10,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
 /** Suppress the *vanilla workstation* button on the Forge, without touching storage or task boards. */
-@ModMethodPatch(target = SettlementObjectStatusFormManager.class,
+@DSMethodPatch(target = SettlementObjectStatusFormManager.class,
         name = "addWorkstationConfigButton", arguments = {Form.class, int.class, int.class})
 public class ProcessingForgeHideVanillaWorkstationButtonPatch {
     @Advice.OnMethodExit

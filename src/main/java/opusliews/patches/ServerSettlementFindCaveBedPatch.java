@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.LevelSettler;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.SettlementBed;
@@ -13,7 +13,7 @@ import opusliews.multilevelsettlement.SettlementLevelType;
 import opusliews.multilevelsettlement.SettlementMultiLevelSystem;
 import opusliews.multilevelsettlement.SettlerBedReservationSystem;
 
-@ModMethodPatch(target = ServerSettlementData.class, name = "findBedForSettler", arguments = {LevelSettler.class})
+@DSMethodPatch(target = ServerSettlementData.class, name = "findBedForSettler", arguments = {LevelSettler.class})
 public class ServerSettlementFindCaveBedPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.Argument(0) LevelSettler settler, @Advice.Return(readOnly = false) SettlementBed result) {

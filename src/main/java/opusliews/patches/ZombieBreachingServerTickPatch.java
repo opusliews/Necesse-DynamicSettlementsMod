@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 
-@ModMethodPatch(target = Mob.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = Mob.class, name = "serverTick", arguments = {})
 public class ZombieBreachingServerTickPatch {
 	@Advice.OnMethodEnter
 	static void onEnter(@Advice.This Mob mob) {

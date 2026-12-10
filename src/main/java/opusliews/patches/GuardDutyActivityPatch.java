@@ -1,14 +1,14 @@
 package opusliews.patches;
 
 import necesse.engine.localization.message.LocalMessage;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 import opusliews.guard.GuardNeedsSystem;
 
-@ModMethodPatch(target = HumanMob.class, name = "serverTick", arguments = {})
+@DSMethodPatch(target = HumanMob.class, name = "serverTick", arguments = {})
 public class GuardDutyActivityPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This HumanMob mob) {

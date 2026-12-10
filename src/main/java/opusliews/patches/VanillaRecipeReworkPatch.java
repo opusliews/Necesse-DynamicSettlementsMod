@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.recipe.Recipes;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.VanillaRecipeRework;
 
 import java.util.ArrayList;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Recipes.class,
 		name = "getDefaultRecipes",
 		arguments = {}

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.entity.objectEntity.InventoryObjectEntity;
 import necesse.gfx.forms.position.FormFixedPosition;
@@ -9,7 +9,7 @@ import necesse.inventory.container.object.OEInventoryContainer;
 import net.bytebuddy.asm.Advice;
 import opusliews.object.StringWeavedSackObject;
 
-@ModMethodPatch(target = OEInventoryContainerForm.class, name = "<init>", arguments = {Client.class, OEInventoryContainer.class})
+@DSMethodPatch(target = OEInventoryContainerForm.class, name = "<init>", arguments = {Client.class, OEInventoryContainer.class})
 public class StringWeavedSackInventoryLayoutPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This OEInventoryContainerForm form, @Advice.Argument(1) OEInventoryContainer container) {

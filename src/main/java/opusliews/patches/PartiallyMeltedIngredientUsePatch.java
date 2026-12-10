@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.inventory.Inventory;
 import necesse.inventory.InventoryItem;
@@ -10,7 +10,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.MeltablePartSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = Item.class,
 		name = "useIngredientAmount",
 		arguments = {Level.class, PlayerMob.class, Inventory.class, int.class, InventoryItem.class, String.class, IngredientUser.class}

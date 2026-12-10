@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import necesse.engine.journal.JournalEntry;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.components.FormContentBox;
 import necesse.gfx.forms.presets.containerComponent.journal.FormJournalEntryComponent;
@@ -11,7 +11,7 @@ import opusliews.journal.GuideJournalEntry;
 import opusliews.journal.GuideJournalFormRenderer;
 import opusliews.journal.GuideJournalRegistry;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = FormJournalEntryComponent.class,
 		name = "setupBiomeData",
 		arguments = {JournalEntry.class, LootList.class, Client.class}

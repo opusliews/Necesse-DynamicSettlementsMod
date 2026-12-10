@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketReader;
 import necesse.inventory.container.settlement.actions.storage.PriorityLimitSettlementStorageAction;
 import necesse.inventory.container.settlement.events.SettlementDataEvent;
@@ -11,7 +11,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageActionSupport;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 
-@ModMethodPatch(target = PriorityLimitSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
+@DSMethodPatch(target = PriorityLimitSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
 public class PriorityLimitSettlementStorageMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This PriorityLimitSettlementStorageAction action, @Advice.Argument(0) PacketReader reader) {

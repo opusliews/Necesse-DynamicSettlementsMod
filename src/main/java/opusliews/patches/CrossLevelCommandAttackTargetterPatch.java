@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
@@ -9,7 +9,7 @@ import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCrossLevelCommandSystem;
 
-@ModMethodPatch(target = CommandAttackTargetterAINode.class, name = "tick", arguments = {Mob.class, Blackboard.class})
+@DSMethodPatch(target = CommandAttackTargetterAINode.class, name = "tick", arguments = {Mob.class, Blackboard.class})
 public class CrossLevelCommandAttackTargetterPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This CommandAttackTargetterAINode node,

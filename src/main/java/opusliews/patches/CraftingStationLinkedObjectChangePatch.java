@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.CraftingStationLinkCache;
 
-@ModMethodPatch(target = Level.class, name = "replaceObjectEntity", arguments = {int.class, int.class})
+@DSMethodPatch(target = Level.class, name = "replaceObjectEntity", arguments = {int.class, int.class})
 public class CraftingStationLinkedObjectChangePatch {
     @Advice.OnMethodExit
     public static void onExit(

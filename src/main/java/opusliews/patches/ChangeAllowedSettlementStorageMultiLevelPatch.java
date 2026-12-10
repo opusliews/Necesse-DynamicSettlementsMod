@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketReader;
 import necesse.engine.registries.ItemRegistry;
 import necesse.inventory.container.settlement.actions.storage.ChangeAllowedSettlementStorageAction;
@@ -13,7 +13,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelStorageActionSupport;
 import opusliews.multilevelsettlement.SettlementLevelStorageManager;
 
-@ModMethodPatch(target = ChangeAllowedSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
+@DSMethodPatch(target = ChangeAllowedSettlementStorageAction.class, name = "executePacket", arguments = {PacketReader.class})
 public class ChangeAllowedSettlementStorageMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This ChangeAllowedSettlementStorageAction action, @Advice.Argument(0) PacketReader reader) {

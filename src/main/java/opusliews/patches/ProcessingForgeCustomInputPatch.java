@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.objectEntity.FueledProcessingTechInventoryObjectEntity;
 import necesse.inventory.InventoryItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.forge.ForgeCookingSystem;
 
-@ModMethodPatch(target = FueledProcessingTechInventoryObjectEntity.class, name = "isValidInputItem", arguments = {InventoryItem.class})
+@DSMethodPatch(target = FueledProcessingTechInventoryObjectEntity.class, name = "isValidInputItem", arguments = {InventoryItem.class})
 public class ProcessingForgeCustomInputPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This FueledProcessingTechInventoryObjectEntity objectEntity,

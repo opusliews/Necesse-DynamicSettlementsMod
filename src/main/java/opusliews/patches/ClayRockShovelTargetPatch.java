@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import java.awt.geom.Line2D;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.ObjectLayerRegistry;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.engine.util.GameMath;
@@ -15,7 +15,7 @@ import necesse.inventory.item.toolItem.ToolType;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ToolDamageItem.class,
 		name = "getTileDamageOption",
 		arguments = {Level.class, int.class, int.class, PlayerMob.class, Line2D.class, InventoryItem.class, boolean.class}

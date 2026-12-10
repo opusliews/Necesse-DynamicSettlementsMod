@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.PacketWriter;
 import necesse.inventory.container.settlement.SettlementContainerObjectStatusManager;
 import necesse.level.maps.Level;
@@ -9,7 +9,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementLevelObjectStatusSupport;
 
 /** Writes level-aware storage/workstation status into settlement-aware object containers. */
-@ModMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "writeContent", arguments = {ServerSettlementData.class, Level.class, int.class, int.class, PacketWriter.class})
+@DSMethodPatch(target = SettlementContainerObjectStatusManager.class, name = "writeContent", arguments = {ServerSettlementData.class, Level.class, int.class, int.class, PacketWriter.class})
 public class SettlementContainerObjectStatusWriteMultiLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

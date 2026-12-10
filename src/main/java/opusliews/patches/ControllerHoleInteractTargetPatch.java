@@ -3,7 +3,7 @@ package opusliews.patches;
 import necesse.engine.Settings;
 import necesse.engine.input.Input;
 import necesse.engine.input.controller.ControllerInput;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.registries.TileRegistry;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.camera.GameCamera;
@@ -32,7 +32,7 @@ import java.awt.geom.Point2D;
 /** Provide a controller LT interaction target for pit operations.
  * Unlike the red attack reticle, this target also controls Necesse's white LT selection outline.
  */
-@ModMethodPatch(target = PlayerMob.class, name = "getControllerInteractTarget",
+@DSMethodPatch(target = PlayerMob.class, name = "getControllerInteractTarget",
 		arguments = {boolean.class, int.class, GameCamera.class})
 public class ControllerHoleInteractTargetPatch {
 	@Advice.OnMethodExit

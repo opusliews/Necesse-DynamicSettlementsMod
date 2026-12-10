@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementStorageManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlementFoodAvailabilityCache;
 
-@ModMethodPatch(target = SettlementStorageManager.class, name = "removeStorage", arguments = {int.class, int.class, boolean.class})
+@DSMethodPatch(target = SettlementStorageManager.class, name = "removeStorage", arguments = {int.class, int.class, boolean.class})
 public class SettlementFoodCacheStorageRemovePatch {
     @Advice.OnMethodExit
     public static void onExit(@Advice.This SettlementStorageManager manager) {

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.engine.registries.ObjectRegistry;
 import necesse.entity.DamagedObjectEntity;
@@ -13,7 +13,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 import opusliews.network.PacketClayDiggingSound;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = ToolDamageItem.class,
 		name = "runTileDamage",
 		arguments = {

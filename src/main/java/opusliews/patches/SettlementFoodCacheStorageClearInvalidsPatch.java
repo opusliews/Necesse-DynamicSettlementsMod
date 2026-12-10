@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.SettlementStorageManager;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlementFoodAvailabilityCache;
 
-@ModMethodPatch(target = SettlementStorageManager.class, name = "clearInvalids", arguments = {})
+@DSMethodPatch(target = SettlementStorageManager.class, name = "clearInvalids", arguments = {})
 public class SettlementFoodCacheStorageClearInvalidsPatch {
     @Advice.OnMethodEnter
     public static int onEnter(@Advice.This SettlementStorageManager manager) {

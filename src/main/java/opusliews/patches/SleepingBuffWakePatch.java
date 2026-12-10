@@ -1,13 +1,13 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.MobWasHitEvent;
 import necesse.entity.mobs.buffs.ActiveBuff;
 import necesse.entity.mobs.buffs.staticBuffs.SleepingBuff;
 import net.bytebuddy.asm.Advice;
 import opusliews.sleep.SleepAttackWakeSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SleepingBuff.class,
 		name = "onWasHit",
 		arguments = {ActiveBuff.class, MobWasHitEvent.class}

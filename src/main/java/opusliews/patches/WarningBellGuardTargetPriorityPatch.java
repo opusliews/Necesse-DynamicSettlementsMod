@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.util.ComputedValue;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.trees.HumanTargetFinderAI;
@@ -10,7 +10,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.breaching.WarningBellSystem;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanTargetFinderAI.class,
 		name = "isValidTarget",
 		arguments = {HumanMob.class, Mob.class, boolean.class, boolean.class, ComputedValue.class, boolean.class}

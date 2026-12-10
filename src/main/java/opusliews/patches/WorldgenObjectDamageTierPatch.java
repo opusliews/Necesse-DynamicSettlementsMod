@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.DamagedObjectEntity;
 import net.bytebuddy.asm.Advice;
 import opusliews.worldgengating.WorldgenLockedContainerSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = DamagedObjectEntity.class,
 		name = "doObjectDamage",
 		arguments = {int.class, int.class, float.class, necesse.entity.mobs.Attacker.class, necesse.engine.network.server.ServerClient.class, boolean.class, int.class, int.class}

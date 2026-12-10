@@ -2,7 +2,7 @@ package opusliews.patches;
 
 import necesse.engine.GameEvents;
 import necesse.engine.events.players.ObjectInteractEvent;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.packet.PacketObjectInteract;
 import necesse.entity.mobs.PlayerMob;
 import necesse.level.gameObject.ObjectHoverHitbox;
@@ -13,7 +13,7 @@ import opusliews.deephole.DeepHoleSystem;
 import opusliews.object.TrapdoorObject;
 import opusliews.trapdoor.TrapdoorSystem;
 
-@ModMethodPatch(target = PlayerMob.class, name = "runClientInteract", arguments = {int.class, int.class, boolean.class})
+@DSMethodPatch(target = PlayerMob.class, name = "runClientInteract", arguments = {int.class, int.class, boolean.class})
 public class TrapdoorPlayerInteractPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

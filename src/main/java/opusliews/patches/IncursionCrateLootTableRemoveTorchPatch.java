@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.inventory.lootTable.lootItem.OneOfTicketLootItems;
 import necesse.inventory.lootTable.presets.IncursionCrateLootTable;
@@ -8,7 +8,7 @@ import necesse.inventory.lootTable.presets.IncursionLootLists;
 import net.bytebuddy.asm.Advice;
 import opusliews.logging.Logging;
 
-@ModMethodPatch(target = IncursionCrateLootTable.class, name = "<init>", arguments = {})
+@DSMethodPatch(target = IncursionCrateLootTable.class, name = "<init>", arguments = {})
 public class IncursionCrateLootTableRemoveTorchPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This IncursionCrateLootTable table) {

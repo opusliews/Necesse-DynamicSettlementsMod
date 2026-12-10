@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
@@ -9,7 +9,7 @@ import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCrossLevelCommandSystem;
 
-@ModMethodPatch(target = HumanCommandFollowMobAINode.class, name = "tickFollowing", arguments = {Mob.class, HumanMob.class, Blackboard.class})
+@DSMethodPatch(target = HumanCommandFollowMobAINode.class, name = "tickFollowing", arguments = {Mob.class, HumanMob.class, Blackboard.class})
 public class CrossLevelCommandFollowAIPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This HumanCommandFollowMobAINode node,

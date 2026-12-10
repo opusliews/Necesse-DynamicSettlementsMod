@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.ObjectDamageResult;
 import necesse.entity.mobs.Attacker;
@@ -10,7 +10,7 @@ import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.ZombieBreaching;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = DoorObject.class,
 		name = "onPathBreakDown",
 		arguments = {Level.class, int.class, int.class, int.class, Attacker.class, int.class, int.class}

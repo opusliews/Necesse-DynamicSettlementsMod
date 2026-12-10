@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.levelData.settlementData.LevelSettler;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCaveBedSystem;
 
-@ModMethodPatch(target = LevelSettler.class, name = "updateHome", arguments = {})
+@DSMethodPatch(target = LevelSettler.class, name = "updateHome", arguments = {})
 public class LevelSettlerCaveBedHomePatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This LevelSettler settler) {

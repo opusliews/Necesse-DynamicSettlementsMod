@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.entity.mobs.Attacker;
 import necesse.level.gameObject.GameObject;
@@ -11,7 +11,7 @@ import opusliews.settlement.SettlementPlayerBedSystem;
 
 import java.util.ArrayList;
 
-@ModMethodPatch(target = GameObject.class, name = "onDestroyed", arguments = {Level.class, int.class, int.class, int.class, Attacker.class, ServerClient.class, ArrayList.class})
+@DSMethodPatch(target = GameObject.class, name = "onDestroyed", arguments = {Level.class, int.class, int.class, int.class, Attacker.class, ServerClient.class, ArrayList.class})
 public class SettlementLadderDestroyedPatch {
 	@Advice.OnMethodEnter
 	public static void onEnter(

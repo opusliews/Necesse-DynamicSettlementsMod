@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.network.server.ServerClient;
 import necesse.inventory.container.Container;
 import net.bytebuddy.asm.Advice;
 import opusliews.crafting.InventoryCraftingTime;
 
-@ModMethodPatch(target = ServerClient.class, name = "updateInventoryContainer", arguments = {})
+@DSMethodPatch(target = ServerClient.class, name = "updateInventoryContainer", arguments = {})
 public class InventoryCraftingServerContainerPatch {
 	@Advice.OnMethodEnter
 	public static Container onEnter(@Advice.FieldValue("inventoryContainer") Container inventoryContainer) {

@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.level.maps.Level;
 import net.bytebuddy.asm.Advice;
 import opusliews.damage.DamageRepairLevelData;
@@ -9,7 +9,7 @@ import opusliews.settler.JobRequestLevelData;
 import opusliews.tile.CharcoalPitLevelData;
 import opusliews.worldgengating.WorldgenGatingLevelData;
 
-@ModMethodPatch(target = Level.class, name = "onLoadingComplete", arguments = {})
+@DSMethodPatch(target = Level.class, name = "onLoadingComplete", arguments = {})
 public class LevelLoadingCompletePatch {
 	@Advice.OnMethodEnter
 	static void onEnter(@Advice.This Level level) {

@@ -1,11 +1,11 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.gfx.forms.presets.containerComponent.settlement.SettlementRestrictForm;
 import net.bytebuddy.asm.Advice;
 import opusliews.network.PacketSettlementIndependentZonesRequest;
 
-@ModMethodPatch(target = SettlementRestrictForm.class, name = "init", arguments = {})
+@DSMethodPatch(target = SettlementRestrictForm.class, name = "init", arguments = {})
 public class SettlementRestrictIndependentZonesSyncPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementRestrictForm form) {

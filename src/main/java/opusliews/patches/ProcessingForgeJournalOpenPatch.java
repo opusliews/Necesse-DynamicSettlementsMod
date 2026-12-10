@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.level.gameObject.ProcessingForgeObject;
 import necesse.level.maps.Level;
@@ -8,7 +8,7 @@ import net.bytebuddy.asm.Advice;
 import opusliews.progression.GuideProgressionSystem;
 
 /** Reveals Auto Forging when the player opens a Forge's interface. */
-@ModMethodPatch(target = ProcessingForgeObject.class, name = "interact",
+@DSMethodPatch(target = ProcessingForgeObject.class, name = "interact",
         arguments = {Level.class, int.class, int.class, PlayerMob.class})
 public class ProcessingForgeJournalOpenPatch {
     @Advice.OnMethodExit

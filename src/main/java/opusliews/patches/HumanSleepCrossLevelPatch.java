@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
 import necesse.entity.mobs.ai.behaviourTree.leaves.HumanSleepAINode;
@@ -8,7 +8,7 @@ import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCrossLevelSleepSystem;
 
-@ModMethodPatch(target = HumanSleepAINode.class, name = "tickNode", arguments = {HumanMob.class, Blackboard.class})
+@DSMethodPatch(target = HumanSleepAINode.class, name = "tickNode", arguments = {HumanMob.class, Blackboard.class})
 public class HumanSleepCrossLevelPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(@Advice.This HumanSleepAINode node,

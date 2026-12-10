@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.engine.save.SaveData;
 import necesse.level.maps.levelData.settlementData.SettlementInventory;
 import net.bytebuddy.asm.Advice;
 import opusliews.stock.SettlementStockSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = SettlementInventory.class,
 		name = "addSaveData",
 		arguments = {SaveData.class}

@@ -1,12 +1,12 @@
 package opusliews.patches;
 
 import java.awt.Point;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.ai.path.TilePathfinding;
 import net.bytebuddy.asm.Advice;
 import opusliews.tile.FireHazardPathing;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = TilePathfinding.class,
 		name = "checkCanPassDoorOrTile",
 		arguments = {Point.class}

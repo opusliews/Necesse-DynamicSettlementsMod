@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.job.FoundJob;
 import necesse.entity.mobs.job.JobFinder;
 import net.bytebuddy.asm.Advice;
 import opusliews.multilevelsettlement.SettlementCrossLevelJobSystem;
 
-@ModMethodPatch(target = JobFinder.class, name = "findJob", arguments = {boolean.class})
+@DSMethodPatch(target = JobFinder.class, name = "findJob", arguments = {boolean.class})
 public class CrossLevelJobFinderPatch {
 	@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 	public static boolean onEnter(

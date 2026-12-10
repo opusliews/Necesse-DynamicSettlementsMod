@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
 import necesse.entity.mobs.ai.behaviourTree.leaves.HumanSleepAINode;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
@@ -8,7 +8,7 @@ import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.guard.GuardDutySystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanSleepAINode.class,
 		name = "tick",
 		arguments = {HumanMob.class, Blackboard.class}

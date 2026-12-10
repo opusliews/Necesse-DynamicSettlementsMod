@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModConstructorPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.entity.mobs.friendly.human.humanShop.PirateHumanMob;
 import necesse.entity.mobs.friendly.human.humanShop.SellingShopItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.item.TreasureShovelItem;
 
-@ModConstructorPatch(
+@DSConstructorPatch(
 		target = PirateHumanMob.class,
 		arguments = {}
 )

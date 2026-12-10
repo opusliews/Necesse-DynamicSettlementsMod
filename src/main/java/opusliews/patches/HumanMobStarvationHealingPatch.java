@@ -1,12 +1,12 @@
 package opusliews.patches;
 
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.friendly.human.HumanMob;
 import net.bytebuddy.asm.Advice;
 import opusliews.hunger.SettlerStarvationSystem;
 
-@ModMethodPatch(
+@DSMethodPatch(
 		target = HumanMob.class,
 		name = "setHealthHidden",
 		arguments = {int.class, float.class, float.class, Attacker.class, boolean.class}

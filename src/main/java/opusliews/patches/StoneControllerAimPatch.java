@@ -1,7 +1,7 @@
 package opusliews.patches;
 
 import java.awt.Point;
-import necesse.engine.modLoader.annotations.ModMethodPatch;
+import opusliews.patching.DSMethodPatch;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.camera.GameCamera;
 import necesse.inventory.InventoryItem;
@@ -13,7 +13,7 @@ import opusliews.earlygame.StoneControllerAim;
 
 /** StonePlaceableItem normally suppresses the reticle and targets gravel-placement tiles. */
 public class StoneControllerAimPatch {
-	@ModMethodPatch(target = PlaceableItem.class, name = "getControllerAttackLevelPos", arguments = {Level.class, float.class, float.class, PlayerMob.class, InventoryItem.class})
+	@DSMethodPatch(target = PlaceableItem.class, name = "getControllerAttackLevelPos", arguments = {Level.class, float.class, float.class, PlayerMob.class, InventoryItem.class})
 	public static class Position {
 		@Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
 		public static boolean enter(@Advice.This PlaceableItem item) { return item instanceof StonePlaceableItem; }
@@ -24,7 +24,7 @@ public class StoneControllerAimPatch {
 		}
 	}
 
-	@ModMethodPatch(target = PlaceableItem.class, name = "drawControllerAimPos", arguments = {GameCamera.class, Level.class, PlayerMob.class, InventoryItem.class})
+	@DSMethodPatch(target = PlaceableItem.class, name = "drawControllerAimPos", arguments = {GameCamera.class, Level.class, PlayerMob.class, InventoryItem.class})
 	public static class Reticle {
 		@Advice.OnMethodExit
 		public static void exit(@Advice.This PlaceableItem stone, @Advice.Argument(0) GameCamera camera, @Advice.Argument(1) Level level, @Advice.Argument(2) PlayerMob player) {
