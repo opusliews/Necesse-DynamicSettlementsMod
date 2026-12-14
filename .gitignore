@@ -28,3 +28,6 @@ replay_pid*
 /.gradle/
 /vanilla-resources-reference/
 /vanilla-resources-reference-Audio/
+
+# Local in-game test bridge (dev tooling, never shipped)
+/testbridge/

@@ -60,3 +60,7 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 
 1.1.1:
  - Greatly reduced game loading time and memory churn during startup by applying the mod's patches in a single pass.
+
+1.1.2:
+ - Party settlers now follow you down cave ladders outside your settlement.
+ - Unhappy settlers no longer leave your adventure party on strike. Their strike is paused while they're in the party.

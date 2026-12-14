@@ -97,6 +97,7 @@ public final class SettlementCrossLevelCommandSystem {
 		SettlementLevelType sourceType = domain.getLevelType(human.getLevel().getIdentifier());
 		SettlementLevelType targetType = domain.getLevelType(commander.playerMob.getLevel().getIdentifier());
 		if (sourceType == null || targetType == null || sourceType == targetType) return false;
+		if (!isMobWithinSettlement(domain, human) || !domain.isTileWithinBounds(commander.playerMob.getLevel().getIdentifier(), Math.floorDiv(x, 32), Math.floorDiv(y, 32))) return false;
 
 		human.cancelJob();
 		human.commandFollowMob = null;
@@ -220,7 +221,10 @@ public final class SettlementCrossLevelCommandSystem {
 	public static boolean shouldSuppressAdventurePartyTeleport(HumanMob human) {
 		if (human == null) return false;
 		FollowState state = followStates.get(human);
-		return state != null && state.target != null && !state.target.removed() && isSupportedCrossLevelTarget(human, state.target);
+		if (state == null || state.target == null || state.target.removed() || !isSupportedCrossLevelTarget(human, state.target)) return false;
+		// A party member with no designated ladder to walk through would otherwise wait
+		// forever; let vanilla's party teleport bring it along instead.
+		return !(state.noRoute && human.adventureParty.isInAdventureParty());
 	}
 
 	public static AINodeResult tickCrossLevelFollow(HumanCommandFollowMobAINode node, Mob target, HumanMob human, Blackboard<?> blackboard) {
@@ -261,7 +265,8 @@ public final class SettlementCrossLevelCommandSystem {
 			state.route = SettlementCrossLevelRouting.findBestTransitionRoute(human, domain, targetType);
 			state.targetType = targetType;
 			state.pathTask = null;
-			if (state.route == null || state.route.ladder == null) {
+			state.noRoute = state.route == null || state.route.ladder == null;
+			if (state.noRoute) {
 				state.route = null;
 				if (Logging.logEnabled) Logging.logMessage("[CrossLevelCommands] Follow has no designated ladder route settler=" + human.getUniqueID() + " current=" + currentType + " targetLevel=" + targetType);
 				return;
@@ -485,7 +490,16 @@ public final class SettlementCrossLevelCommandSystem {
 		if (domain == null) return false;
 		SettlementLevelType sourceType = domain.getLevelType(human.getLevel().getIdentifier());
 		SettlementLevelType targetType = domain.getLevelType(target.getLevel().getIdentifier());
-		return sourceType != null && targetType != null && sourceType != targetType;
+		if (sourceType == null || targetType == null || sourceType == targetType) return false;
+		// In OneWorld saves the domain's surface/cave identifiers cover the whole world, so a
+		// level match alone is not enough. Ladder routing only applies when both ends are
+		// inside the settlement; anywhere else (e.g. an adventure party going down a cave in
+		// the wild) vanilla's follow/teleport behaviour must handle the level change.
+		return isMobWithinSettlement(domain, human) && isMobWithinSettlement(domain, target);
+	}
+
+	private static boolean isMobWithinSettlement(SettlementLevelDomain domain, Mob mob) {
+		return domain.isTileWithinBounds(mob.getLevel().getIdentifier(), mob.getTileX(), mob.getTileY());
 	}
 
 	private static final class FollowState {
@@ -495,6 +509,7 @@ public final class SettlementCrossLevelCommandSystem {
 		MoveToTileAITask pathTask;
 		FollowTravelNode travelNode;
 		long nextRouteSearchTime;
+		boolean noRoute;
 
 		FollowState(Mob target) {
 			this.target = target;
