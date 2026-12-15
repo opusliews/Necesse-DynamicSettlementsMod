@@ -129,7 +129,8 @@ public class DSJournalEntryRegistry {
 				"charcoalautomation", "clayautomation", "fishingareas", "settlementdefence", "warningbells",
 				"guardduty", "guardfatigue", "malignance", "sleeping", "sleepalarms", "cavesettlements",
 				"caveresidents", "caveinfrastructure", "crosslevellogistics", "crosslevelcommands", "caveguards",
-				"undergroundthreats", "multilevelraids", "starvation", "winteriscoming", "autoforging"
+				"undergroundthreats", "multilevelraids", "starvation", "winteriscoming", "autoforging",
+				"windmills", "orecrushing", "reinforcing"
 		};
 		for (String section : triggeredSections) GuideProgressionSystem.registerRevealChallenge(section);
 
@@ -188,6 +189,18 @@ public class DSJournalEntryRegistry {
 		registerTriggeredButton("starvation");
 		registerTriggeredButton("winteriscoming");
 		registerTriggeredAuto("autoforging");
+		registerIconSection("windmills",
+				"millicon", getRotatingItemIcon("demoniccrushingmill", "tungstencrushingmill", "ancientfossilcrushingmill", "spideritecrushingmill", "pearlescentcrushingmill"),
+				"gearicon", getRotatingItemIcon("ironcrushinggear", "demoniccrushinggear", "tungstencrushinggear", "ancientfossilcrushinggear", "spideritecrushinggear"),
+				"plateicon", getRotatingItemIcon("demonicplate", "tungstenplate", "ancientfossilplate", "spideriteplate"));
+		registerIconSection("orecrushing",
+				"oreicon", getRotatingItemIcon("copperore", "ironore", "goldore", "ivyore", "tungstenore", "glacialore", "myceliumore", "ancientfossilore", "nightsteelore", "spideriteore"),
+				"crushedicon", getRotatingItemIcon("crushedcopperore", "crushedironore", "crushedgoldore", "crushedivyore", "crushedtungstenore", "crushedglacialore", "crushedmyceliumore", "crushedancientfossilore", "crushednightsteelore", "crushedspideriteore"),
+				"refinedicon", getRotatingItemIcon("refinedcrushedcopperore", "refinedcrushedironore", "refinedcrushedgoldore", "refinedcrushedivyore", "refinedcrushedtungstenore", "refinedcrushedglacialore", "refinedcrushedmyceliumore", "refinedcrushedancientfossilore", "refinedcrushednightsteelore", "refinedcrushedspideriteore"));
+		registerIconSection("reinforcing",
+				"pasteicon", getRotatingItemIcon("reinforcementpaste1", "reinforcementpaste2", "reinforcementpaste3", "reinforcementpaste4"),
+				"cropicon", getRotatingItemIcon("groundsunflower", "groundcactus", "groundrice", "groundcaveglow"),
+				"metalicon", getRotatingItemIcon("groundcopper", "groundiron", "groundglacial", "groundnightsteel"));
 
 
 		// IMPORTANT, KEEP THIS REGISTRATION AT THE VERY END OF JOURNAL REGISTRATIONS
@@ -296,6 +309,17 @@ public class DSJournalEntryRegistry {
 				new LocalMessage("journalguide", sectionStringID + "title"),
 				new LocalMessage("journalguide", sectionStringID + "body"),
 				new LocalMessage("journalguide", "completedbutton"),
+				GuideProgressionSystem.revealChallengeID(sectionStringID)
+		);
+	}
+
+	/** Completed by the game when its goal is met, with rotating item icons passed to the body as key/value pairs. */
+	private static void registerIconSection(String sectionStringID, Object... iconReplacements) {
+		GuideJournalRegistry.registerAutoSectionAfterChallenge(
+				categoryStringID,
+				sectionStringID,
+				new LocalMessage("journalguide", sectionStringID + "title"),
+				new LocalMessage("journalguide", sectionStringID + "body", iconReplacements),
 				GuideProgressionSystem.revealChallengeID(sectionStringID)
 		);
 	}

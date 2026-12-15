@@ -110,6 +110,7 @@ public final class ReinforcementContent {
 		}
 		if (level.isServer() && player != null && player.isServerClient()) {
 			OEInventoryContainer.openAndSendContainer(millContainerID, player.getServerClient(), level, tileX, tileY);
+			opusliews.progression.GuideProgressionSystem.onMillOpened(player.getServerClient(), !CrushingMillUpgrade.getTier(object).isVanilla());
 		}
 		return true;
 	}

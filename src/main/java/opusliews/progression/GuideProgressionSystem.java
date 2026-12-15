@@ -40,7 +40,35 @@ public final class GuideProgressionSystem {
 			"shearsblademold", "swordblademold", "thickplatemold", "sawblademold"
 	};
 
+	/** Crushing mills above the grain mill. */
+	private static final String[] crushingMills = {
+			"demoniccrushingmill", "tungstencrushingmill", "ancientfossilcrushingmill", "spideritecrushingmill", "pearlescentcrushingmill"
+	};
+
+	/** Items that show a player is on the way to a crushing mill: the gear mold, any gear, or the first plate metal. */
+	private static final String[] crushingMillStarters = {
+			"unfiredcrushinggearmold", "crushinggearmold", "ironcrushinggear", "demoniccrushinggear", "tungstencrushinggear",
+			"ancientfossilcrushinggear", "spideritecrushinggear", "pearlescentcrushinggear", "demonicbar"
+	};
+
+	private static final String[] crushedOres = oreItems("crushed");
+	private static final String[] refinedOres = oreItems("refinedcrushed");
+
+	/** Ground crops and metals and the pastes made from them. */
+	private static final String[] reinforcementMaterials = {
+			"groundsunflower", "groundcactus", "groundrice", "groundcaveglow",
+			"groundcopper", "groundiron", "groundglacial", "groundnightsteel",
+			"reinforcementpaste1", "reinforcementpaste2", "reinforcementpaste3", "reinforcementpaste4"
+	};
+
 	private GuideProgressionSystem() {
+	}
+
+	private static String[] oreItems(String prefix) {
+		opusliews.reinforcement.ReinforcementContent.OreDefinition[] ores = opusliews.reinforcement.ReinforcementContent.ores;
+		String[] items = new String[ores.length];
+		for (int i = 0; i < ores.length; i++) items[i] = prefix + ores[i].material + "ore";
+		return items;
 	}
 
 	public static String revealChallengeID(String sectionStringID) {
@@ -297,6 +325,7 @@ public final class GuideProgressionSystem {
 		if (client == null || settlement == null || settlement.getWorkZones().getZone(uniqueID) == null) return;
 		if (zoneID == SettlementWorkZoneRegistry.getZoneID(CharcoalProductionZone.stringID)) onCharcoalZoneCreated(client);
 		else if (zoneID == SettlementWorkZoneRegistry.getZoneID(ClayFiringZone.stringID)) onClayZoneCreated(client);
+		else if (zoneID == SettlementWorkZoneRegistry.getZoneID(opusliews.reinforcement.ReinforceZone.stringID)) onReinforceZoneCreated(client);
 	}
 
 	public static void onCharcoalZoneToolOpened(ServerClient client) {
@@ -315,6 +344,23 @@ public final class GuideProgressionSystem {
 	public static void onClayZoneCreated(ServerClient client) {
 		reveal(client, "clayautomation");
 		complete(client, "clayautomation");
+	}
+
+	/** Opening any mill shows its upgrade button, so it reveals the windmills entry; a crushing mill completes it. */
+	public static void onMillOpened(ServerClient client, boolean isCrushingMill) {
+		if (client == null) return;
+		reveal(client, "windmills");
+		if (isCrushingMill) complete(client, "windmills");
+	}
+
+	public static void onReinforceZoneCreated(ServerClient client) {
+		reveal(client, "reinforcing");
+	}
+
+	/** A builder raised a block's weather resistance with paste. */
+	public static void onReinforcementApplied(ServerSettlementData settlement) {
+		revealForSettlement(settlement, "reinforcing");
+		completeForSettlement(settlement, "reinforcing");
 	}
 
 	public static void onSettlementBarrierAttacked(ServerSettlementData settlement) {
@@ -395,6 +441,11 @@ public final class GuideProgressionSystem {
 		if (hasObtained(client, "malignancegoggles")) reveal(client, "malignance");
 		if (hasEverCrafted(player, "farmland")) reveal(client, "farmchanges");
 		if (hasSettlement(player)) reveal(client, "settlementintro");
+		if (hasObtained(client, crushingMillStarters) || hasObtained(client, crushingMills)) reveal(client, "windmills");
+		if (hasObtained(client, crushingMills)) complete(client, "windmills");
+		if (hasObtained(client, crushedOres) || GuideJournalRegistry.isSectionCompleted(client, "windmills")) reveal(client, "orecrushing");
+		if (hasObtained(client, refinedOres)) complete(client, "orecrushing");
+		if (hasObtained(client, reinforcementMaterials)) reveal(client, "reinforcing");
 		for (Object partyMob : client.adventureParty.getMobs()) {
 			if (partyMob instanceof BuilderHumanMob) {
 				reveal(client, "travellingbuilder");

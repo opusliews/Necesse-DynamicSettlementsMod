@@ -143,6 +143,7 @@ public class ReinforceLevelJob extends TileLevelJob {
 					return ActiveJobResult.FAILED;
 				}
 				getLevel().getServer().network.sendToClientsWithTile(new PacketBuilderObjectPlaceSound(tileX, tileY), getLevel(), tileX, tileY);
+				opusliews.progression.GuideProgressionSystem.onReinforcementApplied(builder.getSettlerSettlementServerData());
 				if (Logging.logEnabled) {
 					Logging.logMessage("[Reinforce] Builder " + builder.getUniqueID() + " applied " + getPasteStringID()
 							+ " to " + targetKey + " at " + tileX + ", " + tileY);

@@ -68,3 +68,9 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 1.1.3: Fixed bug with windows on blueprints
 
 1.1.4: Added automatic and manual weather resistance tier classification for other mod blocks, manually configurable with the command "/dsweathering"
+
+1.1.5:
+ - Added Crushing Mills (Demonic to Pearlescent): build them at an Anvil or upgrade a mill in place. Their gears are cast in a Forge with the new Crushing Gear Mold.
+ - Added ore crushing: crushed ore casts a bar from 2 instead of 4, and refined crushed ore casts a bar from 1.
+ - Added Reinforcement Paste and the Reinforce Constructions zone: Builders apply paste to raise blocks' weather resistance tier. Reinforced blocks keep their tier when broken and placed again.
+ - Added journal entries for Windmills, Getting More from Ore and Reinforcing Constructions.
