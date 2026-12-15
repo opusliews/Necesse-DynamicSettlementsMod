@@ -55,6 +55,7 @@ public class BuilderHumanMob extends HumanShop {
 	private Point activeRoadRepairWorkTile;
 	private boolean atRoadRepairWorkTile;
 	private long activeRoadRepairCompleteTime;
+	private long nextRoadRepairAnimationTime;
 	private long nextRoadRepairCheckTime;
 
 	private static final String[][] recruitBarTiers = {
@@ -168,15 +169,18 @@ public class BuilderHumanMob extends HumanShop {
 			}
 		}
 
-		showWorkAnimation(
-				activeRoadRepairTarget.x * 32 + 16,
-				activeRoadRepairTarget.y * 32 + 16,
-				ItemRegistry.getItem("constructionhammer"),
-				1000,
-				true
-		);
-
 		if (currentTime < activeRoadRepairCompleteTime) {
+			// Start a new swing only after the previous one has finished, never every tick.
+			if (currentTime >= nextRoadRepairAnimationTime) {
+				nextRoadRepairAnimationTime = currentTime + 1000;
+				showWorkAnimation(
+						activeRoadRepairTarget.x * 32 + 16,
+						activeRoadRepairTarget.y * 32 + 16,
+						ItemRegistry.getItem("constructionhammer"),
+						1000,
+						true
+				);
+			}
 			return;
 		}
 

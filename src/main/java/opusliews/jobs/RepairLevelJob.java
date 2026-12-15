@@ -48,6 +48,7 @@ public class RepairLevelJob extends TileLevelJob {
 	private TileActiveJob getActiveJob(EntityJobWorker worker, JobTypeHandler.TypePriority priority) {
 		return new TileActiveJob(worker, priority, tileX, tileY) {
 			private boolean started;
+			private long nextAnimationTime;
 
 			@Override
 			public JobMoveToTile getMoveToTile(JobMoveToTile lastTile) {
@@ -57,16 +58,6 @@ public class RepairLevelJob extends TileLevelJob {
 			@Override
 			public void tick(boolean isCurrent, boolean isMovingTo) {
 				RepairLevelJob.this.reservable.reserve(worker.getMobWorker());
-
-				if (isCurrent && !isMovingTo) {
-					worker.showWorkAnimation(
-							tileX * 32 + 16,
-							tileY * 32 + 16,
-							ItemRegistry.getItem("constructionhammer"),
-							1000,
-							true
-					);
-				}
 			}
 
 			@Override
@@ -88,6 +79,11 @@ public class RepairLevelJob extends TileLevelJob {
 				}
 
 				if (currentTime < nextActionTime) {
+					// Start a new swing only after the previous one has finished, never every tick.
+					if (currentTime >= nextAnimationTime) {
+						nextAnimationTime = currentTime + 1000;
+						worker.showWorkAnimation(tileX * 32 + 16, tileY * 32 + 16, ItemRegistry.getItem("constructionhammer"), 1000, true);
+					}
 					return ActiveJobResult.PERFORMING;
 				}
 

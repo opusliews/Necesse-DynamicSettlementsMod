@@ -23,7 +23,21 @@ public final class ForgeCookingRecipeRegistry {
 		registerMoldedBlades();
 		registerSawBlade();
 		registerThickPlateRecipes();
+		registerCrushingRecipes();
 		registerOtherRecipes();
+	}
+
+	/** Crushing gears (meltable molded parts) and bars from crushed / refined crushed ore. */
+	private static void registerCrushingRecipes() {
+		for (String[] gear : opusliews.reinforcement.ReinforcementContent.moldedGears) {
+			registerMoldedPart(gear[0] + "crushinggear", opusliews.reinforcement.ReinforcementContent.gearMoldStringID,
+					gear[1], opusliews.reinforcement.ReinforcementContent.gearBars,
+					gear[2], gear[2] == null ? 0 : opusliews.reinforcement.ReinforcementContent.gearBars * opusliews.reinforcement.ReinforcementContent.barsPerOre);
+		}
+		for (opusliews.reinforcement.ReinforcementContent.OreDefinition ore : opusliews.reinforcement.ReinforcementContent.ores) {
+			registerMoldedBarFromMaterial(ore.getBarStringID(), ore.getCrushedStringID(), opusliews.reinforcement.ReinforcementContent.crushedPerBar);
+			registerMoldedBarFromMaterial(ore.getBarStringID(), ore.getRefinedStringID(), opusliews.reinforcement.ReinforcementContent.refinedPerBar);
+		}
 	}
 
 	private static void registerOtherRecipes() {

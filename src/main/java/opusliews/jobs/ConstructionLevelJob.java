@@ -1182,8 +1182,9 @@ public class ConstructionLevelJob extends TileLevelJob {
 
 		for (Map.Entry<String, Integer> entry : allocation.entrySet()) {
 			int amount = entry.getValue();
-			LinkedList<SettlementStoragePickupSlot> slots = itemIndex.findPickupSlots(
-					entry.getKey(), worker, null, amount, amount);
+			// Builders don't care about added reinforcement tiers: plain (+0) items are used first.
+			LinkedList<SettlementStoragePickupSlot> slots = opusliews.reinforcement.ReinforcementStorage
+					.findPickupSlotsLowestTierFirst(itemIndex, entry.getKey(), worker, amount);
 
 			if (slots == null) {
 				for (SettlementStoragePickupSlot slot : reserved) {

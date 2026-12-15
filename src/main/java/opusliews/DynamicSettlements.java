@@ -233,6 +233,7 @@ public class DynamicSettlements {
 		CrudeWorkbenchFeature.register();
 		CrudeAnvilFeature.register();
 		DSItemRegistry.registerItems();
+		opusliews.reinforcement.ReinforcementContent.registerItems();
 		ItemDurabilityRegistry.registerDurability();
 		ForgeCookingRecipeRegistry.registerRecipes();
 		DSStoryObjectiveRegistry.registerObjectives();
@@ -273,6 +274,7 @@ public class DynamicSettlements {
 		ObjectRegistry.registerObject(HoleCaveLadderObject.stringID, new HoleCaveLadderObject(), 10.0F, true);
 		ObjectRegistry.registerObject(HoleCaveLadderUpObject.stringID, new HoleCaveLadderUpObject(), 0.0F, false);
 		ObjectRegistry.registerObject(DeepHoleCeilingLightObject.stringID, new DeepHoleCeilingLightObject(), 0.0F, false);
+		opusliews.reinforcement.ReinforcementContent.registerTechsAndMills();
 		PlacedLogRegistry.register();
 		PlacedPlankRegistry.register();
 
@@ -353,6 +355,7 @@ public class DynamicSettlements {
 
 		SettlementWorkZoneRegistry.registerZone(CharcoalProductionZone.stringID, CharcoalProductionZone.class);
 		SettlementWorkZoneRegistry.registerZone(ClayFiringZone.stringID, ClayFiringZone.class);
+		SettlementWorkZoneRegistry.registerZone(opusliews.reinforcement.ReinforceZone.stringID, opusliews.reinforcement.ReinforceZone.class);
 
 		LevelJobRegistry.registerJob(
 				CharcoalProductionZone.stringID,
@@ -390,6 +393,13 @@ public class DynamicSettlements {
 		);
 
 		LevelJobRegistry.registerJob(
+				"reinforceconstruction",
+				opusliews.jobs.ReinforceLevelJob.class,
+				opusliews.jobs.ReinforceLevelJob::handler,
+				"construction"
+		);
+
+		LevelJobRegistry.registerJob(
 				"repair",
 				RepairLevelJob.class,
 				RepairLevelJob::handler,
@@ -397,6 +407,9 @@ public class DynamicSettlements {
 		);
 
 		PacketRegistry.registerPacket(PacketBlueprintUpdate.class);
+		PacketRegistry.registerPacket(opusliews.network.PacketReinforceZoneStatusRequest.class);
+		PacketRegistry.registerPacket(opusliews.network.PacketReinforceZoneStatus.class);
+		PacketRegistry.registerPacket(opusliews.network.PacketReinforceZoneSetting.class);
 		PacketRegistry.registerPacket(PacketPlaceBlueprintArea.class);
 		PacketRegistry.registerPacket(PacketRequestBlueprintAreas.class);
 		PacketRegistry.registerPacket(PacketSyncBlueprintAreas.class);
@@ -495,6 +508,7 @@ public class DynamicSettlements {
 				"exploringnecesse"
 		);
 		DSRecipeRegistry.registerRecipes();
+		opusliews.reinforcement.ReinforcementContent.registerRecipes();
 		makeGrassObjectsCompostable();
 		// Sounds and textures come from client resources, which a dedicated server never loads.
 		if (!GlobalData.isServer()) {

@@ -140,9 +140,47 @@ public final class ClayPackageSystem {
 		return total;
 	}
 
+	/**
+	 * Block items carry an added reinforcement tier. Builders use the lowest tier first, and the tier
+	 * of the last consumed item is remembered so the block they place next keeps it.
+	 */
+	private static boolean consumeTieredFromWorkInventory(WorkInventory workInventory, String itemStringID, int amount) {
+		necesse.inventory.item.Item registryItem = necesse.engine.registries.ItemRegistry.getItem(itemStringID);
+		if (registryItem == null || !opusliews.reinforcement.ReinforcementItemTier.isTierableItem(registryItem)) return false;
+
+		int available = 0;
+		for (Object value : workInventory.items()) {
+			if (value instanceof InventoryItem && itemStringID.equals(((InventoryItem)value).item.getStringID())) {
+				available += ((InventoryItem)value).getAmount();
+			}
+		}
+		if (available < amount) return false;
+
+		int remaining = amount;
+		int lastTier = 0;
+		for (int tier = 0; tier <= opusliews.reinforcement.ReinforcementItemTier.maxTier && remaining > 0; tier++) {
+			ListIterator iterator = workInventory.listIterator();
+			while (iterator.hasNext() && remaining > 0) {
+				Object value = iterator.next();
+				if (!(value instanceof InventoryItem)) continue;
+				InventoryItem item = (InventoryItem)value;
+				if (item.getAmount() <= 0 || !itemStringID.equals(item.item.getStringID())) continue;
+				if (opusliews.reinforcement.ReinforcementItemTier.get(item) != tier) continue;
+				int removed = Math.min(remaining, item.getAmount());
+				item.setAmount(item.getAmount() - removed);
+				remaining -= removed;
+				lastTier = tier;
+				if (item.getAmount() <= 0) iterator.remove();
+			}
+		}
+		opusliews.reinforcement.ReinforcementItemTier.setPendingPlacement(itemStringID, lastTier);
+		return remaining == 0;
+	}
+
 	public static boolean consumeFromWorkInventory(WorkInventory workInventory, String itemStringID, int amount) {
 		if (workInventory == null || itemStringID == null || amount <= 0) return false;
 		if (getExpandedAmount(workInventory.items(), itemStringID) < amount) return false;
+		if (consumeTieredFromWorkInventory(workInventory, itemStringID, amount)) return true;
 
 		int remaining = amount;
 		ListIterator iterator = workInventory.listIterator();

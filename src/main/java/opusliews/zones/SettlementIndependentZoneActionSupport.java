@@ -174,7 +174,8 @@ public final class SettlementIndependentZoneActionSupport {
 	private static boolean isIndependentVanillaWorkZoneID(int zoneID) {
 		return zoneID == SettlementWorkZoneRegistry.FORESTRY_ID
 				|| zoneID == SettlementWorkZoneRegistry.HUSBANDRY_ID
-				|| zoneID == SettlementWorkZoneRegistry.FERTILIZE_ID;
+				|| zoneID == SettlementWorkZoneRegistry.FERTILIZE_ID
+				|| zoneID == SettlementWorkZoneRegistry.getZoneID(opusliews.reinforcement.ReinforceZone.stringID);
 	}
 
 	private static Rectangle readRectangle(PacketReader reader) {

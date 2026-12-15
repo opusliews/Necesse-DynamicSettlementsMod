@@ -15,6 +15,7 @@ import necesse.level.gameTile.GameTile;
 import necesse.level.maps.Level;
 import opusliews.damage.DamageRepairLevelData;
 import opusliews.damage.MaterialWeatheringClassifier;
+import opusliews.damage.WeatheringLevelData;
 import opusliews.damage.WeatheringMaterialTier;
 import necesse.level.maps.hudManager.HudDrawElement;
 import opusliews.network.PacketRequestInspectionGlassData;
@@ -180,14 +181,21 @@ public final class InspectionGlassHud {
 		drawQuad(iconX, iconY, 9, 18, 0, 0, 0);
 		drawQuad(iconX + 1, iconY + 1, 7, 16, 209, 248, 255);
 
-		int filled = Math.max(0, Math.min(4, reinforcement));
+		// Pips show the effective weathering tier: native tier in green, tiers added with
+		// reinforcement paste in amber, temporary wilderness (road repair) reinforcement in light blue.
+		int base = WeatheringLevelData.decodeInspectionBase(reinforcement);
+		int added = WeatheringLevelData.decodeInspectionAdded(reinforcement);
+		int wilderness = WeatheringLevelData.decodeInspectionWilderness(reinforcement);
 
 		for (int i = 0; i < 4; i++) {
-			boolean reinforced = i < filled;
 			int pipY = iconY + 14 - i * 4;
 
-			if (reinforced) {
+			if (i < base) {
 				drawQuad(iconX + 2, pipY, 5, 2, 0, 255, 0);
+			} else if (i < base + added) {
+				drawQuad(iconX + 2, pipY, 5, 2, 255, 170, 0);
+			} else if (i < base + added + wilderness) {
+				drawQuad(iconX + 2, pipY, 5, 2, 110, 200, 255);
 			} else {
 				drawQuad(iconX + 2, pipY, 5, 2, 180, 180, 180);
 			}

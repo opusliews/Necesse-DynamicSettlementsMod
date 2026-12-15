@@ -41,7 +41,7 @@ public class PacketInspectionGlassData extends Packet {
 		for (Map.Entry<Long, Integer> entry : this.reinforcement.entrySet()) {
 			writer.putNextInt(GameMath.getXFromUniqueLongKey(entry.getKey()));
 			writer.putNextInt(GameMath.getYFromUniqueLongKey(entry.getKey()));
-			writer.putNextByteUnsigned(Math.min(255, Math.max(0, entry.getValue())));
+			writer.putNextShortUnsigned(Math.min(65535, Math.max(0, entry.getValue())));
 		}
 	}
 
@@ -60,7 +60,7 @@ public class PacketInspectionGlassData extends Packet {
 		for (int i = 0; i < count; i++) {
 			int tileX = reader.getNextInt();
 			int tileY = reader.getNextInt();
-			int value = reader.getNextByteUnsigned();
+			int value = reader.getNextShortUnsigned();
 			reinforcement.put(GameMath.getUniqueLongKey(tileX, tileY), value);
 		}
 	}

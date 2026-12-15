@@ -24,6 +24,7 @@ clayfiringinvalidsite=Clay firing blocked: the selected firing pit location is n
 switchinglevels=Moving between levels
 
 [activities]
+reinforcing=Reinforcing constructions
 construction=Constructing
 charcoalproduction=Producing charcoal
 clayfiringproduction=Firing clay items
@@ -55,6 +56,47 @@ surfacelevelpreference=I enjoy living on the surface
 cavelevelpreference=I enjoy living underground
 
 [item]
+groundsunflower=Ground Sunflower
+groundcactus=Ground Cactus
+groundrice=Ground Rice
+groundcaveglow=Ground Caveglow
+groundcopper=Ground Copper
+groundiron=Ground Iron
+groundglacial=Ground Glacial
+groundnightsteel=Ground Nightsteel
+reinforcementpaste1=Reinforcement Paste I
+reinforcementpaste2=Reinforcement Paste II
+reinforcementpaste3=Reinforcement Paste III
+reinforcementpaste4=Reinforcement Paste IV
+unfiredcrushinggearmold=Unfired Crushing Gear Mold
+crushinggearmold=Crushing Gear Mold
+ironcrushinggear=Iron Crushing Gear
+demoniccrushinggear=Demonic Crushing Gear
+tungstencrushinggear=Tungsten Crushing Gear
+ancientfossilcrushinggear=Ancient Fossil Crushing Gear
+spideritecrushinggear=Spiderite Crushing Gear
+pearlescentcrushinggear=Pearlescent Crushing Gear
+dsreinforcedname=<name> (+<tier>)
+crushedcopperore=Crushed Copper Ore
+refinedcrushedcopperore=Refined Crushed Copper Ore
+crushedironore=Crushed Iron Ore
+refinedcrushedironore=Refined Crushed Iron Ore
+crushedgoldore=Crushed Gold Ore
+refinedcrushedgoldore=Refined Crushed Gold Ore
+crushedivyore=Crushed Ivy Ore
+refinedcrushedivyore=Refined Crushed Ivy Ore
+crushedtungstenore=Crushed Tungsten Ore
+refinedcrushedtungstenore=Refined Crushed Tungsten Ore
+crushedglacialore=Crushed Glacial Ore
+refinedcrushedglacialore=Refined Crushed Glacial Ore
+crushedmyceliumore=Crushed Mycelium Ore
+refinedcrushedmyceliumore=Refined Crushed Mycelium Ore
+crushedancientfossilore=Crushed Ancient Fossil Ore
+refinedcrushedancientfossilore=Refined Crushed Ancient Fossil Ore
+crushednightsteelore=Crushed Nightsteel Ore
+refinedcrushednightsteelore=Refined Crushed Nightsteel Ore
+crushedspideriteore=Crushed Spiderite Ore
+refinedcrushedspideriteore=Refined Crushed Spiderite Ore
 builderhat=Builder Hat
 buildershirt=Builder Shirt
 builderboots=Builder Boots
@@ -272,6 +314,11 @@ chestlocked=This chest is locked.
 sacktied=This is tied up with an incredibly strong fabric.
 
 [object]
+demoniccrushingmill=Demonic Crushing Mill
+tungstencrushingmill=Tungsten Crushing Mill
+ancientfossilcrushingmill=Ancient Fossil Crushing Mill
+spideritecrushingmill=Spiderite Crushing Mill
+pearlescentcrushingmill=Pearlescent Crushing Mill
 placedlog=Log
 placedplank=Plank
 crudeanvil=Crude Anvil
@@ -292,6 +339,14 @@ craftingtaskboard=Crafting Task Board
 openbuilderform=Open Builder Form
 
 [ui]
+settlementassignreinforce=Reinforce Constructions
+settlementreinforcetip=Builders apply Reinforcement Paste from settlement storage to the walls, floors and other blocks in these areas, raising their weather resistance tier.
+reinforcezone=Reinforce Constructions
+reinforcezonedefname=Reinforce Zone <number>
+reinforcezonecontinuous=Reinforce Continuously
+reinforcezonecontinuoustip=If unchecked, will only reinforce blocks in this area one single time. If checked, will reinforce blocks continuously when possible until they are all max tier.
+dsmillupgradetip=The previous gears and plates are returned to you.
+dsmillupgradetippearl=The spiderite gears are set with the diamonds in place, and the body is kept.
 craftingguidemadefrom=Made from
 craftingguideusedto=Used to make
 craftingguidenorecipes=No crafting recipes found
@@ -460,6 +515,14 @@ builderjobsavailable=Builder jobs available
 carpenterjobsavailable=Carpenter jobs available
 
 [itemtooltip]
+dsreinforceditemtip=Reinforced: +<tier> weathering tier when placed
+dscrushingmilltip=Grinds crops, crushes ores and grinds metal bars. Does everything lower mills can do.
+dscrushingmilltier1=Crushes copper, iron and gold ore. Grinds copper bars.
+dscrushingmilltier2=Also crushes ivy ore and grinds iron bars.
+dscrushingmilltier3=Also crushes tungsten, glacial and mycelium ore, and grinds glacial bars.
+dscrushingmilltier4=Also crushes ancient fossil and nightsteel ore, and grinds nightsteel bars.
+dscrushingmilltier5=Also crushes spiderite ore. Crushes every ore.
+reinforcementpastetip=Builders apply it to settlement blocks in a Reinforce Constructions zone. Raises a tier <from> block to tier <to>.
 blueprintemptytip=Click [input=mouse2] to create a new blueprint
 blueprintnonemptytip=Click [input=mouse1] to place this blueprint in the world\nClick [input=mouse2] to empty this blueprint (can't be restored)\nUse Pageup and Pagedown rotate the blueprint prior to placement\nBlueprint will not be consumed
 blueprinttoolhelp=\n\n\nSelect the blueprint area by pressing [input=mouse1] and dragging.\n\nCtrl + [input=mouse1] a tile to exclude that tile type\nand the object at that cell, if any, from the blueprint.\n\nExcluded objects and tiles will not be part of the final blueprint\nand cannot be re-added after the blueprint is created.\n\nYou do not need to exclude every instance of the same object or tile.\nMarking one will exclude all instances of that same type.\n\nBlueprints can be renamed or edited in a Blueprint Workstation.\n\nEditing is limited to removing additional objects or tiles from the blueprint.\nTo change tiles or objects, or change blueprint dimensions, create a new blueprint instead.

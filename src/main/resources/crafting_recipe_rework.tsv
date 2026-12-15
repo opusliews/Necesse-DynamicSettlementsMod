@@ -361,7 +361,7 @@ goldshovel	ironanvil	goldshovelhead:1,woodenshaft:1
 goldspear	ironanvil	goldshaft:1,woodenshaft:1
 goldstreetlamp	carpenter	goldshaft:1,glass:1,string:1
 goldsword	ironanvil	goldblade:1,dsanyshaft:1
-grainmill	workstation	anylog:20,wool:10,ironbar:10
+grainmill	workstation	dsanyplank:20,wool:10,ironcrushinggear:4,woodenshaft:16
 granitebrickfloor	workstation	granite:1
 granitecolumn	carpenter	granite:1
 granitedoor	workstation	granite:15,nail:8,hinge:2

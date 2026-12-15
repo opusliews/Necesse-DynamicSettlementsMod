@@ -9,7 +9,13 @@ import necesse.engine.util.GameRandom;
 import necesse.engine.world.worldData.SettlementsWorldData;
 import necesse.entity.AbstractDamageResult;
 import necesse.entity.DamagedObjectEntity;
+import necesse.engine.events.loot.ObjectLootTableDropsEvent;
+import necesse.engine.events.loot.TileLootTableDropsEvent;
+import necesse.entity.manager.ObjectLootTableDroppedListenerEntityComponent;
 import necesse.entity.manager.ObjectPlacedListenerEntityComponent;
+import necesse.entity.manager.TileLootTableDroppedListenerEntityComponent;
+import necesse.inventory.InventoryItem;
+import opusliews.reinforcement.ReinforcementItemTier;
 import necesse.entity.manager.RegionLoadedListenerEntityComponent;
 import necesse.entity.manager.TilePlacedListenerEntityComponent;
 import necesse.level.gameObject.GameObject;
@@ -32,7 +38,9 @@ public class WeatheringLevelData extends LevelData implements
 		RegionLoadedListenerEntityComponent,
 		RegionLevelDataComponent,
 		ObjectPlacedListenerEntityComponent,
-		TilePlacedListenerEntityComponent {
+		TilePlacedListenerEntityComponent,
+		ObjectLootTableDroppedListenerEntityComponent,
+		TileLootTableDroppedListenerEntityComponent {
 	public static final String managerKey = "opusweathering";
 
 	private static final long checkInterval = 10000L;
@@ -100,6 +108,13 @@ public class WeatheringLevelData extends LevelData implements
 		GameObject masterObject = level.getObject(objectLayerID, masterTile.x, masterTile.y);
 		boolean markWildernessDamage = client != null && !isSettlementAt(masterTile.x, masterTile.y);
 		registerObject(masterObject, objectLayerID, masterTile.x, masterTile.y, true, markWildernessDamage);
+		int pendingTier = ReinforcementItemTier.takePendingPlacement(
+				masterObject.getStringID(),
+				masterObject.getObjectItem() == null ? null : masterObject.getObjectItem().getStringID()
+		);
+		if (pendingTier > 0) {
+			setEntryAddedTier(entries.get(getObjectEntryKey(objectLayerID, masterTile.x, masterTile.y)), pendingTier);
+		}
 		if (client != null && masterObject instanceof TrapdoorObject) GuideProgressionSystem.onTrapdoorUsed(client.playerMob);
 	}
 
@@ -110,7 +125,66 @@ public class WeatheringLevelData extends LevelData implements
 		}
 
 		boolean markWildernessDamage = client != null && !isSettlementAt(tileX, tileY);
-		registerTile(level.getTile(tileX, tileY), tileX, tileY, true, markWildernessDamage);
+		// Item and builder placement only mark the tile as player placed right after this event.
+		registerTile(level.getTile(tileX, tileY), tileX, tileY, true, markWildernessDamage, true);
+		int pendingTier = ReinforcementItemTier.takePendingPlacement(
+				tile.getStringID(),
+				tile.getTileItem() == null ? null : tile.getTileItem().getStringID()
+		);
+		if (pendingTier > 0) {
+			setEntryAddedTier(entries.get(getTileEntryKey(tileX, tileY)), pendingTier);
+		}
+	}
+
+	@Override
+	public void onObjectLootTableDropped(ObjectLootTableDropsEvent event) {
+		if (!isServer() || event == null || event.objectDrops == null || event.objectDrops.isEmpty()) {
+			return;
+		}
+
+		Point masterTile = DamageRepairLevelData.getObjectMasterTile(level, event.layerID, event.tileX, event.tileY);
+		WeatheringEntry entry = entries.get(getObjectEntryKey(event.layerID, masterTile.x, masterTile.y));
+		if (entry == null || entry.addedTier <= 0 || !isStillTrackedEntry(entry)) {
+			return;
+		}
+
+		tagDrops(event.objectDrops, entry.addedTier);
+	}
+
+	@Override
+	public void onTileLootTableDropped(TileLootTableDropsEvent event) {
+		if (!isServer() || event == null || event.drops == null || event.drops.isEmpty()) {
+			return;
+		}
+
+		WeatheringEntry entry = entries.get(getTileEntryKey(event.tileX, event.tileY));
+		if (entry == null || entry.addedTier <= 0 || !isStillTrackedEntry(entry)) {
+			return;
+		}
+
+		tagDrops(event.drops, entry.addedTier);
+	}
+
+	private static void tagDrops(Iterable<InventoryItem> drops, int addedTier) {
+		for (InventoryItem drop : drops) {
+			if (drop != null && ReinforcementItemTier.isTierableItem(drop.item)) {
+				ReinforcementItemTier.set(drop, addedTier);
+			}
+		}
+	}
+
+	private void setEntryAddedTier(WeatheringEntry entry, int addedTier) {
+		if (entry == null) {
+			return;
+		}
+
+		WeatheringMaterialTier tier = getBaseTier(entry);
+		int maxAdded = tier == null ? 0 : Math.max(0, weatherproofTier - tier.getTier());
+		entry.addedTier = Math.max(0, Math.min(maxAdded, addedTier));
+		entry.weatherDamage = 0;
+		entry.accumulatedRainExposure = 0L;
+		entry.requiredRainExposure = rollExposureThreshold(entry);
+		entry.pendingDamageTime = 0L;
 	}
 
 	@Override
@@ -239,6 +313,8 @@ public class WeatheringLevelData extends LevelData implements
 			entrySave.addInt("weatherDamage", entry.weatherDamage);
 			entrySave.addInt("reinforced", entry.reinforced);
 			entrySave.addBoolean("wildernessReinforced", entry.wildernessReinforced);
+			entrySave.addInt("addedTier", entry.addedTier);
+			entrySave.addBoolean("zoneReinforced", entry.zoneReinforced);
 			save.addSaveData(entrySave);
 		}
 	}
@@ -271,6 +347,8 @@ public class WeatheringLevelData extends LevelData implements
 			entry.weatherDamage = Math.max(0, entryLoad.getInt("weatherDamage", 0, false));
 			entry.reinforced = Math.max(0, entryLoad.getInt("reinforced", 0, false));
 			entry.wildernessReinforced = entryLoad.getBoolean("wildernessReinforced", false, false);
+			entry.addedTier = Math.max(0, entryLoad.getInt("addedTier", 0, false));
+			entry.zoneReinforced = entryLoad.getBoolean("zoneReinforced", false, false);
 
 			if (entry.requiredRainExposure <= 0L) {
 				entry.requiredRainExposure = rollExposureThreshold(entry);
@@ -475,8 +553,8 @@ public class WeatheringLevelData extends LevelData implements
 						&& tileTier.isWeatherable()
 						&& level.tileLayer.isPlayerPlaced(x, y)) {
 					WeatheringEntry entry = entries.get(getTileEntryKey(x, y));
-					int reinforced = getEntryReinforcement(entry);
-					result.merge(GameMath.getUniqueLongKey(x, y), reinforced, Math::max);
+					int encoded = encodeInspection(tileTier.getTier(), entry);
+					result.merge(GameMath.getUniqueLongKey(x, y), encoded, WeatheringLevelData::mergeInspection);
 				}
 
 				for (Integer layerID : ObjectLayerRegistry.getLayerIDs()) {
@@ -498,7 +576,7 @@ public class WeatheringLevelData extends LevelData implements
 					}
 
 					WeatheringEntry entry = entries.get(getObjectEntryKey(layerID, masterTile.x, masterTile.y));
-					int reinforced = getEntryReinforcement(entry);
+					int encoded = encodeInspection(objectTier.getTier(), entry);
 					Rectangle footprint = masterObject
 							.getMultiTile(level, layerID, masterTile.x, masterTile.y)
 							.getTileRectangle(masterTile.x, masterTile.y);
@@ -511,8 +589,8 @@ public class WeatheringLevelData extends LevelData implements
 
 							result.merge(
 									GameMath.getUniqueLongKey(footprintX, footprintY),
-									reinforced,
-									Math::max
+									encoded,
+									WeatheringLevelData::mergeInspection
 							);
 						}
 					}
@@ -523,6 +601,152 @@ public class WeatheringLevelData extends LevelData implements
 		return result;
 	}
 
+
+	/**
+	 * Inspection glass value: bits 0-2 native tier, bits 3-5 tiers added with reinforcement paste,
+	 * bits 6-8 temporary wilderness reinforcement.
+	 */
+	private int encodeInspection(int baseTier, WeatheringEntry entry) {
+		int added = 0;
+		int wilderness = 0;
+		if (entry != null && isStillTrackedEntry(entry)) {
+			normalizeSettlementReinforcement(entry);
+			added = Math.max(0, Math.min(weatherproofTier, entry.addedTier));
+			wilderness = Math.max(0, Math.min(weatherproofTier, entry.reinforced));
+		}
+		return encodeInspection(baseTier, added, wilderness);
+	}
+
+	public static int encodeInspection(int baseTier, int addedTier, int wildernessTier) {
+		return (baseTier & 7) | ((addedTier & 7) << 3) | ((wildernessTier & 7) << 6);
+	}
+
+	public static int decodeInspectionBase(int value) {
+		return value & 7;
+	}
+
+	public static int decodeInspectionAdded(int value) {
+		return (value >> 3) & 7;
+	}
+
+	public static int decodeInspectionWilderness(int value) {
+		return (value >> 6) & 7;
+	}
+
+	private static int inspectionTotal(int value) {
+		return decodeInspectionBase(value) + decodeInspectionAdded(value) + decodeInspectionWilderness(value);
+	}
+
+	private static int mergeInspection(int a, int b) {
+		return inspectionTotal(b) > inspectionTotal(a) ? b : a;
+	}
+
+	// ---- Reinforcement paste ----
+
+	public static final class ReinforceTarget {
+		public final String key;
+		public final boolean isTile;
+		public final int objectLayerID;
+		public final int tileX;
+		public final int tileY;
+		public final int baseTier;
+		public final int addedTier;
+		public final boolean zoneReinforced;
+
+		private ReinforceTarget(WeatheringEntry entry, int baseTier) {
+			this.key = getEntryKey(entry);
+			this.isTile = entry.isTile;
+			this.objectLayerID = entry.objectLayerID;
+			this.tileX = entry.tileX;
+			this.tileY = entry.tileY;
+			this.baseTier = baseTier;
+			this.addedTier = entry.addedTier;
+			this.zoneReinforced = entry.zoneReinforced;
+		}
+
+		public int getEffectiveTier() {
+			return Math.min(weatherproofTier, baseTier + addedTier);
+		}
+
+		/** The paste that raises this block by one tier (1-4). */
+		public int getRequiredPasteTier() {
+			return getEffectiveTier() + 1;
+		}
+	}
+
+	/**
+	 * Every block at this tile (the floor tile and any object whose master tile is here) that can
+	 * still be raised with reinforcement paste, lowest effective tier first.
+	 */
+	public java.util.List<ReinforceTarget> getReinforceTargetsAt(int tileX, int tileY) {
+		java.util.ArrayList<ReinforceTarget> result = new java.util.ArrayList<>();
+		addReinforceTarget(result, entries.get(getTileEntryKey(tileX, tileY)));
+		for (Integer layerID : ObjectLayerRegistry.getLayerIDs()) {
+			addReinforceTarget(result, entries.get(getObjectEntryKey(layerID, tileX, tileY)));
+		}
+		result.sort(java.util.Comparator.comparingInt(ReinforceTarget::getEffectiveTier));
+		return result;
+	}
+
+	private void addReinforceTarget(java.util.List<ReinforceTarget> result, WeatheringEntry entry) {
+		if (entry == null || !isStillTrackedEntry(entry)) {
+			return;
+		}
+		WeatheringMaterialTier tier = getBaseTier(entry);
+		if (tier == null || !tier.isWeatherable()) {
+			return;
+		}
+		ReinforceTarget target = new ReinforceTarget(entry, tier.getTier());
+		if (target.getEffectiveTier() < weatherproofTier) {
+			result.add(target);
+		}
+	}
+
+	/** Whether a reinforce zone already reinforced any block at this tile. */
+	public boolean isZoneReinforcedAt(int tileX, int tileY) {
+		WeatheringEntry tileEntry = entries.get(getTileEntryKey(tileX, tileY));
+		if (tileEntry != null && tileEntry.zoneReinforced && isStillTrackedEntry(tileEntry)) {
+			return true;
+		}
+		for (Integer layerID : ObjectLayerRegistry.getLayerIDs()) {
+			WeatheringEntry entry = entries.get(getObjectEntryKey(layerID, tileX, tileY));
+			if (entry != null && entry.zoneReinforced && isStillTrackedEntry(entry)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public ReinforceTarget getReinforceTarget(String key) {
+		WeatheringEntry entry = key == null ? null : entries.get(key);
+		if (entry == null || !isStillTrackedEntry(entry)) return null;
+		WeatheringMaterialTier tier = getBaseTier(entry);
+		return tier == null ? null : new ReinforceTarget(entry, tier.getTier());
+	}
+
+	/** Raises the block one tier. Returns false if it is gone or already weatherproof. */
+	public boolean applyReinforcement(String key) {
+		WeatheringEntry entry = key == null ? null : entries.get(key);
+		if (entry == null || !isStillTrackedEntry(entry)) return false;
+		WeatheringMaterialTier tier = getBaseTier(entry);
+		if (tier == null || tier.getTier() + entry.addedTier >= weatherproofTier) return false;
+		setEntryAddedTier(entry, entry.addedTier + 1);
+		entry.zoneReinforced = true;
+		return true;
+	}
+
+	public int getAddedTierAt(boolean isTile, int objectLayerID, int tileX, int tileY) {
+		WeatheringEntry entry = entries.get(isTile ? getTileEntryKey(tileX, tileY) : getObjectEntryKey(objectLayerID, tileX, tileY));
+		return entry == null || !isStillTrackedEntry(entry) ? 0 : entry.addedTier;
+	}
+
+	/** Test/debug helper: forces the added tier of a tracked block. */
+	public boolean setAddedTierAt(boolean isTile, int objectLayerID, int tileX, int tileY, int addedTier) {
+		WeatheringEntry entry = entries.get(isTile ? getTileEntryKey(tileX, tileY) : getObjectEntryKey(objectLayerID, tileX, tileY));
+		if (entry == null || !isStillTrackedEntry(entry)) return false;
+		setEntryAddedTier(entry, addedTier);
+		return true;
+	}
 
 	public int getReinforcementAt(int tileX, int tileY) {
 		int reinforcement = getEntryReinforcement(entries.get(getTileEntryKey(tileX, tileY)));
@@ -668,10 +892,14 @@ public class WeatheringLevelData extends LevelData implements
 	}
 
 	private void registerTile(GameTile tile, int tileX, int tileY, boolean resetExisting, boolean markWildernessDamage) {
+		registerTile(tile, tileX, tileY, resetExisting, markWildernessDamage, false);
+	}
+
+	private void registerTile(GameTile tile, int tileX, int tileY, boolean resetExisting, boolean markWildernessDamage, boolean beingPlaced) {
 		String key = getTileEntryKey(tileX, tileY);
 		WeatheringMaterialTier tier = MaterialWeatheringClassifier.getTileTier(tile);
 
-		if (tier == null || !tier.isWeatherable() || !level.tileLayer.isPlayerPlaced(tileX, tileY)) {
+		if (tier == null || !tier.isWeatherable() || !(beingPlaced || level.tileLayer.isPlayerPlaced(tileX, tileY))) {
 			entries.remove(key);
 			return;
 		}
@@ -709,7 +937,7 @@ public class WeatheringLevelData extends LevelData implements
 
 	private boolean isEntryWeatherable(WeatheringEntry entry) {
 		WeatheringMaterialTier tier = getBaseTier(entry);
-		return tier != null && tier.isWeatherable() && tier.getTier() + entry.reinforced < weatherproofTier;
+		return tier != null && tier.isWeatherable() && tier.getTier() + entry.addedTier + entry.reinforced < weatherproofTier;
 	}
 
 	private WeatheringMaterialTier getBaseTier(WeatheringEntry entry) {
@@ -780,7 +1008,7 @@ public class WeatheringLevelData extends LevelData implements
 			return Long.MAX_VALUE;
 		}
 
-		int effectiveTier = tier.getTier() + entry.reinforced;
+		int effectiveTier = tier.getTier() + entry.addedTier + entry.reinforced;
 		if (effectiveTier >= weatherproofTier) {
 			return Long.MAX_VALUE;
 		}
@@ -830,6 +1058,8 @@ public class WeatheringLevelData extends LevelData implements
 		private int weatherDamage;
 		private int reinforced;
 		private boolean wildernessReinforced;
+		private int addedTier;
+		private boolean zoneReinforced;
 
 		private WeatheringEntry(
 				int tileX,
