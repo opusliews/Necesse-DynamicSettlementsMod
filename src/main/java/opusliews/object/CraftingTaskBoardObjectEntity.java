@@ -288,10 +288,10 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 	}
 
-	public void addForgeAssignment(Point forgePoint, int outputItemID, int outputAmount, int inputSlot) {
+	public void addForgeAssignment(Point forgePoint, int outputItemID, int outputAmount, int inputSlot, String recipeKey) {
 
 		if (forgePoint == null || outputItemID < 0 || outputAmount <= 0) return;
-		forgeAssignments.add(new ForgeAssignment(forgePoint.x, forgePoint.y, outputItemID, outputAmount, inputSlot));
+		forgeAssignments.add(new ForgeAssignment(forgePoint.x, forgePoint.y, outputItemID, outputAmount, inputSlot, recipeKey));
 		ForgeManualCleanupSystem.onBoardForgeAssignmentsChanged(this);
 		markDirty();
 
@@ -327,11 +327,12 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 		return -1;
 	}
 
-	public int getPendingForgeAmount(int itemID) {
+	/** Output already queued in forges for this task's item and chosen recipe. */
+	public int getPendingForgeAmount(CraftingTask task) {
 
 		int total = 0;
 		for (ForgeAssignment assignment : forgeAssignments) {
-			if (assignment.outputItemID == itemID) total += assignment.outputAmount;
+			if (assignment.isFor(task)) total += assignment.outputAmount;
 		}
 		return total;
 
@@ -401,7 +402,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 			if (assignment.remainingOutputAmount == 0) {
 				ForgeTaskSystem.returnAssignmentInputs(this, forgePoint, assignment.inputSlot);
 				forgeAssignments.remove(i);
-				onForgeAssignmentCompleted(assignment.outputItemID, assignment.outputAmount);
+				onForgeAssignmentCompleted(assignment);
 				changed = true;
 				continue;
 			}
@@ -420,16 +421,16 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 	}
 
-	private void onForgeAssignmentCompleted(int itemID, int producedAmount) {
+	private void onForgeAssignmentCompleted(ForgeAssignment assignment) {
 
 		ServerSettlementData settlement = SettlementsWorldData.getSettlementsData(getLevel())
 				.getServerDataAtTile(getLevel().getIdentifier(), tileX, tileY);
 		if (settlement != null) GuideProgressionSystem.onAutomatedMetalworkingTaskFinished(settlement);
 		for (int i = 0; i < tasks.size(); i++) {
 			CraftingTask task = tasks.get(i);
-			if (task.itemID != itemID || task.sourceType != CraftingTask.SOURCE_FORGE || task.paused || task.amount <= 0) continue;
+			if (!assignment.isFor(task) || task.sourceType != CraftingTask.SOURCE_FORGE || task.paused || task.amount <= 0) continue;
 			if (task.conditionType == CraftingTask.CONDITION_CRAFT_UNITS) {
-				task.amount = Math.max(0, task.amount - Math.max(0, producedAmount));
+				task.amount = Math.max(0, task.amount - assignment.outputAmount);
 			}
 			break;
 		}
@@ -555,9 +556,18 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 	public boolean addTask(int expectedRevision, int itemID, int sourceType) {
 
+		return addTask(expectedRevision, itemID, sourceType, "");
+
+	}
+
+	/** @param recipeKey the chosen recipe, {@link CraftingTaskRecipe#ANY_RECIPE_KEY}, or an empty string for the default one. */
+	public boolean addTask(int expectedRevision, int itemID, int sourceType, String recipeKey) {
+
 		if (expectedRevision != taskRevision) return false;
 		refreshTaskStatusesNow();
-		tasks.add(new CraftingTask(allocateTaskID(), itemID, sourceType, CraftingTask.CONDITION_CRAFT_UNITS, 0));
+		CraftingTask task = new CraftingTask(allocateTaskID(), itemID, sourceType, CraftingTask.CONDITION_CRAFT_UNITS, 0);
+		task.recipeKey = recipeKey;
+		tasks.add(task);
 		commitTaskEdit();
 		CraftingInputProtectionSystem.refreshBoardConfiguration(this);
 		return true;
@@ -831,7 +841,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 		CraftingTaskRecipe taskRecipe = CraftingTaskLogic.getTaskRecipe(this, task);
 		if (taskRecipe == null || !taskRecipe.isForgeRecipe()) return true;
 		if (task.conditionType == CraftingTask.CONDITION_CRAFT_UNITS
-				&& getPendingForgeAmount(task.itemID) >= task.amount) return false;
+				&& getPendingForgeAmount(task) >= task.amount) return false;
 		return ForgeTaskSystem.getMissingIngredients(this, taskRecipe).isEmpty()
 				&& ForgeTaskSystem.hasAvailableForge(this, taskRecipe)
 				&& ForgeTaskSystem.hasFuelAvailable(this, taskRecipe)
@@ -907,7 +917,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 						details = Collections.singletonList(Localization.translate("ui", "craftingrequireslinkedforge"));
 					} else {
 						List<String> missing = CraftingTaskLogic.getMissingIngredients(this, taskRecipe);
-						int pending = taskRecipe.isForgeRecipe() ? getPendingForgeAmount(task.itemID) : 0;
+						int pending = taskRecipe.isForgeRecipe() ? getPendingForgeAmount(task) : 0;
 						boolean pendingCoversCraftUnits = task.conditionType == CraftingTask.CONDITION_CRAFT_UNITS
 								&& pending >= task.amount;
 						if (!pendingCoversCraftUnits && !missing.isEmpty()) {
@@ -916,7 +926,9 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 								details = missing;
 							} else {
 								ArrayList<String> missingDetails = new ArrayList<>();
-								missingDetails.add(Localization.translate("ui", "craftingmissingingredientslist", "ingredients", String.join(", ", missing)));
+								missingDetails.add(task.usesAnyRecipe()
+										? Localization.translate("ui", "craftingnoinputsforanyrecipe")
+										: Localization.translate("ui", "craftingmissingingredientslist", "ingredients", String.join(", ", missing)));
 								DynamicCraftingStationObjectEntity linkedStationEntity = getLinkedStationEntity();
 								if (linkedStationEntity != null && linkedStationEntity.isAutoStockMissingIngredients()) {
 									if (CraftingAutoStockSystem.isTaskDeliveryInProgress(this, task.taskID)) {
@@ -1009,18 +1021,25 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 		private final int outputAmount;
 		private int remainingOutputAmount;
 		private final int inputSlot;
+		private final String recipeKey;
 
-		private ForgeAssignment(int forgeX, int forgeY, int outputItemID, int outputAmount, int inputSlot) {
+		private ForgeAssignment(int forgeX, int forgeY, int outputItemID, int outputAmount, int inputSlot, String recipeKey) {
 			this.forgeX = forgeX;
 			this.forgeY = forgeY;
 			this.outputItemID = outputItemID;
 			this.outputAmount = Math.max(1, outputAmount);
 			this.remainingOutputAmount = this.outputAmount;
 			this.inputSlot = inputSlot;
+			this.recipeKey = recipeKey;
+		}
+
+		private boolean isFor(CraftingTask task) {
+			return outputItemID == task.itemID && recipeKey.equals(task.recipeKey);
 		}
 
 		private ForgeAssignment(LoadData data) {
-			this(data.getInt("forgeX", 0), data.getInt("forgeY", 0), data.getInt("outputItemID", -1), data.getInt("outputAmount", 1), data.getInt("inputSlot", 0));
+			this(data.getInt("forgeX", 0), data.getInt("forgeY", 0), data.getInt("outputItemID", -1), data.getInt("outputAmount", 1), data.getInt("inputSlot", 0),
+					data.getSafeString("recipeKey", "", false));
 			this.remainingOutputAmount = Math.max(0, Math.min(outputAmount,
 					data.getInt("remainingOutputAmount", outputAmount)));
 		}
@@ -1033,6 +1052,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 			data.addInt("outputAmount", outputAmount);
 			data.addInt("remainingOutputAmount", remainingOutputAmount);
 			data.addInt("inputSlot", inputSlot);
+			if (!recipeKey.isEmpty()) data.addSafeString("recipeKey", recipeKey);
 
 		}
 	}

@@ -206,7 +206,8 @@ public final class ForgeTaskSystem {
 
 		forge.forceNextUpdate();
 		forge.inventory.markFullDirty();
-		board.addForgeAssignment(new Point(forge.tileX, forge.tileY), result.item.getID(), outputAmount, inputSlot);
+		board.addForgeAssignment(new Point(forge.tileX, forge.tileY), result.item.getID(), outputAmount, inputSlot,
+				task == null ? "" : task.recipeKey);
 		Logging.logMessage("[CraftingForgeJob] Queued output=" + result.item.getStringID()
 				+ "x" + outputAmount + " forge=" + forge.tileX + "," + forge.tileY);
 		return QueueResult.success();
@@ -229,7 +230,7 @@ public final class ForgeTaskSystem {
 				|| !recipe.firstInput.itemStringID.equals(material.item.getStringID())) return 1;
 		int durabilityUses = MoldItem.hasUnbreaking(mold) ? 999 : ItemDurabilitySystem.getDurability(mold);
 		if (durabilityUses <= 1) return 1;
-		int outstanding = Math.max(0, task.amount - board.getPendingForgeAmount(task.itemID));
+		int outstanding = Math.max(0, task.amount - board.getPendingForgeAmount(task));
 		int demandCrafts = (int)Math.min(999L,
 				((long)outstanding + output.getAmount() - 1) / output.getAmount());
 		int wanted = Math.min(durabilityUses, demandCrafts);
@@ -284,7 +285,7 @@ public final class ForgeTaskSystem {
 		if (existing == null || !inputID.equals(existing.item.getStringID())) return 1;
 		int outstanding;
 		if (task.conditionType == CraftingTask.CONDITION_CRAFT_UNITS) {
-			outstanding = Math.max(0, task.amount - board.getPendingForgeAmount(task.itemID));
+			outstanding = Math.max(0, task.amount - board.getPendingForgeAmount(task));
 		} else {
 			// Stock target is not a craft count; avoid excessive production.
 			return 1;
@@ -349,14 +350,15 @@ public final class ForgeTaskSystem {
 		Point point = new Point(forge.tileX, forge.tileY);
 		if (board.getSingleForgeAssignmentSlot(point) != 0) return -1;
 		int otherOutputID = board.getForgeAssignmentOutput(point);
-		if (otherOutputID != (requestedID == first.itemID ? second.itemID : first.itemID)) return -1;
+		CraftingTask otherTask = requestedID == first.itemID ? second : first;
+		if (otherOutputID != otherTask.itemID) return -1;
 		int occupiedSlot = forge.fuelSlots;
 		int freeSlot = forge.fuelSlots + 1;
 		if (!forge.inventory.isSlotClear(freeSlot)) return -1;
 		InventoryItem existing = forge.inventory.getItem(occupiedSlot);
 		if (existing == null) return -1;
 		String existingID = existing.item.getStringID();
-		CraftingTaskRecipe activeRecipe = CraftingTaskLogic.getForgeTaskRecipe(board, otherOutputID);
+		CraftingTaskRecipe activeRecipe = CraftingTaskLogic.getTaskRecipe(board, otherTask);
 		if (activeRecipe == null || !existingID.equals(getSingleConsumableInputID(activeRecipe, null))) return -1;
 		String incomingID = getSingleConsumableInputID(requested, existingID);
 		if (incomingID == null || incomingID.equals(existingID)) return -1;

@@ -114,19 +114,19 @@ public final class CraftingInputProtectionSystem {
 		LinkedHashMap<String, Ingredient> globalIngredients = new LinkedHashMap<>();
 		for (CraftingTask task : board.getTasks()) {
 			if (task == null) continue;
-			CraftingTaskRecipe taskRecipe = CraftingTaskLogic.getTaskRecipe(board, task);
-			if (taskRecipe == null) continue;
-			if (taskRecipe.type == CraftingTaskRecipe.Type.CUSTOM_FORGE) {
-				addForgeInput(cache, taskRecipe.forgeRecipe.firstInput);
-				addForgeInput(cache, taskRecipe.forgeRecipe.secondInput);
-			} else if (taskRecipe.recipe != null) {
-				for (Ingredient ingredient : taskRecipe.recipe.ingredients) {
-					if (ingredient == null) continue;
-					if (ingredient.isGlobalIngredient()) {
-						globalIngredients.putIfAbsent(ingredient.ingredientStringID, ingredient);
-					} else {
-						int itemID = ItemRegistry.getItemID(ingredient.ingredientStringID);
-						if (itemID >= 0) cache.exactItemIDs.add(itemID);
+			for (CraftingTaskRecipe taskRecipe : CraftingTaskLogic.getTaskRecipeOptions(board, task)) {
+				if (taskRecipe.type == CraftingTaskRecipe.Type.CUSTOM_FORGE) {
+					addForgeInput(cache, taskRecipe.forgeRecipe.firstInput);
+					addForgeInput(cache, taskRecipe.forgeRecipe.secondInput);
+				} else if (taskRecipe.recipe != null) {
+					for (Ingredient ingredient : taskRecipe.recipe.ingredients) {
+						if (ingredient == null) continue;
+						if (ingredient.isGlobalIngredient()) {
+							globalIngredients.putIfAbsent(ingredient.ingredientStringID, ingredient);
+						} else {
+							int itemID = ItemRegistry.getItemID(ingredient.ingredientStringID);
+							if (itemID >= 0) cache.exactItemIDs.add(itemID);
+						}
 					}
 				}
 			}

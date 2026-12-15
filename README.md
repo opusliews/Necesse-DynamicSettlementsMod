@@ -78,3 +78,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 1.1.6: Fixed bug with torches appearing in loot crates.
 
 1.1.7: Fixed various bugs
+
+1.1.8: Added ability to choose specific recipes for each product on a crafting board.

@@ -27,6 +27,7 @@ import opusliews.stock.SettlementStockSystem;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -431,7 +432,7 @@ public final class CraftingAutoStockSystem {
 			scheduleRemaining(request, planning);
 		}
 
-		ArrayList<Demand> demands = collectNewBatchDemands(board, inputs, stationRequests);
+		ArrayList<Demand> demands = collectNewBatchDemands(board, inputs, stationRequests, planning);
 
 		for (Demand demand : demands) {
 			PlanningState attempt = planning.copy();
@@ -460,7 +461,8 @@ public final class CraftingAutoStockSystem {
 	private static ArrayList<Demand> collectNewBatchDemands(
 			CraftingTaskBoardObjectEntity board,
 			List<SettlementInventory> inputs,
-			Map<String, BatchRequest> existing
+			Map<String, BatchRequest> existing,
+			PlanningState planning
 	) {
 		LinkedHashMap<String, Demand> merged = new LinkedHashMap<>();
 		for (CraftingTask task : board.getTasks()) {
@@ -475,14 +477,59 @@ public final class CraftingAutoStockSystem {
 			List<String> missing = CraftingTaskLogic.getMissingIngredients(board, taskRecipe);
 			if (missing.isEmpty()) continue;
 
-			if (taskRecipe.type == CraftingTaskRecipe.Type.CUSTOM_FORGE) {
-				addMissingForgeInputDemand(merged, existing, inputs, task.taskID, taskRecipe.forgeRecipe.firstInput);
-				addMissingForgeInputDemand(merged, existing, inputs, task.taskID, taskRecipe.forgeRecipe.secondInput);
-			} else if (taskRecipe.recipe != null) {
-				addMissingRecipeDemands(merged, existing, inputs, task.taskID, taskRecipe.recipe);
+			if (task.usesAnyRecipe()) {
+				// Let a delivery that is already on its way finish before considering another recipe.
+				if (existing.values().stream().anyMatch(request -> request.waitingTaskIDs.contains(task.taskID))) continue;
+				taskRecipe = selectSuppliableRecipe(board, task, inputs, existing, planning);
+				if (taskRecipe == null) continue;
 			}
+			addMissingDemands(merged, existing, inputs, task.taskID, taskRecipe);
 		}
 		return new ArrayList<>(merged.values());
+	}
+
+	/**
+	 * For a task that accepts any recipe: the first one whose missing ingredients can all be delivered, else one that
+	 * only lacks input space so the board can report it. Parts are never fetched just to be melted down.
+	 */
+	private static CraftingTaskRecipe selectSuppliableRecipe(
+			CraftingTaskBoardObjectEntity board,
+			CraftingTask task,
+			List<SettlementInventory> inputs,
+			Map<String, BatchRequest> existing,
+			PlanningState planning
+	) {
+		CraftingTaskRecipe blockedBySpace = null;
+		for (CraftingTaskRecipe option : CraftingTaskLogic.getTaskRecipeOptions(board, task)) {
+			if (option.isMeltingRecipe()) continue;
+			LinkedHashMap<String, Demand> demands = new LinkedHashMap<>();
+			addMissingDemands(demands, Collections.emptyMap(), inputs, task.taskID, option);
+			PlanningState attempt = planning.copy();
+			PlanFailure failure = PlanFailure.NONE;
+			for (Demand demand : demands.values()) {
+				if (existing.containsKey(demand.key)) continue;
+				failure = planDemand(attempt, inputs, demand).failure;
+				if (failure != PlanFailure.NONE) break;
+			}
+			if (failure == PlanFailure.NONE) return option;
+			if (failure == PlanFailure.INSUFFICIENT_DESTINATION && blockedBySpace == null) blockedBySpace = option;
+		}
+		return blockedBySpace;
+	}
+
+	private static void addMissingDemands(
+			Map<String, Demand> merged,
+			Map<String, BatchRequest> existing,
+			List<SettlementInventory> inputs,
+			long taskID,
+			CraftingTaskRecipe taskRecipe
+	) {
+		if (taskRecipe.type == CraftingTaskRecipe.Type.CUSTOM_FORGE) {
+			addMissingForgeInputDemand(merged, existing, inputs, taskID, taskRecipe.forgeRecipe.firstInput);
+			addMissingForgeInputDemand(merged, existing, inputs, taskID, taskRecipe.forgeRecipe.secondInput);
+		} else if (taskRecipe.recipe != null) {
+			addMissingRecipeDemands(merged, existing, inputs, taskID, taskRecipe.recipe);
+		}
 	}
 
 	private static void addMissingRecipeDemands(

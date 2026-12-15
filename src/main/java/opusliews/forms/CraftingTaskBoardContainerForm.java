@@ -12,6 +12,7 @@ import necesse.engine.util.FloatDimension;
 import necesse.engine.window.GameWindow;
 import necesse.engine.window.WindowManager;
 import necesse.entity.mobs.PlayerMob;
+import necesse.gfx.GameBackground;
 import necesse.gfx.Renderer;
 import necesse.gfx.fairType.FairButtonGlyph;
 import necesse.gfx.fairType.FairGlyph;
@@ -24,6 +25,10 @@ import necesse.gfx.forms.floatMenu.SelectionFloatMenu;
 import necesse.gfx.forms.presets.containerComponent.ContainerFormSwitcher;
 import necesse.gfx.gameFont.FontManager;
 import necesse.gfx.gameFont.FontOptions;
+import necesse.gfx.gameTooltips.GameTooltipManager;
+import necesse.gfx.gameTooltips.GameTooltips;
+import necesse.gfx.gameTooltips.StringTooltips;
+import necesse.gfx.gameTooltips.TooltipLocation;
 import necesse.gfx.ui.ButtonColor;
 import necesse.gfx.ui.ButtonIcon;
 import necesse.gfx.ui.ButtonState;
@@ -35,6 +40,8 @@ import necesse.level.gameObject.container.CraftingStationObject;
 import necesse.level.maps.LevelObject;
 import opusliews.container.CraftingTaskBoardContainer;
 import opusliews.crafting.CraftingTask;
+import opusliews.crafting.CraftingTaskLogic;
+import opusliews.crafting.CraftingTaskRecipe;
 import opusliews.hud.CraftingStationLinkHud;
 
 import java.awt.*;
@@ -48,6 +55,7 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 	private static final int CONDITION_WIDTH = 400;
 	private static final int STATUS_WIDTH = 72;
 	private static final int CONFIG_WIDTH = 108;
+	private static final int ANY_TOOLTIP_MAX_WIDTH = 300;
 	private static final int FORM_WIDTH = ITEM_WIDTH + CONDITION_WIDTH + STATUS_WIDTH + CONFIG_WIDTH;
 
 	private final Client client;
@@ -101,6 +109,7 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 		result = 31 * result + tasks.size();
 		for (CraftingTask task : tasks) {
 			result = 31 * result + task.itemID;
+			result = 31 * result + task.recipeKey.hashCode();
 			result = 31 * result + task.sourceType;
 			result = 31 * result + task.conditionType;
 			result = 31 * result + task.amount;
@@ -286,17 +295,28 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 		int categoryDepth = max(station.getCraftingCategoryDepth(), 0);
 		HashSet forceCategorySolo = station.getForcedSoloCraftingCategories();
 		Map<String, ItemCategory> displayNameToCategory = new HashMap<>();
-		Map<ItemCategory, ArrayList<Integer>> byCategory = new HashMap<>();
-		HashSet<Integer> seenItems = new HashSet<>();
+		Map<ItemCategory, ArrayList<TaskItemIcon>> byCategory = new HashMap<>();
 
-		for (int itemID : forgeTask ? taskContainer.getForgeTaskItemIDs() : taskContainer.getAnvilTaskItemIDs()) {
-			Item item = ItemRegistry.getItem(itemID);
-			if (item == null || !seenItems.add(itemID)) continue;
+		int sourceType = forgeTask ? CraftingTask.SOURCE_FORGE : CraftingTask.SOURCE_ANVIL;
+		HashMap<Integer, ItemCategory> itemCategories = new HashMap<>();
 
-			InventoryItem inventoryItem = new InventoryItem(item);
+		List<CraftingTaskRecipe> taskRecipes = taskContainer.getTaskRecipes(sourceType);
+		HashMap<Integer, Integer> recipesPerItem = new HashMap<>();
+		for (CraftingTaskRecipe taskRecipe : taskRecipes) recipesPerItem.merge(taskRecipe.getResultItemID(), 1, Integer::sum);
+
+		for (CraftingTaskRecipe taskRecipe : taskRecipes) {
+			InventoryItem inventoryItem = taskRecipe.getResultItem();
+			Item item = inventoryItem.item;
 			if (searching && !inventoryItem.getItemDisplayName().toLowerCase(Locale.ROOT).contains(filter)) continue;
 
-			Recipe recipe = taskContainer.getDisplayRecipe(itemID, forgeTask ? CraftingTask.SOURCE_FORGE : CraftingTask.SOURCE_ANVIL);
+			ItemCategory itemCategory = itemCategories.get(item.getID());
+			if (itemCategory != null) {
+				// Keep every recipe for an item in one category, so they show side by side.
+				byCategory.get(itemCategory).add(new TaskItemIcon(taskRecipe, sourceType, false));
+				continue;
+			}
+
+			Recipe recipe = taskRecipe.recipe;
 			ItemCategory category = recipe == null ? null : recipe.getCraftingCategory();
 			if (category == null) {
 				category = ItemCategory.craftingManager.getItemsCategory(item);
@@ -326,7 +346,10 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 				displayNameToCategory.put(displayName, category);
 			}
 
-			byCategory.computeIfAbsent(category, k -> new ArrayList<>()).add(itemID);
+			ArrayList<TaskItemIcon> icons = byCategory.computeIfAbsent(category, k -> new ArrayList<>());
+			if (recipesPerItem.get(item.getID()) > 1) icons.add(new TaskItemIcon(taskRecipe, sourceType, true));
+			icons.add(new TaskItemIcon(taskRecipe, sourceType, false));
+			itemCategories.put(item.getID(), category);
 		}
 
 		ArrayList<ItemCategory> categories = new ArrayList<>(byCategory.keySet());
@@ -368,14 +391,14 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 				continue;
 			}
 
-			ArrayList<Integer> items = byCategory.get(category);
+			ArrayList<TaskItemIcon> items = byCategory.get(category);
 			int rowCount = (items.size() + iconsPerRow - 1) / iconsPerRow;
 			int gridY = flow.next(rowCount * iconSize + 2);
 			for (int i = 0; i < items.size(); i++) {
-				int itemID = items.get(i);
 				int x = 28 + (i % iconsPerRow) * iconSize;
 				int y = gridY + (i / iconsPerRow) * iconSize;
-				itemContent.addComponent(new TaskItemIcon(x, y, itemID, forgeTask ? CraftingTask.SOURCE_FORGE : CraftingTask.SOURCE_ANVIL));
+				items.get(i).setPosition(x, y);
+				itemContent.addComponent(items.get(i));
 			}
 		}
 
@@ -391,6 +414,10 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 		}
 
 		itemContent.setContentBox(new Rectangle(itemContent.getWidth(), flow.next() + 8));
+	}
+
+	private static GameTooltips getAnyRecipeTooltip() {
+		return new StringTooltips(Localization.translate("ui", "craftinganyinputs"), ANY_TOOLTIP_MAX_WIDTH);
 	}
 
 	private String searchInputText(String text) {
@@ -531,20 +558,30 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 	}
 
 	private class TaskItemIcon extends FormItemIcon {
-		private final int itemID;
+		private final CraftingTaskRecipe taskRecipe;
 		private final int sourceType;
+		private final boolean anyRecipe;
 
-		TaskItemIcon(int x, int y, int itemID, int sourceType) {
-			super(x, y, new InventoryItem(ItemRegistry.getItem(itemID)), true);
-			this.itemID = itemID;
+		TaskItemIcon(CraftingTaskRecipe taskRecipe, int sourceType, boolean anyRecipe) {
+			super(0, 0, taskRecipe.getResultItem(), false);
+			this.taskRecipe = taskRecipe;
 			this.sourceType = sourceType;
+			this.anyRecipe = anyRecipe;
+		}
+
+		@Override
+		public void addTooltips(PlayerMob perspective) {
+			if (isHovering()) {
+				GameTooltipManager.addTooltip(anyRecipe ? getAnyRecipeTooltip() : taskRecipe.getTooltip(perspective), GameBackground.getItemTooltipBackground(), TooltipLocation.FORM_FOCUS);
+			}
 		}
 
 		@Override
 		public void handleInputEvent(InputEvent event, TickManager tickManager, PlayerMob perspective) {
 			super.handleInputEvent(event, tickManager, perspective);
 			if (!event.isUsed() && event.state && event.getID() == -100 && isMouseOver(event)) {
-				taskContainer.addTask(itemID, sourceType);
+				taskContainer.addTask(taskRecipe.getResultItemID(), sourceType,
+						anyRecipe ? CraftingTaskRecipe.ANY_RECIPE_KEY : taskRecipe.getRecipeKey());
 				updateBoard();
 				makeCurrent(boardForm);
 				if (event.shouldSubmitSound()) {
@@ -609,7 +646,14 @@ public class CraftingTaskBoardContainerForm extends ContainerFormSwitcher {
 				int nameX = 28;
 				FontOptions itemOptions = new FontOptions(20);
 				FairType itemFairType = new FairType();
-				itemFairType.append(new FairItemGlyph(16, inventoryItem).onlyShowNameTooltip());
+				CraftingTaskRecipe chosenRecipe = task.recipeKey.isEmpty() || task.usesAnyRecipe() ? null : CraftingTaskLogic.getTaskRecipe(taskContainer.boardEntity, task);
+				itemFairType.append(new FairItemGlyph(16, inventoryItem) {
+					@Override
+					public GameTooltips getTooltip(InventoryItem currentDrawnItem) {
+						if (task.usesAnyRecipe()) return getAnyRecipeTooltip();
+						return chosenRecipe == null ? super.getTooltip(currentDrawnItem) : chosenRecipe.getTooltip(client.getPlayer());
+					}
+				}.onlyShowNameTooltip());
 				itemFairType.append(itemOptions, " " + inventoryItem.getItemDisplayName());
 				FormFairTypeLabel itemLabel = new FormFairTypeLabel(
 						new StaticMessage(""),

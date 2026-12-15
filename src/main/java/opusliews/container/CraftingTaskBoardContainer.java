@@ -5,27 +5,18 @@ import necesse.engine.network.Packet;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.PacketWriter;
 import necesse.engine.network.server.ServerClient;
-import necesse.engine.registries.ItemRegistry;
-import necesse.engine.registries.RecipeTechRegistry;
 import necesse.inventory.container.Container;
 import necesse.inventory.container.customAction.ContentCustomAction;
-import necesse.inventory.recipe.Recipe;
-import necesse.inventory.recipe.Recipes;
-import necesse.inventory.recipe.Tech;
-import necesse.level.gameObject.container.CraftingStationObject;
 import necesse.level.maps.Level;
 import opusliews.object.CraftingTaskBoardObjectEntity;
 import opusliews.object.DynamicCraftingStationObjectEntity;
 import opusliews.object.AnvilObjectEntity;
 import opusliews.progression.GuideProgressionSystem;
-import opusliews.forge.ForgeCookingRecipe;
-import opusliews.forge.ForgeCookingRecipeRegistry;
+import opusliews.crafting.CraftingTaskLogic;
+import opusliews.crafting.CraftingTaskRecipe;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 public class CraftingTaskBoardContainer extends Container {
@@ -49,8 +40,9 @@ public class CraftingTaskBoardContainer extends Container {
 				int expectedRevision = reader.getNextInt();
 				int itemID = reader.getNextInt();
 				int sourceType = reader.getNextByteUnsigned();
-				if (isItemCraftableByLinkedStation(itemID, sourceType)) {
-					boolean added = boardEntity.addTask(expectedRevision, itemID, sourceType);
+				String recipeKey = reader.getNextString();
+				if (canAddTask(itemID, sourceType, recipeKey)) {
+					boolean added = boardEntity.addTask(expectedRevision, itemID, sourceType, recipeKey);
 					if (!added && client.isServer()) {
 						boardEntity.syncContentNow();
 					} else if (added && client.isServer()
@@ -111,12 +103,13 @@ public class CraftingTaskBoardContainer extends Container {
 		});
 	}
 
-	public void addTask(int itemID, int sourceType) {
+	public void addTask(int itemID, int sourceType, String recipeKey) {
 		Packet packet = new Packet();
 		PacketWriter writer = new PacketWriter(packet);
 		writer.putNextInt(boardEntity.getTaskRevision());
 		writer.putNextInt(itemID);
 		writer.putNextByteUnsigned(sourceType);
+		writer.putNextString(recipeKey);
 		addTaskAction.runAndSend(packet);
 	}
 
@@ -173,84 +166,28 @@ public class CraftingTaskBoardContainer extends Container {
 		return getLinkedStation() != null;
 	}
 
-	public List<Recipe> getCraftableRecipes() {
-		necesse.level.maps.LevelObject anvil = getLinkedStation();
-		if (anvil == null || !(anvil.object instanceof CraftingStationObject)) {
-			return new ArrayList<>();
-		}
-
-		CraftingStationObject station = (CraftingStationObject)anvil.object;
-		Tech[] techs = station.getCraftingTechs();
-		return Recipes.streamRecipes()
-				.filter(recipe -> Arrays.stream(techs).anyMatch(recipe::matchTech))
-				.collect(Collectors.toList());
-	}
-
 	public boolean supportsForgeTasks() {
 		DynamicCraftingStationObjectEntity stationEntity = boardEntity.getLinkedStationEntity();
 		return stationEntity != null && stationEntity.supportsForgeLinks();
 	}
 
-	public List<Integer> getAnvilTaskItemIDs() {
-		necesse.level.maps.LevelObject stationObject = getLinkedStation();
-		if (stationObject == null || !(stationObject.object instanceof CraftingStationObject)) return new ArrayList<>();
-
-		CraftingStationObject station = (CraftingStationObject)stationObject.object;
-		Tech[] techs = station.getCraftingTechs();
-		HashSet<Integer> seen = new HashSet<>();
-		ArrayList<Integer> result = Recipes.streamRecipes()
-				.filter(recipe -> Arrays.stream(techs).anyMatch(recipe::matchTech))
-				.map(recipe -> recipe.resultItem.item.getID())
-				.filter(id -> id >= 0 && ItemRegistry.getItem(id) != null)
-				.filter(seen::add)
-				.collect(Collectors.toCollection(ArrayList::new));
-
-		sortItemIDs(result);
+	/** Recipes that can be added as tasks, sorted by item name. Recipes for the same item stay next to each other. */
+	public List<CraftingTaskRecipe> getTaskRecipes(int sourceType) {
+		List<CraftingTaskRecipe> result = CraftingTaskLogic.getAvailableRecipes(boardEntity, sourceType);
+		result.removeIf(recipe -> recipe.getResultItem() == null);
+		result.sort(Comparator.comparing((CraftingTaskRecipe recipe) -> recipe.getResultItem().getItemDisplayName(), String.CASE_INSENSITIVE_ORDER)
+				.thenComparingInt(CraftingTaskRecipe::getResultItemID));
 		return result;
 	}
 
-	public List<Integer> getForgeTaskItemIDs() {
-		DynamicCraftingStationObjectEntity stationEntity = boardEntity.getLinkedStationEntity();
-		if (stationEntity == null || !stationEntity.supportsForgeLinks()) return new ArrayList<>();
-
-		HashSet<Integer> seen = new HashSet<>();
-		ArrayList<Integer> result = Recipes.streamRecipes(RecipeTechRegistry.FORGE)
-				.map(recipe -> recipe.resultItem.item.getID())
-				.filter(id -> id >= 0 && ItemRegistry.getItem(id) != null)
-				.filter(seen::add)
-				.collect(Collectors.toCollection(ArrayList::new));
-		for (ForgeCookingRecipe recipe : ForgeCookingRecipeRegistry.getRecipes()) {
-			necesse.inventory.InventoryItem output = recipe.getOutput();
-			if (output != null && seen.add(output.item.getID())) result.add(output.item.getID());
+	private boolean canAddTask(int itemID, int sourceType, String recipeKey) {
+		int itemRecipes = 0;
+		for (CraftingTaskRecipe recipe : CraftingTaskLogic.getAvailableRecipes(boardEntity, sourceType)) {
+			if (recipe.getResultItemID() != itemID) continue;
+			if (recipe.getRecipeKey().equals(recipeKey)) return true;
+			itemRecipes++;
 		}
-
-		sortItemIDs(result);
-		return result;
-	}
-
-	private void sortItemIDs(List<Integer> result) {
-		result.sort((a, b) -> new necesse.inventory.InventoryItem(ItemRegistry.getItem(a)).getItemDisplayName()
-				.compareToIgnoreCase(new necesse.inventory.InventoryItem(ItemRegistry.getItem(b)).getItemDisplayName()));
-	}
-
-	public Recipe getDisplayRecipe(int itemID, int sourceType) {
-		if (sourceType == opusliews.crafting.CraftingTask.SOURCE_FORGE) {
-			return Recipes.streamRecipes(RecipeTechRegistry.FORGE)
-					.filter(recipe -> recipe.resultItem.item.getID() == itemID)
-					.findFirst()
-					.orElse(null);
-		}
-
-		for (Recipe recipe : getCraftableRecipes()) {
-			if (recipe.resultItem.item.getID() == itemID) return recipe;
-		}
-		return null;
-	}
-
-	private boolean isItemCraftableByLinkedStation(int itemID, int sourceType) {
-		return sourceType == opusliews.crafting.CraftingTask.SOURCE_FORGE
-				? getForgeTaskItemIDs().contains(itemID)
-				: getAnvilTaskItemIDs().contains(itemID);
+		return itemRecipes > 1 && CraftingTaskRecipe.ANY_RECIPE_KEY.equals(recipeKey);
 	}
 
 	private boolean isCurrentBoardEntity() {

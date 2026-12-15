@@ -21,6 +21,8 @@ public class CraftingTask {
 
 	public long taskID;
 	public int itemID;
+	/** {@link CraftingTaskRecipe#getRecipeKey()} of the chosen recipe. Empty for older tasks, which pick a recipe automatically. */
+	public String recipeKey = "";
 	public int sourceType;
 	public int conditionType;
 	public int amount;
@@ -53,12 +55,14 @@ public class CraftingTask {
 				data.getInt("conditionType", CONDITION_CRAFT_UNITS),
 				data.getInt("amount", 0)
 		);
+		recipeKey = data.getSafeString("recipeKey", "", false);
 		paused = data.getBoolean("paused", false, false);
 		priority = data.getBoolean("priority", false, false);
 	}
 
 	public CraftingTask(PacketReader reader) {
 		this(reader.getNextLong(), reader.getNextInt(), reader.getNextByteUnsigned(), reader.getNextByteUnsigned(), reader.getNextInt());
+		recipeKey = reader.getNextString();
 		paused = reader.getNextBoolean();
 		priority = reader.getNextBoolean();
 		status = reader.getNextByteUnsigned();
@@ -74,6 +78,7 @@ public class CraftingTask {
 		data.addInt("sourceType", sourceType);
 		data.addInt("conditionType", conditionType);
 		data.addInt("amount", amount);
+		if (!recipeKey.isEmpty()) data.addSafeString("recipeKey", recipeKey);
 		data.addBoolean("paused", paused);
 		data.addBoolean("priority", priority);
 	}
@@ -84,6 +89,7 @@ public class CraftingTask {
 		writer.putNextByteUnsigned(sourceType);
 		writer.putNextByteUnsigned(conditionType);
 		writer.putNextInt(amount);
+		writer.putNextString(recipeKey);
 		writer.putNextBoolean(paused);
 		writer.putNextBoolean(priority);
 		writer.putNextByteUnsigned(status);
@@ -91,6 +97,10 @@ public class CraftingTask {
 		for (int i = 0; i < problemDetails.size() && i < 255; i++) {
 			writer.putNextString(problemDetails.get(i));
 		}
+	}
+
+	public boolean usesAnyRecipe() {
+		return CraftingTaskRecipe.ANY_RECIPE_KEY.equals(recipeKey);
 	}
 
 	public boolean setRuntimeStatus(int status, List<String> details) {
@@ -103,6 +113,7 @@ public class CraftingTask {
 
 	public CraftingTask copy() {
 		CraftingTask copy = new CraftingTask(taskID, itemID, sourceType, conditionType, amount);
+		copy.recipeKey = recipeKey;
 		copy.paused = paused;
 		copy.priority = priority;
 		copy.status = status;
