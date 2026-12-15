@@ -1,6 +1,6 @@
 package opusliews.patches;
 
-import opusliews.patching.DSMethodPatch;
+import opusliews.patching.DSConstructorPatch;
 import necesse.inventory.container.settlement.data.SettlementRestrictZoneData;
 import necesse.inventory.container.settlement.events.SettlementRestrictZonesFullEvent;
 import necesse.level.maps.levelData.settlementData.RestrictZone;
@@ -8,7 +8,7 @@ import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import net.bytebuddy.asm.Advice;
 import opusliews.zones.SettlementIndependentZoneSystem;
 
-@DSMethodPatch(target = SettlementRestrictZonesFullEvent.class, name = "<init>", arguments = {ServerSettlementData.class})
+@DSConstructorPatch(target = SettlementRestrictZonesFullEvent.class, arguments = {ServerSettlementData.class})
 public class SettlementRestrictZonesFullIndependentPatch {
 	@Advice.OnMethodExit
 	public static void onExit(@Advice.This SettlementRestrictZonesFullEvent event, @Advice.Argument(0) ServerSettlementData data) {

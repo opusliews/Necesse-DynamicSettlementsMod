@@ -35,14 +35,16 @@ public class ZombieArcherBreachingLineOfSightPatch {
 			return;
 		}
 
+		float startX = fromX;
+		float startY = fromY;
 		if (startOffset != 0.0F) {
 			Point2D.Float dir = GameMath.normalize(target.x - fromX, target.y - fromY);
-			fromX += dir.x * startOffset;
-			fromY += dir.y * startOffset;
+			startX += dir.x * startOffset;
+			startY += dir.y * startOffset;
 		}
 
 		CollisionFilter filter = mob.modifyChasingCollisionFilter(new CollisionFilter().projectileCollision(), target);
-		ArrayList collisions = mob.getLevel().getCollisions(new Line2D.Float(fromX, fromY, target.x, target.y), filter);
+		ArrayList collisions = mob.getLevel().getCollisions(new Line2D.Float(startX, startY, target.x, target.y), filter);
 		LevelObjectHit closest = null;
 		double closestDistance = Double.MAX_VALUE;
 
@@ -54,7 +56,7 @@ public class ZombieArcherBreachingLineOfSightPatch {
 			if (hit.invalidPos()) {
 				continue;
 			}
-			double distance = Point2D.distance(fromX, fromY, hit.getCenterX(), hit.getCenterY());
+			double distance = Point2D.distance(startX, startY, hit.getCenterX(), hit.getCenterY());
 			if (distance < closestDistance) {
 				closest = hit;
 				closestDistance = distance;

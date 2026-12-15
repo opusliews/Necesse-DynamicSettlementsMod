@@ -76,3 +76,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Added journal entries for Windmills, Getting More from Ore and Reinforcing Constructions.
 
 1.1.6: Fixed bug with torches appearing in loot crates.
+
+1.1.7: Fixed various bugs

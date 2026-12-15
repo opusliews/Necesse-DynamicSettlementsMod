@@ -36,6 +36,7 @@ import java.util.jar.JarFile;
  * <p>
  * Behaviour is kept identical to Necesse's loader: the same ByteBuddy settings and method matchers,
  * and the same ordering (by priority, then by jar entry order), so the patched bytecode is the same.
+ * The one addition is that patches can also target lambda bodies ({@code lambda$...}), which Necesse's cannot.
  * It runs from {@code initSettings()}, which Necesse calls after loading mod classes and before it
  * would apply patches itself, so no game code runs in between.
  */
@@ -64,7 +65,7 @@ public final class PatchInstaller {
 		Map<String, Throwable> failedTypes = new ConcurrentHashMap<>();
 		Instrumentation instrumentation = ByteBuddyAgent.install();
 
-		new AgentBuilder.Default()
+		new AgentBuilder.Default(newByteBuddy())
 				.disableClassFormatChanges()
 				.with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
 				.with(AgentBuilder.RedefinitionStrategy.Listener.ErrorEscalating.FAIL_LAST)
@@ -118,6 +119,14 @@ public final class PatchInstaller {
 		System.out.println(modID + " applied " + patches.size() + " patches to " + targetClasses.size() + " classes in " + millis + " ms");
 	}
 
+	/**
+	 * ByteBuddy ignores compiler-generated methods by default, which hides lambda bodies from patches.
+	 * They are made visible here, and {@link Patch#matcher()} only lets patches that name a lambda match them.
+	 */
+	private static ByteBuddy newByteBuddy() {
+		return new ByteBuddy().ignore(ElementMatchers.none());
+	}
+
 	private static DynamicType.Builder<?> applyPatches(DynamicType.Builder<?> builder, List<Patch> patches) {
 		if (patches == null) return builder;
 		// Necesse applies one patch per pass, so the last patch ends up outermost (its enter code runs
@@ -141,7 +150,7 @@ public final class PatchInstaller {
 		for (Patch patch : patches) {
 			working.add(patch);
 			try {
-				DynamicType.Builder<?> builder = new ByteBuddy()
+				DynamicType.Builder<?> builder = newByteBuddy()
 						.with(Implementation.Context.Disabled.Factory.INSTANCE)
 						.redefine(target, locator);
 				builder = applyPatches(builder, working);
@@ -223,8 +232,9 @@ public final class PatchInstaller {
 			this.callName = call.append(')').toString();
 		}
 
-		/** The same matcher Necesse builds, wrapped to record whether it matched anything. */
+		/** The same matcher Necesse builds, plus lambda support, wrapped to record whether it matched anything. */
 		private ElementMatcher<MethodDescription> matcher() {
+			boolean targetsLambda = methodName != null && methodName.startsWith("lambda$");
 			ElementMatcher<? super MethodDescription> base = methodName == null
 					? ElementMatchers.isConstructor().and(ElementMatchers.takesArguments(arguments))
 					: ElementMatchers.isMethod().and(ElementMatchers.named(methodName)).and(ElementMatchers.takesArguments(arguments));
@@ -232,7 +242,7 @@ public final class PatchInstaller {
 			return new ElementMatcher.Junction.AbstractBase<MethodDescription>() {
 				@Override
 				public boolean matches(MethodDescription target) {
-					boolean matches = base.matches(target);
+					boolean matches = (targetsLambda || !target.isSynthetic()) && base.matches(target);
 					if (matches) matched = true;
 					return matches;
 				}

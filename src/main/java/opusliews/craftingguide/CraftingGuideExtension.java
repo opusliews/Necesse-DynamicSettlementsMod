@@ -52,11 +52,6 @@ public final class CraftingGuideExtension {
     private CraftingGuideExtension() {
     }
 
-    public static void registerContainer(CraftingGuideContainer container) {
-       // Kept for compatibility with the existing constructor patch. Real-item returns now use
-       // vanilla ContainerAction QUICK_MOVE/QUICK_DROP so no custom action registration is needed.
-    }
-
     public static void setupForm(CraftingGuideContainerForm form, Client client, CraftingGuideContainer container) {
        if (form == null || client == null || container == null) {
           Logging.logMessage("[CraftingGuide] Cannot set up extension because form/client/container was null");
