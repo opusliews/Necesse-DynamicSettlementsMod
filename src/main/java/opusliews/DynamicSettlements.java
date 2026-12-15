@@ -88,8 +88,18 @@ import java.util.List;
 public class DynamicSettlements {
 	public ModSettings initSettings() {
 		// Necesse calls initSettings() before it would apply patches, so this is where the mod applies its own.
-		PatchInstaller.install();
+		// With Settlement Builders enabled the mod registers nothing and only shows the incompatibility notice,
+		// so none of its patches may run: they expect its content (e.g. the recipe rework validates its items)
+		// and would crash the game before the notice appears.
+		if (!isSettlementBuildersEnabled()) {
+			PatchInstaller.install();
+		}
 		return new DynamicSettlementsSettings();
+	}
+
+	private static boolean isSettlementBuildersEnabled() {
+		return ModLoader.getEnabledMods().stream()
+				.anyMatch(mod -> mod.id.equals("opusliews.settlementbuilders"));
 	}
 
 	public static int blueprintWorkstationContainerID;
@@ -103,10 +113,7 @@ public class DynamicSettlements {
 	public static GameTexture outlinedArrowTexture;
 
 	public void preInit() {
-		boolean settlementBuildersLoaded = ModLoader.getEnabledMods().stream()
-				.anyMatch(mod -> mod.id.equals("opusliews.settlementbuilders"));
-
-		if (!settlementBuildersLoaded) {
+		if (!isSettlementBuildersEnabled()) {
 			return;
 		}
 
