@@ -74,3 +74,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Added ore crushing: crushed ore casts a bar from 2 instead of 4, and refined crushed ore casts a bar from 1.
  - Added Reinforcement Paste and the Reinforce Constructions zone: Builders apply paste to raise blocks' weather resistance tier. Reinforced blocks keep their tier when broken and placed again.
  - Added journal entries for Windmills, Getting More from Ore and Reinforcing Constructions.
+
+1.1.6: Fixed bug with torches appearing in loot crates.
