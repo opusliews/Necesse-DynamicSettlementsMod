@@ -66,3 +66,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Unhappy settlers no longer leave your adventure party on strike. Their strike is paused while they're in the party.
 
 1.1.3: Fixed bug with windows on blueprints
+
+1.1.4: Added automatic and manual weather resistance tier classification for other mod blocks, manually configurable with the command "/dsweathering"

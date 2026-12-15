@@ -2,6 +2,7 @@ package opusliews.damage;
 
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameTile.GameTile;
+import opusliews.moddedweathering.ModdedWeathering;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -106,7 +107,16 @@ public final class MaterialWeatheringClassifier {
 				"storagebox",
 				"barrel",
 				"sign",
-				"woodencandleset"
+				"woodencandleset",
+				// Can no longer be crafted (replaced by the workstation duo) but may exist in older worlds.
+				"workstation"
+		);
+
+		// Mid-tier alchemy tables: their recipes only use shards and caveglow, which name no tier.
+		putExplicitObjects(
+				WeatheringMaterialTier.ADVANCED_BIOME_STONE,
+				"voidalchemytable",
+				"caveglowalchemytable"
 		);
 
 		putExplicitObjects(
@@ -204,7 +214,26 @@ public final class MaterialWeatheringClassifier {
 			return null;
 		}
 
+		// Objects added by other mods use the per-installation table, edited in game by the server owner.
+		if (ModdedWeathering.isOtherModObject(object.getStringID())) {
+			return ModdedWeathering.getObjectTier(object.getStringID());
+		}
+
+		return getBuiltInObjectTier(object);
+	}
+
+	/** The built-in rules, which only know vanilla and Dynamic Settlements content. */
+	public static WeatheringMaterialTier getBuiltInObjectTier(GameObject object) {
+		if (object == null || object.getID() == 0 || object.objectHealth <= 0 || object.isTree) {
+			return null;
+		}
+
 		String objectID = object.getStringID();
+
+		// Exception: crude anvils (every wood, and burned ones) never weather.
+		if (objectID.endsWith("crudeanvil")) {
+			return null;
+		}
 
 		WeatheringMaterialTier explicitTier = explicitObjectTiers.get(objectID);
 		if (explicitTier != null) {
@@ -245,6 +274,12 @@ public final class MaterialWeatheringClassifier {
 			return getPrefixTier(objectID, materialPrefixTiers);
 		}
 
+		// Crafting stations weather too, with the tier of their main material. Other mods' stations are
+		// guessed by their own table instead.
+		if (isCategory(category, "objects", "craftingstations") && !ModdedWeathering.isOtherModObject(objectID)) {
+			return ModdedWeathering.getBuiltInStationTier(object);
+		}
+
 		// Vanilla material pressure plates all use the generic "wiring"
 		// category, so the suffix identifies the construction family and
 		// the material prefix determines its tier.
@@ -258,6 +293,11 @@ public final class MaterialWeatheringClassifier {
 	public static WeatheringMaterialTier getTileTier(GameTile tile) {
 		if (tile == null || tile.getID() == 0 || tile.tileHealth <= 0 || isSelfRecoveringTile(tile)) {
 			return null;
+		}
+
+		// Floors added by other mods use the per-installation table, edited in game by the server owner.
+		if (ModdedWeathering.isOtherModTile(tile.getStringID())) {
+			return ModdedWeathering.getTileTier(tile.getStringID());
 		}
 
 		return tileTiers.get(tile.getStringID());

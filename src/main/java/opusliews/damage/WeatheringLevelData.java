@@ -615,6 +615,18 @@ public class WeatheringLevelData extends LevelData implements
 		entry.pendingDamageTime = 0L;
 	}
 
+	/**
+	 * Re-registers every loaded tile and object, after the server owner changed how an object or floor
+	 * from another mod weathers. Pieces that stopped weathering are dropped and new ones start being tracked.
+	 */
+	public void rescanLoadedRegions() {
+		if (!isServer()) {
+			return;
+		}
+
+		level.regionManager.forEachLoadedRegions(this::scanRegion);
+	}
+
 	private void scanRegion(Region region) {
 		for (int x = region.tileXOffset; x < region.tileXOffset + region.tileWidth; x++) {
 			for (int y = region.tileYOffset; y < region.tileYOffset + region.tileHeight; y++) {

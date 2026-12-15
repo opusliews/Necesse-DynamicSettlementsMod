@@ -800,3 +800,28 @@ interfacecontrolsbody=Dynamic Settlements adds a few QoL interface shortcuts.\n\
 
 [enchantment]
 dsunbreaking=Unbreaking
+
+[ui]
+dsmoddedweathertitle=Weathering of Other Mods' Pieces
+dsmoddedweatherhelp=Objects and floors that other mods add. Automatic uses Dynamic Settlements' rules, the piece's recipe, or a material in its name. Changes apply right away for everyone and are kept for every world on this installation.
+dsmoddedweathersearch=Search name or mod
+dsmoddedweathershowall=Show non-building pieces
+dsmoddedweathernomods=No other mods add placeable objects or floors.
+dsmoddedweathernomatch=Nothing matches the search.
+dsmoddedweatherdetail=<mod> - <source>
+dsmoddedweathersourcelaststation=Last tier of its station line
+dsmoddedweathersourcerules=Matched by Dynamic Settlements' rules
+dsmoddedweathersourcerecipe=Guessed from its recipe
+dsmoddedweathersourcewall=Same as its wall
+dsmoddedweathersourcefence=Same as its fence
+dsmoddedweathersourcename=Guessed from its name
+dsmoddedweathersourceunknown=No known material in its recipe or name
+dsmoddedweathersourcenotbuilding=Not a building piece
+dsmoddedweathersourceowner=Set by the server owner
+dsmoddedweatherauto=Auto (<tier>)
+dsmoddedweathernone=Never weathers
+dsmoddedweathertier0=0 - Wood
+dsmoddedweathertier1=1 - Surface masonry
+dsmoddedweathertier2=2 - Reinforced
+dsmoddedweathertier3=3 - Advanced stone
+dsmoddedweathertier4=4 - Late-game (immune)

@@ -209,6 +209,7 @@ public class DynamicSettlements {
 		CommandsManager.registerServerCommand(new ListSettlementSettlersCommand());
 		CommandsManager.registerServerCommand(new SetSettlerHungerCommand());
 		CommandsManager.registerServerCommand(new RepairCookingGuideCommand());
+		opusliews.moddedweathering.ModdedWeathering.registerContent();
 
 		BuffRegistry.registerBuff(MalignanceGogglesItem.buffStringID, new MalignanceGogglesBuff());
 		BuffRegistry.registerBuff(TrapdoorHiddenBuff.stringID, new TrapdoorHiddenBuff());
