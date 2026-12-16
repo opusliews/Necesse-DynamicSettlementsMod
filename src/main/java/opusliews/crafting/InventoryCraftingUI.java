@@ -4,7 +4,6 @@ import necesse.engine.GlobalData;
 import necesse.engine.network.client.Client;
 import necesse.gfx.forms.Form;
 import necesse.gfx.forms.MainGameFormManager;
-import necesse.gfx.forms.components.containerSlot.FormContainerSlot;
 import necesse.gfx.forms.position.FormRelativePosition;
 import necesse.inventory.container.Container;
 import opusliews.logging.Logging;
@@ -131,7 +130,7 @@ public final class InventoryCraftingUI {
 					() -> manager.crafting.getWidth() + OUTPUT_PANEL_GAP,
 					() -> 0
 			));
-			outputPanel.addComponent(new FormContainerSlot(client, current, outputSlot, 11, 8));
+			outputPanel.addComponent(new InventoryCraftingOutputSlot(client, current, outputSlot, 11, 8));
 			outputPanel.addComponent(new InventoryCraftingProgressBar(client, 9, 54, 44));
 		} catch (Exception e) {
 			Logging.logMessage("[InventoryCraftingUI] Failed to create rebound output panel (" + reason + "): "

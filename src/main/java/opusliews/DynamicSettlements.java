@@ -485,6 +485,7 @@ public class DynamicSettlements {
 		PacketRegistry.registerPacket(PacketFishingAreaAction.class);
 		PacketRegistry.registerPacket(PacketSettlementIndependentZonesRequest.class);
 		PacketRegistry.registerPacket(PacketSettlementIndependentZonesSync.class);
+		PacketRegistry.registerPacket(PacketInventoryCraftOutputAction.class);
 
 		CraftingStationFeature.register();
 		CraftingTasksFeature.register();

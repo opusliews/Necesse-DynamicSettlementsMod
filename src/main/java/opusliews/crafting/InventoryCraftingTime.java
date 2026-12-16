@@ -1,5 +1,7 @@
 package opusliews.crafting;
 
+import java.lang.reflect.Field;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -15,6 +17,8 @@ import necesse.inventory.Inventory;
 import necesse.inventory.InventoryAddConsumer;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.container.Container;
+import necesse.inventory.container.ContainerAction;
+import necesse.inventory.container.ContainerActionResult;
 import necesse.inventory.container.slots.ExtractOnlyContainerSlot;
 import necesse.inventory.recipe.ContainerRecipeCraftedEvent;
 import necesse.inventory.recipe.Recipe;
@@ -32,9 +36,16 @@ public final class InventoryCraftingTime {
 	/** Client-side safety: stop showing a full bar if the server's stop message never arrives. */
 	private static final long CLIENT_STALE_GRACE_MS = 3000L;
 
+	private static final Field serverInventoryContainerField = findServerInventoryContainerField();
+
 	private InventoryCraftingTime() {
 	}
 
+	/**
+	 * Returns the craft result, or -1 if this is not a hand craft and the game should handle it.
+	 * Hand recipes are also offered by every other open container, e.g. a chest. They still use the timer and
+	 * output slot of the inventory container, but can use the ingredients of the open container.
+	 */
 	public static int tryStartCraft(
 			Container container,
 			int recipeID,
@@ -42,20 +53,23 @@ public final class InventoryCraftingTime {
 			int craftAmount,
 			boolean transferToInventory
 	) {
-		container = redirectStaleClientInventoryContainer(container);
-		if (!isInventoryContainer(container)) return -1;
+		Container inventoryContainer = getInventoryContainer(container);
+		if (inventoryContainer == null) return -1;
+		// Hand recipes are added first to every container, so they have the same ID in all of them.
+		Recipe recipe = inventoryContainer.getRecipe(recipeID);
+		boolean handRecipe = recipe != null && recipe.getRecipeHash() == recipeHash;
+		if (!handRecipe) return isInventoryContainer(container) ? 0 : -1;
 
+		container = inventoryContainer;
 		CraftState state = getState(container);
-		if (state.completing) return -1;
+		if (state.completing) return 0;
 
 		boolean isClient = !container.client.isServer();
 		// On the client the server's synced progress is the source of truth.
 		if (isClient ? isClientProgressActive(container) : state.crafting) return 0;
 		if (craftAmount <= 0) return 0;
 
-		Recipe recipe = container.getRecipe(recipeID);
-		if (recipe == null || recipe.getRecipeHash() != recipeHash) return 0;
-		if (!container.canCraftRecipe(recipe, container.getCraftInventories(), false).canCraft()) return 0;
+		if (findIngredients(container, recipe) == null) return 0;
 
 		// The client only predicts the result. The server starts the craft and syncs progress back.
 		if (isClient) return 1;
@@ -138,6 +152,7 @@ public final class InventoryCraftingTime {
 				+ "[seed=" + container.uniqueSeed + "]";
 	}
 
+	/** Server: called every tick with the inventory container, also while another container is open. */
 	public static void tick(Container container) {
 		if (!isInventoryContainer(container) || !container.client.isServer()) return;
 
@@ -197,6 +212,19 @@ public final class InventoryCraftingTime {
 		GlobalData.updateCraftable();
 	}
 
+	/** Server: the player clicked the output slot. It belongs to the inventory container, whichever container is open. */
+	public static void applyOutputAction(ServerClient client, ContainerAction action, int expectedResult) {
+		Container container = getServerInventoryContainer(client);
+		if (!isInventoryContainer(container)) return;
+
+		CraftState state = getState(container);
+		ContainerActionResult result = container.applyContainerAction(state.outputSlot, action);
+		if (result.value != expectedResult) {
+			container.markFullDirty();
+			sendSync(container, state);
+		}
+	}
+
 	private static boolean isClientProgressActive(Container container) {
 		if (container.client.playerMob == null) return false;
 		return getClientProgress(container.client.playerMob.getClient()) > 0.0F;
@@ -244,7 +272,8 @@ public final class InventoryCraftingTime {
 
 		Container container;
 		if (networkClient.isServer()) {
-			container = networkClient.getServerClient().getContainer();
+			// Not getContainer(): that is the open chest when the inventory closes together with it.
+			container = getServerInventoryContainer(networkClient.getServerClient());
 		} else if (networkClient.isClient() && player.getClient() != null) {
 			container = player.getClient().getInventoryContainer();
 		} else {
@@ -270,11 +299,12 @@ public final class InventoryCraftingTime {
 	private static void completeCraft(Container container, CraftState state) {
 		Recipe recipe = container.getRecipe(state.recipeID);
 		if (recipe == null || recipe.getRecipeHash() != state.recipeHash) return;
-		if (!container.canCraftRecipe(recipe, container.getCraftInventories(), false).canCraft()) return;
+		Collection<Inventory> ingredients = findIngredients(container, recipe);
+		if (ingredients == null) return;
 
 		ContainerRecipeCraftedEvent event = new ContainerRecipeCraftedEvent(
 				recipe,
-				recipe.craft(container.client.playerMob.getLevel(), container.client.playerMob, container.getCraftInventories()),
+				recipe.craft(container.client.playerMob.getLevel(), container.client.playerMob, ingredients),
 				container
 		);
 		recipe.submitCraftedEvent(event);
@@ -341,38 +371,61 @@ public final class InventoryCraftingTime {
 		return container != null && container.getClass() == Container.class && container.uniqueSeed == 0;
 	}
 
-	private static Container redirectStaleClientInventoryContainer(Container container) {
-		if (!isInventoryContainer(container) || container.client == null || !container.client.isClient()
-				|| container.client.playerMob == null) return container;
+	/** The player's own inventory container, also if the given one is an open chest or a replaced inventory container. */
+	private static Container getInventoryContainer(Container container) {
+		if (container == null || container.client == null) return null;
 
-		Client client = container.client.playerMob.getClient();
-		if (client == null) {
-			Logging.logMessage("[InventoryCrafting] Client inventory craft has no Client instance for " + describeContainer(container));
-			return container;
+		Container current = null;
+		if (container.client.isServer()) {
+			current = getServerInventoryContainer(container.client.getServerClient());
 		}
-
-		Container current = client.getInventoryContainer();
-		if (current == null) {
-			Logging.logMessage("[InventoryCrafting] Client inventory craft has null current inventory container; bound="
-					+ describeContainer(container));
-			return container;
+		else {
+			Client client = getClient(container);
+			if (client != null) current = client.getInventoryContainer();
 		}
+		if (isInventoryContainer(current)) return current;
+		return isInventoryContainer(container) ? container : null;
+	}
 
-		if (current != container) {
-			if (!isInventoryContainer(current)) {
-				Logging.logMessage("[InventoryCrafting] Stale recipe container detected but current inventory container is invalid. stale="
-						+ describeContainer(container) + " current=" + describeContainer(current));
-				return container;
-			}
+	private static Container getActiveContainer(Container container) {
+		if (container.client.isServer()) return container.client.getServerClient().getContainer();
+		Client client = getClient(container);
+		return client == null ? null : client.getContainer();
+	}
 
-			if (Logging.logEnabled) {
-				Logging.logMessage("[InventoryCrafting] Redirecting stale client recipe container to current inventory container. stale="
-						+ describeContainer(container) + " current=" + describeContainer(current));
-			}
-			return current;
+	private static Client getClient(Container container) {
+		return container.client.playerMob == null ? null : container.client.playerMob.getClient();
+	}
+
+	/** The player's inventories if they have all ingredients, otherwise those of the open container, or null if neither do. */
+	private static Collection<Inventory> findIngredients(Container inventoryContainer, Recipe recipe) {
+		Collection<Inventory> own = inventoryContainer.getCraftInventories();
+		if (inventoryContainer.canCraftRecipe(recipe, own, false).canCraft()) return own;
+
+		Container active = getActiveContainer(inventoryContainer);
+		if (active == null || active == inventoryContainer) return null;
+		Collection<Inventory> open = active.getCraftInventories();
+		return active.canCraftRecipe(recipe, open, false).canCraft() ? open : null;
+	}
+
+	private static Container getServerInventoryContainer(ServerClient client) {
+		if (client == null || serverInventoryContainerField == null) return null;
+		try {
+			return (Container)serverInventoryContainerField.get(client);
+		} catch (IllegalAccessException e) {
+			return null;
 		}
+	}
 
-		return container;
+	private static Field findServerInventoryContainerField() {
+		try {
+			Field field = ServerClient.class.getDeclaredField("inventoryContainer");
+			field.setAccessible(true);
+			return field;
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			Logging.logMessage("[InventoryCrafting] Could not access the server inventory container: " + e);
+			return null;
+		}
 	}
 
 	private static CraftState getExistingState(Container container) {
