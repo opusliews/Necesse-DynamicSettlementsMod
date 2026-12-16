@@ -2,18 +2,26 @@ package opusliews.damage;
 
 import necesse.engine.network.packet.PacketDamagedTileEntity;
 import necesse.engine.network.packet.PacketDamagedTileRemoved;
+import necesse.engine.registries.ObjectLayerRegistry;
 import necesse.engine.util.GameMath;
 import necesse.entity.AbstractDamageResult;
 import necesse.entity.DamagedObjectEntity;
 import necesse.entity.manager.RegionLoadedListenerEntityComponent;
+import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.level.gameObject.GameObject;
 import necesse.level.gameTile.GameTile;
 import necesse.level.maps.Level;
 import necesse.level.maps.LevelObject;
 import necesse.level.maps.levelData.LevelData;
+import necesse.level.maps.levelData.settlementData.LevelSettler;
+import necesse.level.maps.levelData.settlementData.ServerSettlementData;
+import necesse.level.maps.levelData.settlementData.settler.SettlerMob;
+import necesse.level.maps.levelData.settlementData.settler.personalities.ClumsySettlerPersonality;
+import necesse.level.maps.levelData.settlementData.settler.personalities.SettlerPersonality;
 import necesse.level.maps.regionSystem.Region;
 import opusliews.jobs.RepairLevelJob;
 import opusliews.logging.Logging;
+import opusliews.multilevelsettlement.SettlementLevelObjectStatusSupport;
 
 import java.awt.*;
 import java.util.ArrayDeque;
@@ -27,6 +35,7 @@ import java.util.stream.Collectors;
 public class DamageRepairLevelData extends LevelData implements RegionLoadedListenerEntityComponent {
 	public static final String managerKey = "opusdamagerepair";
 	public static final long repairDebounceTime = 10000L;
+	private static final long clumsyAbandonedTime = 60000L;
 	private static final long pendingCheckInterval = 1000L;
 	private static final int fenceRepairBatchSize = 20;
 
@@ -187,10 +196,23 @@ public class DamageRepairLevelData extends LevelData implements RegionLoadedList
 		return false;
 	}
 
+	/**
+	 * The debounce avoids repairing blocks that are still being hit. It can't be used for damage from Clumsy
+	 * settlers (the only use of the extended recovery flag): they renew their damage time every 10 seconds
+	 * until the furniture is repaired. That furniture is ready once it has lost half its health, or when the
+	 * settler has left it alone for a while (moved out, for example).
+	 */
 	public static boolean isRepairReady(Level level, int tileX, int tileY) {
 		DamagedObjectEntity damagedEntity = level.entityManager.getDamagedObjectEntity(tileX, tileY);
-		return hasRepairableDamage(level, tileX, tileY)
-				&& damagedEntity.getTimeSinceLastDamage() >= repairDebounceTime;
+		if (!hasRepairableDamage(level, tileX, tileY)) return false;
+
+		if (damagedEntity.hasExtendedRecoveryStartTime) {
+			int damage = damagedEntity.getObjectDamage(ObjectLayerRegistry.BASE_LAYER);
+			int health = level.getObject(ObjectLayerRegistry.BASE_LAYER, tileX, tileY).objectHealth;
+			return damage * 2 >= health || damagedEntity.getTimeSinceLastDamage() >= clumsyAbandonedTime;
+		}
+
+		return damagedEntity.getTimeSinceLastDamage() >= repairDebounceTime;
 	}
 
 	public static boolean isTreeObject(Level level, int objectLayerID, int tileX, int tileY) {
@@ -342,6 +364,22 @@ public class DamageRepairLevelData extends LevelData implements RegionLoadedList
 		}
 	}
 
+	/** Same as a vanilla furniture repair by a player: the Clumsy settler moves on to other furniture. */
+	private static void notifyClumsySettlers(Level level, int tileX, int tileY) {
+		ServerSettlementData settlement = SettlementLevelObjectStatusSupport.resolveSettlement(level, tileX, tileY);
+		if (settlement == null) return;
+
+		for (LevelSettler settler : settlement.getSettlers()) {
+			SettlerMob mob = settler.getMob();
+			if (!(mob instanceof HumanMob)) continue;
+			for (SettlerPersonality personality : ((HumanMob)mob).getPersonalities()) {
+				if (personality instanceof ClumsySettlerPersonality) {
+					((ClumsySettlerPersonality)personality).onFurnitureRepaired(tileX, tileY);
+				}
+			}
+		}
+	}
+
 	private static void repairSingleDamage(Level level, int tileX, int tileY) {
 		Set<Long> affectedTiles = new HashSet<>();
 		boolean repairedObjectDamage = false;
@@ -396,6 +434,11 @@ public class DamageRepairLevelData extends LevelData implements RegionLoadedList
 			}
 
 			damagedEntity.damageRecoverBuffer = 0.0F;
+
+			if (damagedEntity.hasExtendedRecoveryStartTime && !damagedEntity.hasAnyObjectDamage()) {
+				damagedEntity.hasExtendedRecoveryStartTime = false;
+				notifyClumsySettlers(level, currentX, currentY);
+			}
 
 			if (damagedEntity.shouldRemove()) {
 				damagedEntity.remove();
