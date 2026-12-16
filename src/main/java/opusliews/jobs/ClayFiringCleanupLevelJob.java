@@ -16,6 +16,7 @@ import necesse.entity.mobs.job.LinkedListJobSequence;
 import necesse.entity.mobs.job.activeJob.ActiveJob;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.PickupItemEntityActiveJob;
+import necesse.entity.mobs.job.activeJob.PerformLevelJobEventActiveJob;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.entity.pickup.ItemPickupEntity;
 import necesse.entity.pickup.ItemPickupReservedAmount;
@@ -180,6 +181,7 @@ public class ClayFiringCleanupLevelJob extends TileLevelJob {
 		}
 
 		sequence.add(job.getFinishActiveJob(worker, foundJob.priority));
+		sequence.add(new PerformLevelJobEventActiveJob(worker, foundJob));
 		return sequence;
 	}
 

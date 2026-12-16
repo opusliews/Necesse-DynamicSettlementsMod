@@ -58,10 +58,6 @@ public final class SettlementCrossLevelGuardCombatSystem {
 		long now = guard.getTime();
 
 		SettlementLevelType currentType = domain.getLevelType(guard.getLevel().getIdentifier());
-		SettlementLevelType assignedType = GuardLevelAssignmentSystem.getAssignedLevelType(guard);
-		if (currentType != null && currentType != assignedType && GuardDutySystem.shouldBeOnGuardLevel(guard) && state.target == null) {
-			return tickDutyRelocation(guard, blackboard, travelNode, domain, state, currentType, assignedType, now);
-		}
 		if (state.target != null && !isTargetStillRelevant(guard, domain, state)) {
 			if (Logging.logEnabled) Logging.logMessage("[CrossLevelGuardCombat] Target no longer relevant guard=" + guard.getUniqueID() + " target=" + describeMob(state.target) + " source=" + state.source);
 			clearStateOnly(guard, blackboard, state);
@@ -173,6 +169,25 @@ public final class SettlementCrossLevelGuardCombatSystem {
 			});
 		}
 		return AINodeResult.RUNNING;
+	}
+
+	/** Brings idle night guards back to their assigned level. Never RUNNING, so fighting and jobs can interrupt it. */
+	public static AINodeResult tickDutyRelocation(GuardHumanMob guard, Blackboard blackboard, AINode travelNode) {
+		if (guard == null || !guard.isServer() || !GuardDutySystem.shouldBeOnGuardLevel(guard)
+				|| GuardLevelAssignmentSystem.isOnAssignedLevel(guard)) {
+			return AINodeResult.FAILURE;
+		}
+		SettlementLevelDomain domain = SettlementMultiLevelSystem.get(guard.getSettlerSettlementServerData());
+		if (domain == null) return AINodeResult.FAILURE;
+		SettlementLevelType currentType = domain.getLevelType(guard.getLevel().getIdentifier());
+		CombatState state = getState(guard);
+		if (currentType == null || state.target != null) return AINodeResult.FAILURE;
+		// Same as patrolling: jobs are not searched while still using a bed or chair.
+		if (guard.objectUser != null) guard.objectUser.stopUsing();
+		state.travelNode = travelNode;
+		AINodeResult result = tickDutyRelocation(guard, blackboard, travelNode, domain, state, currentType,
+				GuardLevelAssignmentSystem.getAssignedLevelType(guard), guard.getTime());
+		return result == AINodeResult.RUNNING ? AINodeResult.SUCCESS : result;
 	}
 
 	private static AINodeResult tickDutyRelocation(GuardHumanMob guard, Blackboard blackboard, AINode travelNode, SettlementLevelDomain domain, CombatState state, SettlementLevelType currentType, SettlementLevelType assignedType, long now) {

@@ -7,26 +7,16 @@ import necesse.entity.mobs.ai.behaviourTree.AINodeResult;
 import necesse.entity.mobs.ai.behaviourTree.BehaviourTreeAI;
 import necesse.entity.mobs.ai.behaviourTree.Blackboard;
 import necesse.entity.mobs.ai.behaviourTree.composites.SequenceAINode;
-import necesse.entity.mobs.ai.behaviourTree.leaves.ChaserAINode;
 import necesse.entity.mobs.ai.behaviourTree.trees.HumanAI;
 import necesse.entity.mobs.ai.behaviourTree.trees.ItemAttackerChaserAINode;
 import necesse.entity.mobs.ai.behaviourTree.util.AIMover;
 import necesse.entity.mobs.friendly.human.GuardHumanMob;
-import necesse.entity.mobs.itemAttacker.ItemAttackSlot;
-import necesse.entity.mobs.itemAttacker.ItemAttackerMob;
-import necesse.inventory.InventoryItem;
 import net.bytebuddy.asm.Advice;
 import opusliews.breaching.WarningBellSystem;
-import opusliews.guard.GuardCombatKeys;
-import opusliews.guard.GuardDutySystem;
-import opusliews.guard.GuardFatigueSystem;
 import opusliews.guard.GuardLevelAssignmentSystem;
-import opusliews.guard.GuardNeedsSystem;
 import opusliews.guard.NightGuardPatrolAINode;
-import opusliews.guard.RestAwakenedGuardTargetFinderAI;
 import opusliews.multilevelsettlement.SettlementCrossLevelGuardCombatSystem;
 import opusliews.sleep.GuardWakePlayerAINode;
-import opusliews.sleep.SleepWarningSystem;
 
 @DSConstructorPatch(target = BehaviourTreeAI.class, arguments = {Mob.class, AINode.class, AIMover.class})
 public class WarningBellGuardAIPatch {
@@ -42,42 +32,30 @@ public class WarningBellGuardAIPatch {
 		warningBellCombat.addChild(new ItemAttackerChaserAINode());
 		root.addChildBefore(root.humanJobsFollowAINode, warningBellCombat);
 
-		SequenceAINode patrolCombat = new SequenceAINode();
-		patrolCombat.addChild(new PatrolCombatConditionAINode());
-		patrolCombat.addChild(new PatrolTargetActivityAINode());
-		patrolCombat.addChild(new NightGuardCombatChaserAINode());
-		root.addChildBefore(root.humanJobsFollowAINode, patrolCombat);
-
-		SequenceAINode restAwakenedCombat = new SequenceAINode();
-		restAwakenedCombat.addChild(new RestAwakenedCombatConditionAINode());
-		restAwakenedCombat.addChild(new RestAwakenedGuardTargetFinderAI(640));
-		restAwakenedCombat.addChild(new PatrolTargetActivityAINode());
-		restAwakenedCombat.addChild(new ItemAttackerChaserAINode());
-		root.addChildBefore(root.humanJobsFollowAINode, restAwakenedCombat);
-
 		SequenceAINode crossLevelCombat = new SequenceAINode();
 		crossLevelCombat.addChild(new CrossLevelGuardCombatAINode());
 		crossLevelCombat.addChild(new ItemAttackerChaserAINode());
 		root.addChildBefore(root.humanJobsFollowAINode, crossLevelCombat);
 
 		root.addChildBefore(root.humanJobsFollowAINode, new GuardWakePlayerAINode());
-		root.addChildBefore(root.humanJobsFollowAINode, new NightGuardPatrolAINode());
+
+		// Night duty is what guards do when they have nothing else to do, like wandering is for other settlers.
+		root.addChildBefore(root.wanderHomeAtRaidAINode, new DutyRelocationAINode());
+		root.addChildBefore(root.wanderHomeAtRaidAINode, new NightGuardPatrolAINode());
 	}
 
-	public static class NightGuardCombatChaserAINode extends ItemAttackerChaserAINode {
-		public NightGuardCombatChaserAINode() {
-			this.currentTargetKey = GuardCombatKeys.nightGuardTarget;
+	public static class DutyRelocationAINode extends AINode {
+		@Override
+		protected void onRootSet(AINode root, Mob mob, Blackboard blackboard) {
 		}
 
 		@Override
-		public AINode getWeaponAI(ItemAttackerMob mob, ItemAttackSlot slot, InventoryItem weapon) {
-			AINode child = super.getWeaponAI(mob, slot, weapon);
-			if (child instanceof ChaserAINode) {
-				ChaserAINode chaser = (ChaserAINode)child;
-				chaser.targetKey = GuardCombatKeys.nightGuardTarget;
-				chaser.chaserTargetKey = GuardCombatKeys.nightGuardChaserTarget;
-			}
-			return child;
+		public void init(Mob mob, Blackboard blackboard) {
+		}
+
+		@Override
+		public AINodeResult tick(Mob mob, Blackboard blackboard) {
+			return SettlementCrossLevelGuardCombatSystem.tickDutyRelocation((GuardHumanMob)mob, blackboard, this);
 		}
 	}
 
@@ -123,83 +101,6 @@ public class WarningBellGuardAIPatch {
 			}
 
 			blackboard.put("currentTarget", target);
-			return AINodeResult.SUCCESS;
-		}
-	}
-
-	public static class PatrolCombatConditionAINode extends AINode {
-		@Override
-		protected void onRootSet(AINode root, Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public void init(Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public AINodeResult tick(Mob mob, Blackboard blackboard) {
-			GuardHumanMob guard = (GuardHumanMob)mob;
-			boolean shouldPatrol = GuardDutySystem.shouldPatrol(guard);
-			boolean onBreak = GuardNeedsSystem.isOnBreak(guard);
-			boolean wakeAssignment = SleepWarningSystem.hasWakeAssignment(guard);
-			AINodeResult result = shouldPatrol && !onBreak && !wakeAssignment ? AINodeResult.SUCCESS : AINodeResult.FAILURE;
-			Mob currentTarget = (Mob)blackboard.getObject(Mob.class, GuardCombatKeys.nightGuardTarget);
-			if (currentTarget != null && (currentTarget.removed() || currentTarget.getHealth() <= 0 || !currentTarget.isSamePlace(guard))) {
-				blackboard.put(GuardCombatKeys.nightGuardTarget, null);
-				blackboard.put(GuardCombatKeys.nightGuardChaserTarget, null);
-				currentTarget = null;
-			}
-			if (result == AINodeResult.FAILURE) {
-				blackboard.put(GuardCombatKeys.nightGuardTarget, null);
-				blackboard.put(GuardCombatKeys.nightGuardChaserTarget, null);
-			}
-			else if (currentTarget == null) {
-				result = AINodeResult.FAILURE;
-			}
-			return result;
-		}
-	}
-
-	public static class RestAwakenedCombatConditionAINode extends AINode {
-		@Override
-		protected void onRootSet(AINode root, Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public void init(Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public AINodeResult tick(Mob mob, Blackboard blackboard) {
-			GuardHumanMob guard = (GuardHumanMob)mob;
-			return GuardFatigueSystem.isRestAwakenedByCombat(guard)
-					&& !SleepWarningSystem.hasWakeAssignment(guard)
-					? AINodeResult.SUCCESS
-					: AINodeResult.FAILURE;
-		}
-	}
-
-	public static class PatrolTargetActivityAINode extends AINode {
-		@Override
-		protected void onRootSet(AINode root, Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public void init(Mob mob, Blackboard blackboard) {
-		}
-
-		@Override
-		public AINodeResult tick(Mob mob, Blackboard blackboard) {
-			Mob target = (Mob)blackboard.getObject(Mob.class, GuardCombatKeys.nightGuardChaserTarget);
-			if (target != null) {
-				((GuardHumanMob)mob).setActivity(
-						"chaser",
-						20000,
-						new necesse.engine.localization.message.LocalMessage(
-								"activities", "attacking", "target", target.getLocalization()
-						)
-				);
-			}
 			return AINodeResult.SUCCESS;
 		}
 	}

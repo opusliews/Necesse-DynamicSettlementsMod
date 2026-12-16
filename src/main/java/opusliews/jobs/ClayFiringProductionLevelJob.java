@@ -10,6 +10,7 @@ import necesse.entity.mobs.job.*;
 import necesse.entity.mobs.job.activeJob.ActiveJob;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.PickupSettlementStorageActiveJob;
+import necesse.entity.mobs.job.activeJob.PerformLevelJobEventActiveJob;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.Item;
@@ -384,6 +385,7 @@ public class ClayFiringProductionLevelJob extends TileLevelJob {
 			sequence.add(new PickupSettlementStorageActiveJob(worker, foundJob.priority, slot, new AtomicReference<>()));
 		}
 		sequence.add(job.getActiveJob(worker, foundJob.priority));
+		sequence.add(new PerformLevelJobEventActiveJob(worker, foundJob));
 		return sequence;
 	}
 

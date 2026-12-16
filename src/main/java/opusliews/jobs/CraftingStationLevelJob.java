@@ -14,6 +14,7 @@ import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.inventory.recipe.Recipe;
 import necesse.level.maps.levelData.jobs.JobMoveToTile;
 import necesse.level.maps.levelData.jobs.TileLevelJob;
+import necesse.level.maps.levelData.jobs.UseWorkstationLevelJob;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import opusliews.crafting.CraftingTaskLogic;
 import opusliews.crafting.CraftingTask;
@@ -28,6 +29,7 @@ import opusliews.progression.GuideProgressionSystem;
 import opusliews.object.DynamicCraftingStationObjectEntity;
 
 public class CraftingStationLevelJob extends TileLevelJob {
+	private static final long craftingTurnDuration = SettlerWorkBreaks.workCreditInterval;
 	private final int boardX;
 	private final int boardY;
 
@@ -169,6 +171,8 @@ public class CraftingStationLevelJob extends TileLevelJob {
 			private Recipe currentRecipe;
 			private boolean currentRecipeRequiresForge;
 			private boolean waitingForForgeHeat;
+			private long turnEndTime;
+			private boolean turnCredited;
 
 			@Override
 			public JobMoveToTile getMoveToTile(JobMoveToTile lastTile) {
@@ -236,6 +240,8 @@ public class CraftingStationLevelJob extends TileLevelJob {
 					return ActiveJobResult.FINISHED;
 				}
 
+				if (turnEndTime == 0L) turnEndTime = job.getLevel().getTime() + craftingTurnDuration;
+
 				if (currentTaskIndex < 0) {
 					currentTaskIndex = currentBoard.findNextActionableTask();
 					if (currentTaskIndex < 0) {
@@ -260,18 +266,15 @@ public class CraftingStationLevelJob extends TileLevelJob {
 						Logging.logMessage("[CraftingForgeJob] Worker " + uniqueID + " queue item="
 								+ selectedTask.itemID + " success=" + forgeResult.success
 								+ (forgeResult.problem == null ? "" : " problem=" + forgeResult.problem));
+						if (forgeResult.success) creditTurn();
 						currentBoard.refreshTaskStatusesNow();
 						currentBoard.advanceAfterTask(currentTaskIndex);
 						currentTaskIndex = -1;
-						if (!currentBoard.hasActionableTasks()) {
-							currentBoard.releaseWorker();
-							return ActiveJobResult.FINISHED;
-						}
-						return ActiveJobResult.PERFORMING;
+						return continueOrEndTurn(currentBoard);
 					}
 
 					Recipe selectedRecipe = selectedTaskRecipe.recipe;
-					int actionDelay = station.getSettlerCraftingActionDelay(human, selectedRecipe);
+					int actionDelay = Math.max(1, Math.round(station.getSettlerCraftingActionDelay(human, selectedRecipe) * human.getWorkAnimSpeedMultiplier()));
 					currentRecipe = selectedRecipe;
 					currentRecipeRequiresForge = ForgeRequirementSystem.requiresRunningForge(station, selectedRecipe);
 					waitingForForgeHeat = false;
@@ -286,11 +289,7 @@ public class CraftingStationLevelJob extends TileLevelJob {
 							currentBoard.refreshTaskStatusesNow();
 							currentBoard.advanceAfterTask(currentTaskIndex);
 							currentTaskIndex = -1;
-							if (!currentBoard.hasActionableTasks()) {
-								currentBoard.releaseWorker();
-								return ActiveJobResult.FINISHED;
-							}
-							return ActiveJobResult.PERFORMING;
+							return continueOrEndTurn(currentBoard);
 						}
 						Logging.logMessage("[CraftingFRRJob] Worker " + uniqueID + " secured forge heat for item="
 								+ selectedTask.itemID + " duration=" + actionDelay + "ms");
@@ -320,11 +319,7 @@ public class CraftingStationLevelJob extends TileLevelJob {
 						currentBoard.refreshTaskStatusesNow();
 						currentBoard.advanceAfterTask(currentTaskIndex);
 						currentTaskIndex = -1;
-						if (!currentBoard.hasActionableTasks()) {
-							currentBoard.releaseWorker();
-							return ActiveJobResult.FINISHED;
-						}
-						return ActiveJobResult.PERFORMING;
+						return continueOrEndTurn(currentBoard);
 					}
 
 					if (!ForgeRequirementSystem.ensureRunningForge(station, currentRecipe, storagePool, 250L)) {
@@ -332,6 +327,11 @@ public class CraftingStationLevelJob extends TileLevelJob {
 							Logging.logMessage("[CraftingFRRJob] Worker " + uniqueID + " waiting for forge fuel after finishing work");
 						}
 						waitingForForgeHeat = true;
+						// Nothing has been consumed yet, so the craft can be dropped instead of waiting hungry for fuel.
+						if (job.getLevel().getTime() >= turnEndTime) {
+							currentBoard.advanceAfterTask(currentTaskIndex);
+							return continueOrEndTurn(currentBoard);
+						}
 						return ActiveJobResult.PERFORMING;
 					}
 
@@ -364,9 +364,37 @@ public class CraftingStationLevelJob extends TileLevelJob {
 					return ActiveJobResult.PERFORMING;
 				}
 
+				// Master Crafters finish several crafts at once, like on vanilla workstations.
+				int crafts = 1 + Math.max(0, UseWorkstationLevelJob.getExtraCraftsAtOnce(human));
+				for (int i = 0; i < crafts; i++) {
+					if (i > 0) {
+						task = currentBoard.getTask(currentTaskIndex);
+						if (task == null || task.status != CraftingTask.STATUS_IN_PROGRESS) break;
+					}
+					if (!performCraft(currentBoard, task, recipe)) break;
+				}
+
+				currentBoard.advanceAfterTask(currentTaskIndex);
+				currentTaskIndex = -1;
+				currentRecipe = null;
+				currentRecipeRequiresForge = false;
+				waitingForForgeHeat = false;
+
+				return continueOrEndTurn(currentBoard);
+			}
+
+			/** A turn counts as one performed job, no matter how many items it produces. */
+			private void creditTurn() {
+				if (turnCredited) return;
+				turnCredited = true;
+				human.onPerformedJob(job, foundJob.priority);
+			}
+
+			private boolean performCraft(CraftingTaskBoardObjectEntity currentBoard, CraftingTask task, Recipe recipe) {
 				CraftingTaskLogic.CraftResult result = CraftingTaskLogic.craftOne(currentBoard, recipe);
 				if (result.success) {
 					station.onSettlerCraftCompleted(human, recipe, result.resultItem == null ? null : result.resultItem.copy());
+					creditTurn();
 					if (station instanceof AnvilObjectEntity) {
 						ServerSettlementData settlement = SettlementsWorldData.getSettlementsData(getLevel())
 								.getServerDataAtTile(getLevel().getIdentifier(), currentBoard.tileX, currentBoard.tileY);
@@ -380,18 +408,23 @@ public class CraftingStationLevelJob extends TileLevelJob {
 				} else {
 					currentBoard.refreshTaskStatusesNow();
 				}
+				return result.success;
+			}
 
-				currentBoard.advanceAfterTask(currentTaskIndex);
-				currentTaskIndex = -1;
-				currentRecipe = null;
-				currentRecipeRequiresForge = false;
-				waitingForForgeHeat = false;
-
+			/**
+			 * Workers craft in turns. Ending the sequence lets the vanilla job search choose again, so eating,
+			 * recreation and jobs with a higher priority are not held back until the whole board is done.
+			 * Without anything more important the search returns to the board immediately. Starving settlers do not
+			 * wait for the end of the turn, SettlerStarvationSystem cancels their job as soon as they need emergency food.
+			 */
+			private ActiveJobResult continueOrEndTurn(CraftingTaskBoardObjectEntity currentBoard) {
 				if (!currentBoard.hasActionableTasks()) {
 					currentBoard.releaseWorker();
 					return ActiveJobResult.FINISHED;
 				}
-				return ActiveJobResult.PERFORMING;
+				if (job.getLevel().getTime() < turnEndTime) return ActiveJobResult.PERFORMING;
+				currentBoard.pauseWorker();
+				return ActiveJobResult.FINISHED;
 			}
 		});
 		return sequence;

@@ -770,6 +770,13 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 	}
 
+	/** Frees the board for any worker, but keeps the position in the task rotation. */
+	public void pauseWorker() {
+
+		assignedWorkerID = null;
+
+	}
+
 	public int getNextTaskIndex() {
 
 		return nextTaskIndex;

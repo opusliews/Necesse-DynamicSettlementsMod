@@ -10,6 +10,7 @@ import necesse.entity.mobs.job.JobSequence;
 import necesse.entity.mobs.job.JobTypeHandler;
 import necesse.entity.mobs.job.LinkedListJobSequence;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
+import necesse.entity.mobs.job.activeJob.PerformLevelJobEventActiveJob;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.level.maps.levelData.jobs.JobMoveToTile;
 import necesse.level.maps.levelData.jobs.TileLevelJob;
@@ -121,6 +122,7 @@ public class RepairLevelJob extends TileLevelJob {
 		);
 
 		sequence.add(job.getActiveJob(worker, foundJob.priority));
+		sequence.add(new PerformLevelJobEventActiveJob(worker, foundJob));
 		return sequence;
 	}
 

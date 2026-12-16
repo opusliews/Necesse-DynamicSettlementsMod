@@ -15,6 +15,7 @@ import necesse.entity.mobs.job.LinkedListJobSequence;
 import necesse.entity.mobs.job.activeJob.ActiveJob;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.PickupSettlementStorageActiveJob;
+import necesse.entity.mobs.job.activeJob.PerformLevelJobEventActiveJob;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.inventory.InventoryItem;
 import necesse.level.maps.levelData.jobs.HasStorageLevelJob;
@@ -192,6 +193,7 @@ public class ReinforceLevelJob extends TileLevelJob {
 		LinkedListJobSequence sequence = new LinkedListJobSequence(new LocalMessage("activities", "reinforcing"), false);
 		sequence.addAll(jobs);
 		sequence.add(job.getActiveJob(worker, foundJob.priority));
+		sequence.add(new PerformLevelJobEventActiveJob(worker, foundJob));
 		return sequence;
 	}
 

@@ -28,7 +28,8 @@ public class GuardDutyActivityPatch {
 			return;
 		}
 
-		if (GuardDutySystem.shouldPatrol(guard) && !GuardNeedsSystem.isOnBreak(guard)) {
+		// Working, eating and fighting guards keep the activity text of what they are doing.
+		if (GuardDutySystem.shouldPatrol(guard) && !guard.hasActiveJob() && !GuardNeedsSystem.isInCombat(guard)) {
 			guard.setActivity("guardduty", 5000, new LocalMessage("activities", "guardpatrolling"));
 		}
 	}

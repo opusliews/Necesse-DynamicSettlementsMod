@@ -116,7 +116,7 @@ public class BuilderHumanMob extends HumanShop {
 
 	public int getWorkActionDelay() {
 		int happiness = Math.max(0, Math.min(100, getSettlerHappiness()));
-		return 5000 - happiness * 45;
+		return Math.max(1, Math.round((5000 - happiness * 45) * getWorkAnimSpeedMultiplier()));
 	}
 
 	private void tickRoadRepairs() {

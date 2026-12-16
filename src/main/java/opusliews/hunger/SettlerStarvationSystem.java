@@ -6,7 +6,6 @@ import necesse.engine.localization.message.GameMessageBuilder;
 import necesse.engine.localization.message.LocalMessage;
 import necesse.engine.world.WorldSettings;
 import necesse.entity.mobs.friendly.human.HumanMob;
-import necesse.entity.mobs.friendly.human.GuardHumanMob;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.placeableItem.consumableItem.food.FoodConsumableItem;
 import necesse.inventory.itemFilter.ItemCategoriesFilter;
@@ -16,7 +15,6 @@ import necesse.entity.mobs.job.JobSequence;
 import necesse.level.maps.levelData.jobs.ConsumeFoodLevelJob;
 import necesse.level.maps.levelData.jobs.HasStorageLevelJob;
 import opusliews.logging.Logging;
-import opusliews.guard.GuardDutySystem;
 import opusliews.multilevelsettlement.SettlementCrossLevelJobSystem;
 import opusliews.multilevelsettlement.SettlementCrossLevelRouting;
 import opusliews.multilevelsettlement.SettlementLevelDomain;
@@ -354,9 +352,8 @@ public final class SettlerStarvationSystem {
 		state.nextDebugTime = now + hungerDebugInterval;
 
 		boolean sleeping = isSleepingInBed(human);
-		boolean usesNightSchedule = human instanceof GuardHumanMob && GuardDutySystem.usesNightSchedule((GuardHumanMob)human);
 		boolean night = human.getWorldEntity().isNight();
-		boolean vanillaOrGuardDrainActive = usesNightSchedule ? night : !human.isRestingTime();
+		boolean normalDrainActive = !human.isRestingTime();
 		boolean workInventoryFood = hasWorkInventoryFood(human);
 		boolean storageFood = hasReachableStorageFood(human);
 		boolean remoteFood = !workInventoryFood && !storageFood && SettlementCrossLevelJobSystem.hasReachableFoodOnOtherLevel(human);
@@ -370,8 +367,7 @@ public final class SettlerStarvationSystem {
 				+ " health=" + human.getHealth() + "/" + human.getMaxHealth()
 				+ " sleeping=" + sleeping
 				+ " night=" + night
-				+ " nightSchedule=" + usesNightSchedule
-				+ " normalDrainActive=" + vanillaOrGuardDrainActive
+				+ " normalDrainActive=" + normalDrainActive
 				+ " sleepFloor=" + sleepHungerFloor
 				+ " workInventoryFood=" + workInventoryFood
 				+ " reachableCaveStorageFood=" + storageFood
@@ -407,8 +403,8 @@ public final class SettlerStarvationSystem {
 			}
 		}
 
-		// HumanMob.serverTick has already run before this method. If vanilla (or the night-guard
-		// patch) drained hunger while the settler was asleep, restore only the amount that crossed
+		// HumanMob.serverTick has already run before this method. If vanilla
+		// drained hunger while the settler was asleep, restore only the amount that crossed
 		// the sleep minimum. This makes the one-minute reserve hold through accelerated sleep and
 		// the night-to-day transition without ever increasing hunger above what the settler had when
 		// they went to bed.
@@ -422,11 +418,10 @@ public final class SettlerStarvationSystem {
 			}
 		}
 
-		// Vanilla already drains ordinary settlers outside their resting time (day, or night for nocturnal
-		// settlers), while the custom night-guard hunger patch drains night-duty guards during the night.
+		// Vanilla already drains settlers outside their resting time (day for nocturnal settlers and
+		// night-duty guards, night for everyone else).
 		// Only fill the sleeping gap.
-		boolean usesNightSchedule = human instanceof GuardHumanMob && GuardDutySystem.usesNightSchedule((GuardHumanMob)human);
-		boolean hungerAlreadyDrains = usesNightSchedule ? human.getWorldEntity().isNight() : !human.isRestingTime();
+		boolean hungerAlreadyDrains = !human.isRestingTime();
 		if (hungerAlreadyDrains) return;
 		if (human.hungerLevel <= state.sleepMinimumHunger) return;
 

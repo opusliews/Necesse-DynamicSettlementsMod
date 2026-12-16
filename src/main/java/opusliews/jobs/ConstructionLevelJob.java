@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.*;
 
 public class ConstructionLevelJob extends TileLevelJob {
+	private static final long breakCheckInterval = 120000L;
 	private final String blueprintAreaUniqueID;
 	private long nextActionTime;
 
@@ -116,6 +117,9 @@ public class ConstructionLevelJob extends TileLevelJob {
 		return new TileActiveJob(worker, priority, tileX, tileY) {
 			private boolean started;
 			private boolean invalidLogged;
+			private boolean workStepPerformed;
+			private long nextBreakCheckTime;
+			private long nextWorkCreditTime;
 
 			@Override
 			public JobMoveToTile getMoveToTile(JobMoveToTile lastTile) {
@@ -202,6 +206,31 @@ public class ConstructionLevelJob extends TileLevelJob {
 
 			@Override
 			public ActiveJobResult perform() {
+				BuilderHumanMob builder = (BuilderHumanMob)worker.getMobWorker();
+				workStepPerformed = false;
+				ActiveJobResult result = performConstructionStep();
+				long currentTime = getLevel().getTime();
+				// A whole building is a single job, so it is credited while it progresses.
+				if (workStepPerformed && currentTime >= nextWorkCreditTime) {
+					nextWorkCreditTime = currentTime + SettlerWorkBreaks.workCreditInterval;
+					builder.onPerformedJob(ConstructionLevelJob.this, priority);
+				}
+				if (result != ActiveJobResult.PERFORMING) return result;
+
+				if (nextBreakCheckTime == 0L) nextBreakCheckTime = currentTime + breakCheckInterval;
+				boolean shouldRest = SettlerWorkBreaks.shouldRest(builder);
+				if (!shouldRest && currentTime < nextBreakCheckTime) return result;
+				nextBreakCheckTime = currentTime + breakCheckInterval;
+				if (!shouldRest && !SettlerWorkBreaks.wantsBreak(builder)) return result;
+
+				BlueprintArea area = BlueprintAreaManager.get(getLevel()).getArea(blueprintAreaUniqueID);
+				if (area == null || area.isConstructionComplete()) return result;
+				area.releaseBuilder(builder.getUniqueID());
+				Logging.logMessage("Builder " + builder.getUniqueID() + " takes a break from construction project " + blueprintAreaUniqueID);
+				return ActiveJobResult.FINISHED;
+			}
+
+			private ActiveJobResult performConstructionStep() {
 				int actionDelay = ((BuilderHumanMob)worker.getMobWorker()).getWorkActionDelay();
 				long currentTime = getLevel().getTime();
 				BlueprintArea area = BlueprintAreaManager.get(getLevel()).getArea(blueprintAreaUniqueID);
@@ -239,6 +268,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 
 				if (clearTarget != null) {
 					performClearAction(getLevel(), worker.getMobWorker(), area, clearTarget);
+					workStepPerformed = true;
 					nextActionTime = currentTime + actionDelay;
 					return ActiveJobResult.PERFORMING;
 				}
@@ -250,6 +280,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 
 					if (materialBuilder != null) {
 						performTilePlaceAction(getLevel(), tileTarget);
+						workStepPerformed = true;
 						nextActionTime = currentTime + actionDelay;
 						Logging.logMessage("Builder " + worker.getMobWorker().getUniqueID()
 								+ " placed tile " + tileTarget.tileID + " at "
@@ -307,6 +338,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 									objectTarget.layerID, objectTarget.tileX, objectTarget.tileY,
 									prerequisiteItemID, objectTarget.rotation);
 							performObjectPlaceAction(getLevel(), prerequisiteTarget);
+							workStepPerformed = true;
 							nextActionTime = currentTime + actionDelay;
 							Logging.logMessage("Builder " + worker.getMobWorker().getUniqueID()
 									+ " placed prerequisite " + prerequisiteItemID + " at "
@@ -339,6 +371,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 
 					if (materialBuilder != null) {
 						performObjectPlaceAction(getLevel(), objectTarget);
+						workStepPerformed = true;
 						nextActionTime = currentTime + actionDelay;
 						Logging.logMessage("Builder " + worker.getMobWorker().getUniqueID()
 								+ " placed object " + objectTarget.objectID + " at "
@@ -399,6 +432,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 									wallObjectTarget.layerID, wallObjectTarget.tileX, wallObjectTarget.tileY,
 									prerequisiteItemID, wallObjectTarget.rotation);
 							performObjectPlaceAction(getLevel(), prerequisiteTarget);
+							workStepPerformed = true;
 							nextActionTime = currentTime + actionDelay;
 							Logging.logMessage("Builder " + worker.getMobWorker().getUniqueID()
 									+ " placed prerequisite " + prerequisiteItemID + " at "
@@ -440,6 +474,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 								+ " for " + wallObjectTarget.objectID
 								+ " rotation=" + wallObjectTarget.rotation);
 						performObjectPlaceAction(getLevel(), wallObjectTarget);
+						workStepPerformed = true;
 						logWallObjectDebug(getLevel(), wallObjectTarget, "after placement");
 						nextActionTime = currentTime + actionDelay;
 						Logging.logMessage("Builder " + worker.getMobWorker().getUniqueID()
@@ -478,6 +513,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 					}
 
 					BlueprintInfrastructureSupport.performWireAction(getLevel(), wireTarget);
+					workStepPerformed = true;
 					nextActionTime = currentTime + actionDelay;
 					return ActiveJobResult.PERFORMING;
 				}
@@ -501,6 +537,7 @@ public class ConstructionLevelJob extends TileLevelJob {
 					}
 
 					BlueprintInfrastructureSupport.performLogicGateAction(getLevel(), area, logicGateTarget);
+					workStepPerformed = true;
 					nextActionTime = currentTime + actionDelay;
 					return ActiveJobResult.PERFORMING;
 				}
@@ -1058,10 +1095,19 @@ public class ConstructionLevelJob extends TileLevelJob {
 		List<SettlementStoragePickupSlot> pickupSlots = reserveBuilderMaterials(worker, allocation);
 
 		if (pickupSlots == null) {
-			cancelPlannedJobs(dumpJobs);
 			Map<String, Integer> missingAfterReservation =
 					getMissingProjectMaterials(settlement, area, job.getLevel(), worker);
 
+			// After a break the rest of the materials can be in the builder's own hands. Put them back first,
+			// the next job search then starts the construction from storage.
+			if (missingAfterReservation.isEmpty() && !dumpJobs.isEmpty()) {
+				LinkedListJobSequence dropOffSequence = new LinkedListJobSequence(
+						new LocalMessage("activities", "construction"), false);
+				dropOffSequence.addAll(dumpJobs);
+				return dropOffSequence;
+			}
+
+			cancelPlannedJobs(dumpJobs);
 			if (!missingAfterReservation.isEmpty()) {
 				sendMissingMaterialsMessage(job.getLevel(), area, settlement, missingAfterReservation);
 			} else {

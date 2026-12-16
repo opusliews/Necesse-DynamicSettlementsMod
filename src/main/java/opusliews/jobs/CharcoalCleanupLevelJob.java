@@ -19,6 +19,7 @@ import necesse.entity.mobs.job.activeJob.ActiveJob;
 import necesse.entity.mobs.job.activeJob.ActiveJobResult;
 import necesse.entity.mobs.job.activeJob.DropOffSettlementStorageActiveJob;
 import necesse.entity.mobs.job.activeJob.PickupItemEntityActiveJob;
+import necesse.entity.mobs.job.activeJob.PerformLevelJobEventActiveJob;
 import necesse.entity.mobs.job.activeJob.TileActiveJob;
 import necesse.entity.pickup.ItemPickupEntity;
 import necesse.entity.pickup.ItemPickupReservedAmount;
@@ -139,6 +140,7 @@ public class CharcoalCleanupLevelJob extends TileLevelJob {
 
 		Logging.logMessage("[CharcoalCleanup] Appending finish/reuse/fill action for " + tileX + "," + tileY);
 		sequence.add(new FinishCleanupActiveJob(worker, priority));
+		sequence.add(new PerformLevelJobEventActiveJob(worker, priority, this));
 		return sequence;
 	}
 

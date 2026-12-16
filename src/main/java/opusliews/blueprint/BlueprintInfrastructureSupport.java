@@ -31,7 +31,7 @@ public final class BlueprintInfrastructureSupport {
 	public static void captureElement(Level level, int tileX, int tileY, BlueprintElement element) {
 		element.setWireMask(getWireMask(level, tileX, tileY));
 
-		GameLogicGate gate = level.logicLayer.getLogicGate(tileX, tileY);
+		GameLogicGate gate = getPlacedLogicGate(level, tileX, tileY);
 		LogicGateEntity entity = level.logicLayer.getEntity(tileX, tileY);
 
 		if (gate == null || entity == null || !isObtainableLogicGate(gate.getStringID())) {
@@ -68,7 +68,7 @@ public final class BlueprintInfrastructureSupport {
 				String desiredID = element == null ? null : element.getLogicGateID();
 				int worldX = area.getOriginX() + x;
 				int worldY = area.getOriginY() + y;
-				GameLogicGate currentGate = level.logicLayer.getLogicGate(worldX, worldY);
+				GameLogicGate currentGate = getPlacedLogicGate(level, worldX, worldY);
 				LogicGateEntity currentEntity = level.logicLayer.getEntity(worldX, worldY);
 				String currentID = currentGate == null ? null : currentGate.getStringID();
 
@@ -141,7 +141,7 @@ public final class BlueprintInfrastructureSupport {
 
 				int worldX = area.getOriginX() + x;
 				int worldY = area.getOriginY() + y;
-				GameLogicGate currentGate = level.logicLayer.getLogicGate(worldX, worldY);
+				GameLogicGate currentGate = getPlacedLogicGate(level, worldX, worldY);
 
 				if (currentGate == null || !element.getLogicGateID().equals(currentGate.getStringID())) {
 					required.merge(element.getLogicGateID(), 1, Integer::sum);
@@ -176,7 +176,7 @@ public final class BlueprintInfrastructureSupport {
 
 				int worldX = area.getOriginX() + x;
 				int worldY = area.getOriginY() + y;
-				GameLogicGate currentGate = level.logicLayer.getLogicGate(worldX, worldY);
+				GameLogicGate currentGate = getPlacedLogicGate(level, worldX, worldY);
 
 				if (currentGate == null || !element.getLogicGateID().equals(currentGate.getStringID())) {
 					materials.add(element.getLogicGateID());
@@ -224,7 +224,7 @@ public final class BlueprintInfrastructureSupport {
 
 	public static void performLogicGateAction(Level level, BlueprintArea area, BlueprintLogicGateTarget target) {
 		if (target.action == BlueprintLogicGateTarget.Action.REMOVE) {
-			GameLogicGate currentGate = level.logicLayer.getLogicGate(target.tileX, target.tileY);
+			GameLogicGate currentGate = getPlacedLogicGate(level, target.tileX, target.tileY);
 			if (currentGate != null) {
 				currentGate.removeGate(level, target.tileX, target.tileY);
 				syncLogicGate(level, target.tileX, target.tileY);
@@ -333,6 +333,11 @@ public final class BlueprintInfrastructureSupport {
 	private static boolean isObtainableLogicGate(String gateID) {
 		int itemID = ItemRegistry.getItemID(gateID);
 		return itemID >= 0 && ItemRegistry.isObtainable(itemID) && getLogicGate(gateID) != null;
+	}
+
+	/** The game logs an error when the gate of an empty tile is looked up, so ask if there is one first. */
+	private static GameLogicGate getPlacedLogicGate(Level level, int tileX, int tileY) {
+		return level.logicLayer.hasGate(tileX, tileY) ? level.logicLayer.getLogicGate(tileX, tileY) : null;
 	}
 
 	private static GameLogicGate getLogicGate(String gateID) {

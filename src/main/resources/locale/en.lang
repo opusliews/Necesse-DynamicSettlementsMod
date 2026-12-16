@@ -54,6 +54,7 @@ strandedfromsurface=I cannot reach my bed on the surface
 strandedfromcave=I cannot reach my bed underground
 surfacelevelpreference=I enjoy living on the surface
 cavelevelpreference=I enjoy living underground
+indoorsyunderground=I have been working cozily underground
 
 [item]
 groundsunflower=Ground Sunflower
