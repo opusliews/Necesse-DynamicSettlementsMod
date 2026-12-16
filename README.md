@@ -86,3 +86,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 1.1.10:
  - Fixed bug with crafting with a chest open
  - Fixed issue with builders not fixing clumsy NPC damage
+
+1.1.11: Fixed issue with recipes changing on boards

@@ -50,7 +50,7 @@ public class CraftingTask {
 	public CraftingTask(LoadData data) {
 		this(
 				data.getLong("taskID", 0L, false),
-				data.getInt("itemID", -1),
+				SavedItemID.load(data, "itemID", data.getInt("sourceType", SOURCE_ANVIL), data.getSafeString("recipeKey", "", false)),
 				data.getInt("sourceType", SOURCE_ANVIL),
 				data.getInt("conditionType", CONDITION_CRAFT_UNITS),
 				data.getInt("amount", 0)
@@ -74,7 +74,7 @@ public class CraftingTask {
 
 	public void addSaveData(SaveData data) {
 		data.addLong("taskID", taskID);
-		data.addInt("itemID", itemID);
+		SavedItemID.save(data, "itemID", itemID);
 		data.addInt("sourceType", sourceType);
 		data.addInt("conditionType", conditionType);
 		data.addInt("amount", amount);

@@ -23,6 +23,7 @@ import opusliews.crafting.CraftingAutoStockSystem;
 import opusliews.crafting.CraftingInputProtectionSystem;
 import opusliews.crafting.CraftingStationLinkCache;
 import opusliews.crafting.CraftingTaskRecipe;
+import opusliews.crafting.SavedItemID;
 import opusliews.forge.ForgeTaskSystem;
 import opusliews.forge.ManaworksGeneratorFuelSystem;
 import opusliews.forge.ForgeRequirementSystem;
@@ -1045,7 +1046,9 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 		}
 
 		private ForgeAssignment(LoadData data) {
-			this(data.getInt("forgeX", 0), data.getInt("forgeY", 0), data.getInt("outputItemID", -1), data.getInt("outputAmount", 1), data.getInt("inputSlot", 0),
+			this(data.getInt("forgeX", 0), data.getInt("forgeY", 0),
+					SavedItemID.load(data, "outputItemID", CraftingTask.SOURCE_FORGE, data.getSafeString("recipeKey", "", false)),
+					data.getInt("outputAmount", 1), data.getInt("inputSlot", 0),
 					data.getSafeString("recipeKey", "", false));
 			this.remainingOutputAmount = Math.max(0, Math.min(outputAmount,
 					data.getInt("remainingOutputAmount", outputAmount)));
@@ -1055,7 +1058,7 @@ public class CraftingTaskBoardObjectEntity extends ObjectEntity {
 
 			data.addInt("forgeX", forgeX);
 			data.addInt("forgeY", forgeY);
-			data.addInt("outputItemID", outputItemID);
+			SavedItemID.save(data, "outputItemID", outputItemID);
 			data.addInt("outputAmount", outputAmount);
 			data.addInt("remainingOutputAmount", remainingOutputAmount);
 			data.addInt("inputSlot", inputSlot);

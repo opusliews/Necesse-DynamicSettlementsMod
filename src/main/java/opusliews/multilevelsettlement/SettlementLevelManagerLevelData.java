@@ -10,6 +10,7 @@ import necesse.inventory.itemFilter.ItemCategoriesFilter;
 import necesse.level.maps.Level;
 import necesse.level.maps.levelData.settlementData.SettlementWorkstationRecipe;
 import necesse.level.maps.levelData.LevelData;
+import opusliews.crafting.SavedItemID;
 import opusliews.logging.Logging;
 
 import java.util.ArrayList;
@@ -98,7 +99,7 @@ public class SettlementLevelManagerLevelData extends LevelData {
 					for (Map.Entry<Integer, Integer> stockEntry : entry.stockTargets.entrySet()) {
 						if (stockEntry.getKey() == null || stockEntry.getValue() == null || stockEntry.getValue() <= 0) continue;
 						SaveData itemSave = new SaveData("item");
-						itemSave.addInt("itemID", stockEntry.getKey());
+						SavedItemID.save(itemSave, "itemID", stockEntry.getKey());
 						itemSave.addInt("stock", stockEntry.getValue());
 						stockSave.addSaveData(itemSave);
 					}
@@ -144,7 +145,7 @@ public class SettlementLevelManagerLevelData extends LevelData {
 					LoadData stockSave = entrySave.getFirstLoadDataByName("stockTargets");
 					if (stockSave != null) {
 						for (LoadData itemSave : stockSave.getLoadDataByName("item")) {
-							int itemID = itemSave.getInt("itemID", -1, false);
+							int itemID = SavedItemID.load(itemSave, "itemID");
 							int stock = itemSave.getInt("stock", 0, false);
 							if (itemID >= 0 && stock > 0) stockTargets.put(itemID, stock);
 						}

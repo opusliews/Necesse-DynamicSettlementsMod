@@ -275,6 +275,28 @@ public final class CraftingTaskLogic {
 
 	}
 
+	/**
+	 * Finds which item a saved recipe makes, for saves whose numeric item ID may now belong to another item.
+	 * Returns savedItemID if it still has that recipe, or if the recipe doesn't identify exactly one item.
+	 */
+	static int findRecipeItemID(int savedItemID, int sourceType, String recipeKey) {
+
+		if (recipeKey.isEmpty() || CraftingTaskRecipe.ANY_RECIPE_KEY.equals(recipeKey)) return savedItemID;
+		HashSet<Integer> matches = new HashSet<>();
+		if (sourceType == CraftingTask.SOURCE_FORGE) {
+			for (Map.Entry<Integer, ForgeRecipeCandidates> entry : getForgeRecipeCandidates().entrySet()) {
+				if (findByKey(entry.getValue().customRecipes, recipeKey) != null
+						|| findByKey(entry.getValue().vanillaRecipes, recipeKey) != null) matches.add(entry.getKey());
+			}
+		} else {
+			for (Recipe recipe : Recipes.getRecipes()) {
+				if (CraftingTaskRecipe.station(recipe).getRecipeKey().equals(recipeKey)) matches.add(recipe.resultItem.item.getID());
+			}
+		}
+		return matches.size() == 1 && !matches.contains(savedItemID) ? matches.iterator().next() : savedItemID;
+
+	}
+
 	private static final class ForgeRecipeCandidates {
 		private final ArrayList<CraftingTaskRecipe> customRecipes = new ArrayList<>();
 		private final ArrayList<CraftingTaskRecipe> vanillaRecipes = new ArrayList<>();
