@@ -89,4 +89,6 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 
 1.1.11: Fixed issue with recipes changing on boards
 
-1.1.12: Fixed bug with new crushing gear molds
+1.1.12:
+ - Fixed bug with new crushing gear molds
+ - Updated to Necesse 1.4.1
