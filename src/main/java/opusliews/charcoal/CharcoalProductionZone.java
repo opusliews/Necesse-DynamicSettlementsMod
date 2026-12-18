@@ -16,12 +16,23 @@ import necesse.level.maps.levelData.settlementData.storage.SettlementStorageGlob
 import necesse.level.maps.levelData.settlementData.storage.SettlementStorageItemIDIndex;
 import necesse.level.maps.levelData.settlementData.storage.SettlementStorageRecordsRegionData;
 import necesse.level.maps.levelData.settlementData.zones.SettlementTileTickZone;
+import opusliews.burnlogs.BurnLogFilter;
+import java.util.Collection;
+import necesse.engine.network.PacketReader;
+import necesse.engine.network.PacketWriter;
+import necesse.engine.save.LoadData;
+import necesse.engine.save.SaveData;
+import necesse.gfx.forms.presets.containerComponent.settlement.SettlementAssignWorkForm;
+import necesse.gfx.forms.presets.containerComponent.settlement.WorkZoneConfigComponent;
+import necesse.level.maps.levelData.settlementData.zones.SettlementWorkZone;
+import opusliews.burnlogs.BurnLogFilterZone;
+import opusliews.burnlogs.BurnLogZoneConfigForm;
 import opusliews.tile.FiringGroundSystem;
 import opusliews.jobs.CharcoalProductionLevelJob;
 import opusliews.tile.CharcoalPitLevelData;
 import opusliews.tile.CharcoalPitSystem;
 
-public class CharcoalProductionZone extends SettlementTileTickZone {
+public class CharcoalProductionZone extends SettlementTileTickZone implements BurnLogFilterZone {
 	public static final String stringID = "charcoalproduction";
 	public static final EventVariable hideZones = new EventVariable(false);
 	public static final int[][] cardinalOffsets = {
@@ -35,6 +46,52 @@ public class CharcoalProductionZone extends SettlementTileTickZone {
 		{-1, -1}
 	};
 
+	private final BurnLogFilter logFilter = new BurnLogFilter();
+
+	@Override
+	public BurnLogFilter getLogFilter() {
+		return logFilter;
+	}
+
+	@Override
+	public void setLogFilter(BurnLogFilter filter) {
+		logFilter.set(filter);
+	}
+
+	@Override
+	public void addSaveData(SaveData save) {
+		super.addSaveData(save);
+		logFilter.addSaveData(save);
+	}
+
+	@Override
+	public void applySaveData(LoadData save, Collection<SettlementWorkZone> currentZones, int tileXOffset, int tileYOffset) {
+		super.applySaveData(save, currentZones, tileXOffset, tileYOffset);
+		logFilter.applyLoadData(save);
+	}
+
+	@Override
+	public void writePacket(PacketWriter writer) {
+		super.writePacket(writer);
+		logFilter.writePacket(writer);
+	}
+
+	@Override
+	public void applyPacket(PacketReader reader) {
+		super.applyPacket(reader);
+		logFilter.set(BurnLogFilter.readPacket(reader));
+	}
+
+	@Override
+	public WorkZoneConfigComponent getSettingsForm(SettlementAssignWorkForm<?> assignWork, Runnable backPressed, PacketReader reader) {
+		return new BurnLogZoneConfigForm(assignWork, this, backPressed);
+	}
+
+	/** The blocked message for too few logs: it mentions the selected log types when this zone's filter is restricted. */
+	public String getMissingLogsReason() {
+		return logFilter.isAnyLogs() ? "charcoalmissinglogs" : "charcoalmissingallowedlogs";
+	}
+
 	@Override
 	protected void handleTile(Point tile) {
 		Level level = manager.data.getLevel();
@@ -44,11 +101,12 @@ public class CharcoalProductionZone extends SettlementTileTickZone {
 		}
 
 		if (!hasEnoughLogs()) {
-			CharcoalProductionBlockedNotification.submit(manager.data, "charcoalmissinglogs");
+			CharcoalProductionBlockedNotification.submit(manager.data, getMissingLogsReason());
 			return;
 		}
 
 		CharcoalProductionBlockedNotification.clearIfReason(manager.data, "charcoalmissinglogs");
+		CharcoalProductionBlockedNotification.clearIfReason(manager.data, "charcoalmissingallowedlogs");
 		if (!isValidCandidate(level, tile.x, tile.y, null)) return;
 
 		level.jobsLayer.addJob(new CharcoalProductionLevelJob(tile.x, tile.y, this));
@@ -84,10 +142,7 @@ public class CharcoalProductionZone extends SettlementTileTickZone {
 			return false;
 		}
 
-		int anyLogID = GlobalIngredientRegistry.getGlobalIngredientID("anylog");
-		SettlementStorageGlobalIngredientIDIndex index = manager.data.storageRecords.getIndex(SettlementStorageGlobalIngredientIDIndex.class);
-		SettlementStorageRecordsRegionData logs = index.getGlobalIngredient(anyLogID);
-		return logs != null && logs.getTotalItems() >= CharcoalProductionLevelJob.requiredLogs;
+		return logFilter.countAllowed(manager.data.storageRecords) >= CharcoalProductionLevelJob.requiredLogs;
 	}
 
 	public static boolean isValidCandidate(Level level, int tileX, int tileY, CharcoalProductionLevelJob currentJob) {

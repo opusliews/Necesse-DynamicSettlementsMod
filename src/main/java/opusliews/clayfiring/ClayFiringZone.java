@@ -14,6 +14,17 @@ import necesse.level.maps.levelData.settlementData.storage.SettlementStorageGlob
 import necesse.level.maps.levelData.settlementData.storage.SettlementStorageItemIDIndex;
 import necesse.level.maps.levelData.settlementData.storage.SettlementStorageRecordsRegionData;
 import necesse.level.maps.levelData.settlementData.zones.SettlementTileTickZone;
+import opusliews.burnlogs.BurnLogFilter;
+import java.util.Collection;
+import necesse.engine.network.PacketReader;
+import necesse.engine.network.PacketWriter;
+import necesse.engine.save.LoadData;
+import necesse.engine.save.SaveData;
+import necesse.gfx.forms.presets.containerComponent.settlement.SettlementAssignWorkForm;
+import necesse.gfx.forms.presets.containerComponent.settlement.WorkZoneConfigComponent;
+import necesse.level.maps.levelData.settlementData.zones.SettlementWorkZone;
+import opusliews.burnlogs.BurnLogFilterZone;
+import opusliews.burnlogs.BurnLogZoneConfigForm;
 import opusliews.charcoal.CharcoalProductionZone;
 import opusliews.jobs.ClayFiringCleanupLevelJob;
 import opusliews.jobs.ClayFiringProductionLevelJob;
@@ -30,9 +41,54 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 
-public class ClayFiringZone extends SettlementTileTickZone {
+public class ClayFiringZone extends SettlementTileTickZone implements BurnLogFilterZone {
 	public static final String stringID = "clayfiring";
 	public static final EventVariable hideZones = new EventVariable(false);
+	private final BurnLogFilter logFilter = new BurnLogFilter();
+
+	@Override
+	public BurnLogFilter getLogFilter() {
+		return logFilter;
+	}
+
+	@Override
+	public void setLogFilter(BurnLogFilter filter) {
+		logFilter.set(filter);
+	}
+
+	@Override
+	public void addSaveData(SaveData save) {
+		super.addSaveData(save);
+		logFilter.addSaveData(save);
+	}
+
+	@Override
+	public void applySaveData(LoadData save, Collection<SettlementWorkZone> currentZones, int tileXOffset, int tileYOffset) {
+		super.applySaveData(save, currentZones, tileXOffset, tileYOffset);
+		logFilter.applyLoadData(save);
+	}
+
+	@Override
+	public void writePacket(PacketWriter writer) {
+		super.writePacket(writer);
+		logFilter.writePacket(writer);
+	}
+
+	@Override
+	public void applyPacket(PacketReader reader) {
+		super.applyPacket(reader);
+		logFilter.set(BurnLogFilter.readPacket(reader));
+	}
+
+	@Override
+	public WorkZoneConfigComponent getSettingsForm(SettlementAssignWorkForm<?> assignWork, Runnable backPressed, PacketReader reader) {
+		return new BurnLogZoneConfigForm(assignWork, this, backPressed);
+	}
+
+	/** The blocked message for too few logs: it mentions the selected log types when this zone's filter is restricted. */
+	public String getMissingLogsReason() {
+		return logFilter.isAnyLogs() ? "clayfiringmissinglogs" : "clayfiringmissingallowedlogs";
+	}
 	private static final Map<Integer, Long> lastDiagnosticLog = new ConcurrentHashMap<>();
 	private static final long diagnosticInterval = 5000L;
 
@@ -89,10 +145,7 @@ public class ClayFiringZone extends SettlementTileTickZone {
 		ClayFiringSettingsLevelData settings = ClayFiringSettingsLevelData.get(level, false);
 		boolean repeat = settings != null && settings.isRepeatForever();
 		List<ClayFiringCatalog.Entry> needed = getNeededEntries();
-		int anyLogID = GlobalIngredientRegistry.getGlobalIngredientID("anylog");
-		SettlementStorageGlobalIngredientIDIndex logIndex = manager.data.storageRecords.getIndex(SettlementStorageGlobalIngredientIDIndex.class);
-		SettlementStorageRecordsRegionData logs = logIndex.getGlobalIngredient(anyLogID);
-		int logCount = logs == null ? 0 : logs.getTotalItems();
+		int logCount = logFilter.countAllowed(manager.data.storageRecords);
 		SettlementStorageItemIDIndex itemIndex = manager.data.storageRecords.getIndex(SettlementStorageItemIDIndex.class);
 
 		StringBuilder neededSummary = new StringBuilder();
@@ -207,10 +260,7 @@ public class ClayFiringZone extends SettlementTileTickZone {
 
 	private String getMaterialBlockedReason() {
 		if (manager == null || manager.data == null) return "clayfiringmissingitems";
-		int anyLogID = GlobalIngredientRegistry.getGlobalIngredientID("anylog");
-		SettlementStorageGlobalIngredientIDIndex logIndex = manager.data.storageRecords.getIndex(SettlementStorageGlobalIngredientIDIndex.class);
-		SettlementStorageRecordsRegionData logs = logIndex.getGlobalIngredient(anyLogID);
-		if (logs == null || logs.getTotalItems() < ClayFiringProductionLevelJob.requiredLogs) return "clayfiringmissinglogs";
+		if (logFilter.countAllowed(manager.data.storageRecords) < ClayFiringProductionLevelJob.requiredLogs) return getMissingLogsReason();
 
 		SettlementStorageItemIDIndex itemIndex = manager.data.storageRecords.getIndex(SettlementStorageItemIDIndex.class);
 		for (ClayFiringCatalog.Entry entry : getNeededEntries()) {

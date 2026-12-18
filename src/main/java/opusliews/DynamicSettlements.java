@@ -450,6 +450,7 @@ public class DynamicSettlements {
 		PacketRegistry.registerPacket(PacketClayFiringSettingsRequest.class);
 		PacketRegistry.registerPacket(PacketClayFiringSettingsUpdate.class);
 		PacketRegistry.registerPacket(PacketClayFiringSettingsSync.class);
+		PacketRegistry.registerPacket(opusliews.network.PacketBurnLogFilterUpdate.class);
 		PacketRegistry.registerPacket(PacketClayDiggingSound.class);
 		PacketRegistry.registerPacket(PacketCrudeWorkbenchOutput.class);
 		PacketRegistry.registerPacket(PacketCrudeAnvilOutput.class);

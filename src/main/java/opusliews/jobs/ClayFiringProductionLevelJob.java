@@ -1,5 +1,6 @@
 package opusliews.jobs;
 
+import opusliews.burnlogs.BurnLogFilter;
 import necesse.engine.localization.message.LocalMessage;
 import necesse.engine.registries.GlobalIngredientRegistry;
 import necesse.engine.registries.ItemRegistry;
@@ -358,13 +359,13 @@ public class ClayFiringProductionLevelJob extends TileLevelJob {
 			sendBlockedMessage(worker, "clayfiringmissingitems");
 			return null;
 		}
-		List<SettlementStoragePickupSlot> logReservations = reserveLogs(worker);
+		List<SettlementStoragePickupSlot> logReservations = reserveLogs(worker, job.zone.getLogFilter());
 		Logging.logMessage("[ClayFiring] Log reservations tile=" + job.tileX + "," + job.tileY
 				+ " count=" + (logReservations == null ? 0 : logReservations.size()));
 		if (logReservations == null) {
 			releaseReservations(clayPlan.reservations);
 			cancelPlannedJobs(dropOffJobs);
-			sendBlockedMessage(worker, "clayfiringmissinglogs");
+			sendBlockedMessage(worker, job.zone.getMissingLogsReason());
 			return null;
 		}
 
@@ -477,20 +478,17 @@ public class ClayFiringProductionLevelJob extends TileLevelJob {
 		int catalogSize;
 	}
 
-	private static List<SettlementStoragePickupSlot> reserveLogs(EntityJobWorker worker) {
+	private static List<SettlementStoragePickupSlot> reserveLogs(EntityJobWorker worker, BurnLogFilter filter) {
 		SettlementStorageRecords records = PickupSettlementStorageActiveJob.getStorageRecords(worker);
 		if (records == null) return null;
-		int anyLogID = GlobalIngredientRegistry.getGlobalIngredientID("anylog");
-		SettlementStorageGlobalIngredientIDIndex globalIndex = records.getIndex(SettlementStorageGlobalIngredientIDIndex.class);
-		SettlementStorageRecordsRegionData data = globalIndex.getGlobalIngredient(anyLogID);
-		if (data == null || data.getTotalItems() < requiredLogs) return null;
+		if (filter.countAllowed(records) < requiredLogs) return null;
 
 		SettlementStorageItemIDIndex itemIndex = records.getIndex(SettlementStorageItemIDIndex.class);
 		ArrayList<SettlementStoragePickupSlot> result = new ArrayList<>();
 		int remaining = requiredLogs;
 		for (Object value : ItemRegistry.getItems()) {
 			Item item = (Item)value;
-			if (!item.isGlobalIngredient("anylog")) continue;
+			if (!filter.isAllowed(item)) continue;
 			int available = itemIndex.getTotalItems(item);
 			if (available <= 0) continue;
 			LinkedList<SettlementStoragePickupSlot> slots = itemIndex.findPickupSlots(item, worker, null, 1, Math.min(remaining, available));

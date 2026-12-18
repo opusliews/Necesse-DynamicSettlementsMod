@@ -1,5 +1,6 @@
 package opusliews.jobs;
 
+import opusliews.burnlogs.BurnLogFilter;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -593,11 +594,11 @@ public class CharcoalProductionLevelJob extends TileLevelJob {
 		boolean needsLogs = job.recoveryStage != ProductionStage.LOADED
 				&& job.recoveryStage != ProductionStage.COVERED;
 		if (needsLogs) {
-			List<SettlementStoragePickupSlot> reserved = reserveLogs(worker);
+			List<SettlementStoragePickupSlot> reserved = reserveLogs(worker, job.zone.getLogFilter());
 			if (reserved == null) {
 				cancelPlannedJobs(inventoryDropOffJobs);
-				if (getAvailableLogCount(worker) < requiredLogs) {
-					sendBlockedMessage(worker, "charcoalmissinglogs");
+				if (job.zone.getLogFilter().countAllowed(PickupSettlementStorageActiveJob.getStorageRecords(worker)) < requiredLogs) {
+					sendBlockedMessage(worker, job.zone.getMissingLogsReason());
 				} else {
 					sendBlockedMessage(worker, "charcoallogsunavailable");
 				}
@@ -783,18 +784,6 @@ public class CharcoalProductionLevelJob extends TileLevelJob {
 		}
 	}
 
-	private static int getAvailableLogCount(EntityJobWorker worker) {
-		SettlementStorageRecords records = PickupSettlementStorageActiveJob.getStorageRecords(worker);
-		if (records == null) {
-			return 0;
-		}
-
-		int anyLogID = GlobalIngredientRegistry.getGlobalIngredientID("anylog");
-		SettlementStorageGlobalIngredientIDIndex index = records.getIndex(SettlementStorageGlobalIngredientIDIndex.class);
-		SettlementStorageRecordsRegionData data = index.getGlobalIngredient(anyLogID);
-		return data == null ? 0 : data.getTotalItems();
-	}
-
 	private static void sendBlockedMessage(EntityJobWorker worker, String translationKey) {
 		ServerSettlementData settlement = getWorkerSettlement(worker);
 		if (settlement != null) CharcoalProductionBlockedNotification.submit(settlement, translationKey);
@@ -805,7 +794,7 @@ public class CharcoalProductionLevelJob extends TileLevelJob {
 		return ((SettlerMob)worker.getMobWorker()).getSettlerSettlementServerData();
 	}
 
-	private static List<SettlementStoragePickupSlot> reserveLogs(EntityJobWorker worker) {
+	private static List<SettlementStoragePickupSlot> reserveLogs(EntityJobWorker worker, BurnLogFilter filter) {
 		SettlementStorageRecords records = PickupSettlementStorageActiveJob.getStorageRecords(worker);
 		if (records == null) {
 			return null;
@@ -819,7 +808,7 @@ public class CharcoalProductionLevelJob extends TileLevelJob {
 
 		for (Object value : ItemRegistry.getItems()) {
 			Item item = (Item)value;
-			if (!item.isGlobalIngredient("anylog")) {
+			if (!filter.isAllowed(item)) {
 				continue;
 			}
 

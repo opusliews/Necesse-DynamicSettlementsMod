@@ -92,3 +92,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 1.1.12:
  - Fixed bug with new crushing gear molds
  - Updated to Necesse 1.4.1
+
+1.1.13: - Added filters to firing areas to set log types

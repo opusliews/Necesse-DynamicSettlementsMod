@@ -20,6 +20,8 @@ charcoalworkerlogsmissing=Charcoal production blocked: the settler reached the p
 charcoalinvalidsite=Charcoal production blocked: the selected pit location is no longer valid.
 clayfiringmissingitems=Clay firing blocked: no required unfired clay items are available in settlement storage.
 clayfiringmissinglogs=Clay firing blocked: settlement storage does not contain 16 logs.
+clayfiringmissingallowedlogs=Clay firing blocked: settlement storage does not contain 16 logs of the types selected to burn.
+charcoalmissingallowedlogs=Charcoal production blocked: settlement storage does not contain 32 logs of the types selected to burn.
 clayfiringinvalidsite=Clay firing blocked: the selected firing pit location is no longer valid.
 switchinglevels=Moving between levels
 
@@ -394,6 +396,10 @@ clayfiringzerotip=Set an item to 0 to stop producing it
 clayrepeatforever=Repeat Forever
 clayfiringzone=Clay Firing Zone
 clayfiringzonedefname=Clay Firing Zone <number>
+burnanylogs=Burn any logs
+burnselectedlogs=Burn Selected Logs
+burnlogschoose=Choose
+burnlogschoosetitle=Logs to Burn
 
 blueprintselectarea=Create blueprint zone
 builderstartroadrepairs=Please do repairs and upgrades on the road
