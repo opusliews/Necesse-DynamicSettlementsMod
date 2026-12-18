@@ -5,7 +5,7 @@ plugins {
 project.ext.modID = "opusliews.dynamicsettlements"
 project.ext.modName = "Dynamic Settlements"
 project.ext.modVersion = "1.1.12"
-project.ext.gameVersion = "1.4.0"
+project.ext.gameVersion = "1.4.1"
 project.ext.modDescription = "Adds greater depth, complexity, and challenge to settlement management"
 project.ext.author = "OpusLiews"
 
