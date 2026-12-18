@@ -29,7 +29,8 @@ public class DSJournalEntryRegistry {
 				"unfiredshearsblademold",
 				"unfiredswordblademold",
 				"unfiredthickplatemold",
-				"unfiredsawblademold"
+				"unfiredsawblademold",
+				"unfiredcrushinggearmold"
 		);
 
 		GuideJournalRegistry.registerCategory(

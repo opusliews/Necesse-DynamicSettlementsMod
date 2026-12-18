@@ -88,3 +88,5 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Fixed issue with builders not fixing clumsy NPC damage
 
 1.1.11: Fixed issue with recipes changing on boards
+
+1.1.12: Fixed bug with new crushing gear molds

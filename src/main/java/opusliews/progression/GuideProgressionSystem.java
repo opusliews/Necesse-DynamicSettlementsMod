@@ -37,7 +37,7 @@ public final class GuideProgressionSystem {
 
 	private static final String[] firedMolds = {
 			"ingotmold", "pickaxeheadmold", "axeheadmold", "shovelheadmold", "sickleblademold",
-			"shearsblademold", "swordblademold", "thickplatemold", "sawblademold"
+			"shearsblademold", "swordblademold", "thickplatemold", "sawblademold", "crushinggearmold"
 	};
 
 	/** Crushing mills above the grain mill. */

@@ -57,6 +57,7 @@ public final class ItemDurabilityRegistry {
 		registerCraftingMold("swordblademold");
 		registerCraftingMold("sawblademold");
 		registerCraftingMold("thickplatemold");
+		registerCraftingMold("crushinggearmold");
 
 		registerBrokenTool("brokencoppertool");
 		registerBrokenTool("brokenirontool");
