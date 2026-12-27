@@ -1,0 +1,905 @@
+[mob]
+builderhuman=Construtor(a)
+builderhumanname=Construtor(a)
+carpenterhuman=Carpinteiro(a)
+carpenterhumanname=Carpinteiro(a)
+
+[jobs]
+constructionname=Construção
+constructiontip=Constrói a partir de plantas; requer objetos e pisos disponíveis em qualquer baú do vilarejo
+firingname=Queima
+firingtip=Produz materiais com a aplicação de calor
+constructionmissingmaterials=Construção da planta bloqueada. Materiais faltando: <materials>
+constructionnostoragespace=Construção da planta bloqueada: nenhum armazenamento do vilarejo tem espaço suficiente para os itens carregados pelo Construtor.
+constructionmaterialsunavailable=Construção da planta bloqueada. Os materiais necessários existem, mas não estão disponíveis para coleta no momento.
+constructionalreadycomplete=A planta já está concluída.
+charcoalmissinglogs=Produção de carvão bloqueada: o armazenamento do vilarejo não contém 32 troncos.
+charcoallogsunavailable=Produção de carvão bloqueada: existem 32 troncos, mas eles não estão disponíveis para coleta no momento.
+charcoalpickupfailed=Produção de carvão bloqueada: um aldeão não conseguiu pegar os troncos reservados no armazenamento do vilarejo.
+charcoalworkerlogsmissing=Produção de carvão bloqueada: o aldeão chegou à cova sem carregar todos os 32 troncos necessários.
+charcoalinvalidsite=Produção de carvão bloqueada: o local escolhido para a cova não é mais válido.
+clayfiringmissingitems=Queima de argila bloqueada: nenhum dos itens de argila crua necessários está disponível no armazenamento do vilarejo.
+clayfiringmissinglogs=Queima de argila bloqueada: o armazenamento do vilarejo não contém 16 troncos.
+clayfiringmissingallowedlogs=Queima de argila bloqueada: o armazenamento do vilarejo não contém 16 troncos dos tipos selecionados para queimar.
+charcoalmissingallowedlogs=Produção de carvão bloqueada: o armazenamento do vilarejo não contém 32 troncos dos tipos selecionados para queimar.
+clayfiringinvalidsite=Queima de argila bloqueada: o local escolhido para a cova de queima não é mais válido.
+switchinglevels=Mudando de nível
+
+[activities]
+reinforcing=Reforçando construções
+construction=Construindo
+charcoalproduction=Produzindo carvão
+clayfiringproduction=Cozendo itens de argila
+clayfiringrecovery=Recolhendo itens de argila cozidos
+guardpatrolling=Patrulhando
+
+craftingstation=Trabalhando na estação de trabalho
+anvilcrafting=Trabalhando na bigorna
+[mobmsg]
+buildertalk1=Quero construir algo bonito
+buildertalk2=Me dê um martelo e uma planta, e eu cuido do resto
+buildertalk3=Meça duas vezes, construa uma
+buildertalk4=Alguém precisa manter estas paredes de pé
+buildertalk5=Construir é fácil. Construir bem exige habilidade.
+buildertalk6=Este vilarejo bem que precisa de umas melhorias
+buildertalk7=Paredes fortes garantem noites tranquilas
+carpentertalk1=Boa madeira e ferramentas afiadas resolvem muitos problemas
+carpentertalk2=Me mostre uma bancada de carpintaria e eu começo a trabalhar
+carpentertalk3=Meça duas vezes, corte uma
+carpentertalk4=Uma boa oficina mantém o vilarejo funcionando
+carpentertalk5=Tábuas, vigas e bancadas são a minha especialidade
+
+[settlement]
+buildertip=Construtores constroem edifícios a partir das suas plantas e consertam objetos danificados no seu vilarejo.\n\nUse um Boletim de Oportunidades de Emprego para contratar mais construtores.
+carpentertip=Carpinteiros podem realizar tarefas de fabricação na bancada de carpintaria\n\nUse um Boletim de Oportunidades de Emprego para contratar mais carpinteiros.
+strandedfromsurface=Não consigo chegar à minha cama na superfície
+strandedfromcave=Não consigo chegar à minha cama no subterrâneo
+surfacelevelpreference=Gosto de morar na superfície
+cavelevelpreference=Gosto de morar no subterrâneo
+indoorsyunderground=Tenho trabalhado no aconchego do subterrâneo
+
+[item]
+groundsunflower=Girassol Moído
+groundcactus=Cacto Moído
+groundrice=Arroz Moído
+groundcaveglow=Lumunosa Moída
+groundcopper=Cobre Moído
+groundiron=Ferro Moído
+groundglacial=Glacial Moído
+groundnightsteel=Aço Noturno Moído
+reinforcementpaste1=Pasta de Reforço I
+reinforcementpaste2=Pasta de Reforço II
+reinforcementpaste3=Pasta de Reforço III
+reinforcementpaste4=Pasta de Reforço IV
+unfiredcrushinggearmold=Molde de Engrenagem Trituradora Cru
+crushinggearmold=Molde de Engrenagem Trituradora
+ironcrushinggear=Engrenagem Trituradora de Ferro
+demoniccrushinggear=Engrenagem Trituradora Demoníaca
+tungstencrushinggear=Engrenagem Trituradora de Tungstênio
+ancientfossilcrushinggear=Engrenagem Trituradora de Fóssil Ancestral
+spideritecrushinggear=Engrenagem Trituradora de Aranita
+pearlescentcrushinggear=Engrenagem Trituradora Perolada
+dsreinforcedname=<name> (+<tier>)
+crushedcopperore=Minério de Cobre Triturado
+refinedcrushedcopperore=Minério de Cobre Triturado Refinado
+crushedironore=Minério de Ferro Triturado
+refinedcrushedironore=Minério de Ferro Triturado Refinado
+crushedgoldore=Minério de Ouro Triturado
+refinedcrushedgoldore=Minério de Ouro Triturado Refinado
+crushedivyore=Minério de Hera Triturado
+refinedcrushedivyore=Minério de Hera Triturado Refinado
+crushedtungstenore=Minério de Tungstênio Triturado
+refinedcrushedtungstenore=Minério de Tungstênio Triturado Refinado
+crushedglacialore=Minério Glacial Triturado
+refinedcrushedglacialore=Minério Glacial Triturado Refinado
+crushedmyceliumore=Minério de Micélio Triturado
+refinedcrushedmyceliumore=Minério de Micélio Triturado Refinado
+crushedancientfossilore=Minério de Fóssil Ancestral Triturado
+refinedcrushedancientfossilore=Minério de Fóssil Ancestral Triturado Refinado
+crushednightsteelore=Minério de Aço Noturno Triturado
+refinedcrushednightsteelore=Minério de Aço Noturno Triturado Refinado
+crushedspideriteore=Minério de Aranita Triturado
+refinedcrushedspideriteore=Minério de Aranita Triturado Refinado
+builderhat=Chapéu de Construtor
+buildershirt=Camisa de Construtor
+builderboots=Botas de Construtor
+safetyglasses=Óculos de Segurança
+carpentershirt=Camisa de Carpinteiro
+carpenterboots=Botas de Carpinteiro
+blueprintItem=Planta
+projecteraser=Cancelador de Obras
+inspectionglass=Lente de Inspeção
+malignancegoggles=Óculos da Malignidade
+feather=Pena
+metalworkhammer=Martelo de Metalurgia
+string=Barbante
+groundfiremone=Fogo Fátuo Moído
+honeycombfragment=Fragmento de Favo de Mel
+wax=Cera
+woodash=Cinza de Madeira
+dirtpile=Monte de Terra
+charcoal=Carvão
+firestarter=Acendedor
+crudeaxe=Machado Rústico
+crudepickaxe=Picareta Rústica
+crudetorch=Tocha Rústica
+treasureshovel=Pá do Tesouro
+trapdoor=Alçapão
+holecaveladder=Escada de Caverna
+sharpenedstone=Pedra Afiada
+unfiredbrick=Tijolo Cru
+claypackage=Pacote de Argila
+brick=Tijolo
+unfiredingotmold=Molde de Lingote Cru
+ingotmold=Molde de Lingote
+unfiredpickaxeheadmold=Molde de Cabeça de Picareta Cru
+pickaxeheadmold=Molde de Cabeça de Picareta
+unfiredaxeheadmold=Molde de Cabeça de Machado Cru
+axeheadmold=Molde de Cabeça de Machado
+unfiredshovelheadmold=Molde de Cabeça de Pá Cru
+shovelheadmold=Molde de Cabeça de Pá
+unfiredsickleblademold=Molde de Lâmina de Foice Cru
+sickleblademold=Molde de Lâmina de Foice
+unfiredshearsblademold=Molde de Lâmina de Tesoura Cru
+shearsblademold=Molde de Lâmina de Tesoura
+unfiredswordblademold=Molde de Lâmina de Espada Cru
+swordblademold=Molde de Lâmina de Espada
+unfiredsawblademold=Molde de Lâmina de Serra Cru
+sawblademold=Molde de Lâmina de Serra
+sawblade=Lâmina de Serra
+saw=Serra
+unfiredthickplatemold=Molde de Placa Grossa Cru
+thickplatemold=Molde de Placa Grossa
+thickironplate=Placa Grossa de Ferro
+thickdemonicplate=Placa Grossa Demoníaca
+thicktungstenplate=Placa Grossa de Tungstênio
+copperpickaxehead=Cabeça de Picareta de Cobre
+copperaxehead=Cabeça de Machado de Cobre
+coppershovelhead=Cabeça de Pá de Cobre
+ironpickaxehead=Cabeça de Picareta de Ferro
+ironaxehead=Cabeça de Machado de Ferro
+ironshovelhead=Cabeça de Pá de Ferro
+goldpickaxehead=Cabeça de Picareta de Ouro
+goldaxehead=Cabeça de Machado de Ouro
+goldshovelhead=Cabeça de Pá de Ouro
+frostpickaxehead=Cabeça de Picareta Gélida
+frostaxehead=Cabeça de Machado Gélido
+frostshovelhead=Cabeça de Pá Gélida
+demonicpickaxehead=Cabeça de Picareta Demoníaca
+demonicaxehead=Cabeça de Machado Demoníaco
+demonicshovelhead=Cabeça de Pá Demoníaca
+runicpickaxehead=Cabeça de Picareta Rúnica
+runicaxehead=Cabeça de Machado Rúnico
+runicshovelhead=Cabeça de Pá Rúnica
+ivypickaxehead=Cabeça de Picareta de Hera
+ivyaxehead=Cabeça de Machado de Hera
+ivyshovelhead=Cabeça de Pá de Hera
+quartzpickaxehead=Cabeça de Picareta de Quartzo
+quartzaxehead=Cabeça de Machado de Quartzo
+quartzshovelhead=Cabeça de Pá de Quartzo
+tungstenpickaxehead=Cabeça de Picareta de Tungstênio
+tungstenaxehead=Cabeça de Machado de Tungstênio
+tungstenshovelhead=Cabeça de Pá de Tungstênio
+glacialpickaxehead=Cabeça de Picareta Glacial
+glacialaxehead=Cabeça de Machado Glacial
+glacialshovelhead=Cabeça de Pá Glacial
+dryadpickaxehead=Cabeça de Picareta de Dríade
+dryadaxehead=Cabeça de Machado de Dríade
+dryadshovelhead=Cabeça de Pá de Dríade
+myceliumpickaxehead=Cabeça de Picareta de Micélio
+myceliumaxehead=Cabeça de Machado de Micélio
+myceliumshovelhead=Cabeça de Pá de Micélio
+ancientfossilpickaxehead=Cabeça de Picareta de Fóssil Ancestral
+ancientfossilaxehead=Cabeça de Machado de Fóssil Ancestral
+ancientfossilshovelhead=Cabeça de Pá de Fóssil Ancestral
+ironsickleblade=Lâmina de Foice de Ferro
+ironshearsblade=Lâmina de Tesoura de Ferro
+
+oakplank=Tábua de Carvalho
+nail=Prego
+hinge=Dobradiça
+spruceplank=Tábua de Abeto
+pineplank=Tábua de Pinheiro
+palmplank=Tábua de Palmeira
+birchplank=Tábua de Bétula
+willowplank=Tábua de Salgueiro
+mapleplank=Tábua de Ácer
+deadwoodplank=Tábua de Madeira Morta
+bambooplank=Tábua de Bambu
+dryadplank=Tábua de Dríade
+woodenshaft=Haste de Madeira
+coppershaft=Haste de Cobre
+ironshaft=Haste de Ferro
+goldshaft=Haste de Ouro
+tungstenshaft=Haste de Tungstênio
+demonicshaft=Haste Demoníaca
+runicshaft=Haste Rúnica
+ivyshaft=Haste de Hera
+quartzshaft=Haste de Quartzo
+slimeshaft=Haste de Gosma
+glacialshaft=Haste Glacial
+dryadshaft=Haste de Dríade
+myceliumshaft=Haste de Micélio
+spideriteshaft=Haste de Aranita
+arcanicshaft=Haste Arcana
+voidshaft=Haste do Vazio
+demonickey=Chave Demoníaca
+runickey=Chave Rúnica
+ivykey=Chave de Hera
+quartzkey=Chave de Quartzo
+tungstenkey=Chave de Tungstênio
+glacialkey=Chave Glacial
+dryadkey=Chave de Dríade
+myceliumkey=Chave de Micélio
+ancientfossilkey=Chave de Fóssil Ancestral
+copperplate=Placa de Cobre
+ironplate=Placa de Ferro
+goldplate=Placa de Ouro
+tungstenplate=Placa de Tungstênio
+demonicplate=Placa Demoníaca
+ivyplate=Placa de Hera
+quartzplate=Placa de Quartzo
+slimeplate=Placa de Gosma
+glacialplate=Placa Glacial
+dryadplate=Placa de Dríade
+myceliumplate=Placa de Micélio
+runicplate=Placa Rúnica
+spideriteplate=Placa de Aranita
+nightsteelplate=Placa de Aço Noturno
+ancientfossilplate=Placa de Fóssil Ancestral
+arcanicplate=Placa Arcana
+crystalplate=Placa de Cristal
+emeraldplate=Placa de Esmeralda
+rubyplate=Placa de Rubi
+amethystplate=Placa de Ametista
+bloodplateplate=Placa de Sangue
+spiderplate=Placa de Aranha
+voidplate=Placa do Vazio
+copperblade=Lâmina de Cobre
+ironblade=Lâmina de Ferro
+goldblade=Lâmina de Ouro
+tungstenblade=Lâmina de Tungstênio
+demonicblade=Lâmina Demoníaca
+ivyblade=Lâmina de Hera
+quartzblade=Lâmina de Quartzo
+glacialblade=Lâmina Glacial
+slimeblade=Lâmina de Gosma
+amethystblade=Lâmina de Ametista
+clothpanel=Painel de Tecido
+leatherpanel=Painel de Couro
+bonepanel=Painel de Osso
+slimepanel=Painel de Gosma
+dryadpanel=Painel de Dríade
+runicpanel=Painel Rúnico
+copperpanel=Painel de Cobre
+ironpanel=Painel de Ferro
+goldpanel=Painel de Ouro
+tungstenpanel=Painel de Tungstênio
+demonicpanel=Painel Demoníaco
+ivypanel=Painel de Hera
+quartzpanel=Painel de Quartzo
+glacialpanel=Painel Glacial
+myceliumpanel=Painel de Micélio
+spideritepanel=Painel de Aranita
+nightsteelpanel=Painel de Aço Noturno
+ancientfossilpanel=Painel de Fóssil Ancestral
+arcanicpanel=Painel Arcano
+crystalpanel=Painel de Cristal
+emeraldpanel=Painel de Esmeralda
+rubypanel=Painel de Rubi
+amethystpanel=Painel de Ametista
+bloodplatepanel=Painel de Placas de Sangue
+spiderpanel=Painel de Aranha
+voidpanel=Painel do Vazio
+metalhook=Gancho
+metalcasing=Carcaça de Metal
+clockworkmechanism=Mecanismo de Relojoaria
+magicfocus=Foco Mágico
+
+[worldgengating]
+tierdemonic=Demoníaco
+tierrunic=Rúnico
+tierivy=Hera
+tierquartz=Quartzo
+tiertungsten=Tungstênio
+tierglacial=Glacial
+tierdryad=Dríade
+tiermycelium=Micélio
+tierfossil=Fóssil Ancestral
+lockedhint1=Este recipiente está trancado.
+lockedhint2=Requer uma ferramenta de nível <tier> para ser recolhido.
+lockedhint3=Requer uma <key> para ser destrancado.
+tiedhint1=Este recipiente está amarrado.
+tiedhint2=Requer uma ferramenta de nível <tier> para cortar a amarra.
+tiedhint3=Cortar a amarra derramará o conteúdo.
+stationunknown=Não entendo como usar isto.
+chestlocked=Este baú está trancado.
+sacktied=Isto está amarrado com um tecido incrivelmente resistente.
+
+[object]
+demoniccrushingmill=Moinho Triturador Demoníaco
+tungstencrushingmill=Moinho Triturador de Tungstênio
+ancientfossilcrushingmill=Moinho Triturador de Fóssil Ancestral
+spideritecrushingmill=Moinho Triturador de Aranita
+pearlescentcrushingmill=Moinho Triturador Perolado
+placedlog=Tronco
+placedplank=Tábua
+crudeanvil=Bigorna Rústica
+crudeworkbench=Bancada Rústica
+crudetorch=Tocha Rústica
+crudewalltorch=Tocha Rústica
+blueprintworkstation=Mesa de Plantas
+jobrequestbulletin=Boletim de Oportunidades de Emprego
+warningbell=Sino de Alerta
+stringweavedsack=Saco de Barbante Trançado
+trapdoor=Alçapão
+closedtrapdoor=Alçapão
+holecaveladder=Escada de Caverna
+anvilcraftingtaskboard=Tarefas de Fabricação na Bigorna
+craftingtaskboard=Quadro de Tarefas de Fabricação
+
+[controls]
+openbuilderform=Abrir Painel do Construtor
+
+[ui]
+settlementassignreinforce=Reforçar Construções
+settlementreinforcetip=Construtores aplicam Pasta de Reforço do armazenamento do vilarejo nas paredes, pisos e outros blocos destas áreas, aumentando o nível de resistência ao clima.
+reinforcezone=Reforçar Construções
+reinforcezonedefname=Zona de Reforço <number>
+reinforcezonecontinuous=Reforçar Continuamente
+reinforcezonecontinuoustip=Se desmarcado, os blocos desta área serão reforçados apenas uma única vez. Se marcado, os blocos serão reforçados continuamente, sempre que possível, até todos atingirem o nível máximo.
+dsmillupgradetip=As engrenagens e placas anteriores são devolvidas a você.
+dsmillupgradetippearl=Os diamantes são encaixados nas engrenagens de aranita já instaladas, e o corpo do moinho é mantido.
+craftingguidemadefrom=Feito de
+craftingguideusedto=Usado para fazer
+craftingguidenorecipes=Nenhuma receita de fabricação encontrada
+newjournalentrybubble=Tenho uma nova entrada no diário
+settlementassignfishingareas=Atribuir Áreas de Pesca
+settlementmanagefishingareas=Gerenciar Áreas de Pesca
+settlementfishanywhere=Pescar em Qualquer Lugar
+settlementfishingareanew=Criar nova área
+settlementfishingareadefname=Área de Pesca <number>
+settlementfishingareadefault=Área de Pesca
+settlementnofishinganglers=Nenhum pescador encontrado
+settlementfishingareaotherlevel=Esta área de pesca pertence a outro nível. Vá até esse nível para editá-la.
+settlementfishingareadeleteconfirm=Excluir a área de pesca <area>?
+settlementassigncaveaccessladder=Atribuir Escada de Acesso à Caverna
+settlementcaveaccessladdertip=Selecione uma escada de acesso à caverna para definir se os aldeões podem usá-la para viajar entre níveis.
+protectsettlementchests=Proteger baús do vilarejo
+protectsettlementcheststip=Protege os baús do vilarejo contra quebra acidental por ferramentas. Se marcado, você pode segurar Ctrl e usar a ferramenta para quebrá-los mesmo assim.
+zoomlevel=Zoom: <percent>%
+interfacesizelevel=Tamanho da interface: <percent>%
+setplayersettlementbed=Definir Cama do Jogador no Vilarejo
+clearplayersettlementbed=Remover Cama do Jogador no Vilarejo
+settlementnotcaveaccessladder=Esta não é uma escada de acesso à caverna.
+storageadvanced=Avançado
+storagerestock=Reabastecer
+storagestock=Estoque
+settlementassigncharcoalproduction=Atribuir Zona de Covas de Carvão
+settlementcharcoalproductiontip=Atribui uma área onde os aldeões podem produzir carvão
+notificationcharcoalblocked=Produção de carvão bloqueada
+notificationcharcoalblockedresume=A produção será retomada automaticamente quando o problema for resolvido.
+notificationclayfiringblocked=Queima de argila bloqueada
+notificationclayfiringblockedresume=A queima será retomada automaticamente quando o problema for resolvido.
+charcoalproductionsettings=Configurações da Produção de Carvão
+charcoalproduceuntil=Produzir Até Ter em Estoque
+charcoalproductionzerotip=Defina como 0 para parar a produção
+charcoalrepeatforever=Repetir Para Sempre
+charcoalproductionzone=Zona de Covas de Carvão
+charcoalproductionzonedefname=Zona de Covas de Carvão <number>
+
+settlementassignclayfiring=Atribuir Zona de Queima de Argila
+settlementclayfiringtip=Atribui uma área onde os aldeões podem cozer tijolos e moldes
+clayfiringsettings=Configurações da Queima de Argila
+clayproduceuntil=<item>: Produzir Até Ter em Estoque
+clayfiringzerotip=Defina um item como 0 para parar de produzi-lo
+clayrepeatforever=Repetir Para Sempre
+clayfiringzone=Zona de Queima de Argila
+clayfiringzonedefname=Zona de Queima de Argila <number>
+burnanylogs=Queimar quaisquer troncos
+burnselectedlogs=Queimar Troncos Selecionados
+burnlogschoose=Escolher
+burnlogschoosetitle=Troncos para Queimar
+
+blueprintselectarea=Criar zona de planta
+builderstartroadrepairs=Por favor, faça reparos e melhorias na estrada
+builderstoproadrepairs=Por favor, pare de fazer reparos e melhorias na estrada
+guardswitchnightduty=Mudar para o Turno da Noite
+guardswitchdayduty=Mudar para o Turno do Dia
+guardlevelsurface=Nível da Guarda: Superfície
+guardlevelcave=Nível da Guarda: Cavernas
+levelpreferenceauto=Preferência de nível: Automática
+levelpreferencesurface=Preferência de nível: Superfície
+levelpreferencecave=Preferência de nível: Subterrâneo
+levelpreferencesurfacetrait=Preferência pela Superfície
+levelpreferencesurfacetip=Este aldeão gosta do céu e de espaços abertos\ne preferiria morar na superfície.
+levelpreferencecavetrait=Preferência por Cavernas
+levelpreferencecavetip=Este aldeão acha espaços apertados aconchegantes\ne adoraria morar no subterrâneo.
+fatiguedmgout=Dano causado: -<penalty>%
+fatiguemovespeed=Velocidade de movimento: -<penalty>%
+fatiguedmgin=Dano recebido: +<penalty>%
+fatigueincapacitated=Incapacitado
+fatiguehelp=\n\nA fadiga diminui a cada ciclo de sono não interrompido por combate.
+staringattheceiling=Olhando para o teto
+sleepsettingsbutton=Configurações de Sono
+sleepwakewhen=Pedir aos guardas que me acordem quando:
+sleepwakeraid=Invasões forem detectadas
+sleepwakebarrierattack=Zumbis atacarem barreiras
+sleepwakebarrierbreach=Zumbis romperem barreiras
+
+deepholecannotdig=Isso não vai rolar
+caveholebettershovel=Vou precisar de uma pá melhor
+fatiguelevel=Fadiga Nv. <level>
+craftingselectinputstorages=Definir armazenamentos de entrada
+craftingselectoutputstorages=Definir armazenamentos de saída
+craftingstoragerange=O armazenamento deve estar a no máximo <radius> espaços da estação de trabalho
+craftingstoragerequired=Deve ser um recipiente de armazenamento
+craftingstorageinputused=Este recipiente já está vinculado como entrada de outra estação de trabalho
+craftingselecttaskboard=Selecionar quadro de tarefas
+craftingselectforges=Selecionar forjas vinculadas
+craftingforgerange=A forja deve estar a no máximo <radius> espaços da estação de trabalho
+craftingforgerequired=Deve ser uma Forja
+requiresrunningforge=Requer uma Forja Acesa <forge>
+craftingrequireslinkedforge=Requer uma Forja vinculada
+craftingrequiresforgefuel=Requer combustível para a Forja (Carvão)
+craftingtaskboardrequired=Deve ser um Quadro de Tarefas de Fabricação
+craftingtaskboardused=Este quadro já está vinculado a outra estação de trabalho
+modincompatibilitymessage="Dynamic Settlements" não pode ser carregado junto com "Settlement Builders".\n\n"Dynamic Settlements" já inclui todos os recursos de "Settlement Builders".\n\nEscolha qual mod você quer desativar:
+disablesettlementbuildersrestart=Desativar "Settlement Builders" e reiniciar
+disabledynamicsettlementsrestart=Desativar "Dynamic Settlements" e reiniciar
+blueprintemptyname=Planta Vazia
+blueprintnamed=Planta: <name>
+blueprintname=Nome da Planta
+createblueprint=Criar Planta
+cancelbutton=Cancelar
+blueprintworkstationtitle=Mesa de Plantas
+renamebutton=Renomear
+copyblueprint=Copiar planta
+pasteblueprint=Colar planta
+blueprintpottedwarning=Atenção: isto também removerá as plantas em vasos
+okbutton=OK
+blueprintslotempty=Coloque uma planta no espaço acima.
+blueprintinvaliddata=Dados de planta inválidos
+blueprintnoelements=A planta não tem elementos.
+blueprintpotted=Em vaso
+wire=Fio
+setinput=Definir Entrada
+setoutput=Definir Saída
+storage=Armazenamento
+selecttask=Selecionar Tarefa
+board=Quadro
+linkforge=Vincular
+forge=Forja
+craftingtaskstitle=Tarefas de Fabricação
+closebutton=Fechar
+craftingboardnotlinked=Este quadro não está vinculado a uma estação de trabalho
+craftingboardlinkfirst=Primeiro, faça o vínculo a partir de uma estação de trabalho
+itemheader=Item
+conditionheader=Condição
+statusheader=Status
+addnewtask=Adicionar Nova Tarefa
+addanviltask=Adicionar Tarefa de Bigorna
+addforgetask=Adicionar Tarefa de Forja
+selectitem=Selecionar Item
+search=Buscar
+nocraftableitems=Nenhum item fabricável encontrado
+nomatchingitems=Nenhum item correspondente
+keepunitsstocked=Manter <amount> Unidades em Estoque
+craftunits=Fabricar <amount> Unidades
+moveup=Mover para cima
+movedown=Mover para baixo
+changebutton=Mudar
+craftxunits=Fabricar X Unidades
+keepxunitsstocked=Manter X Unidades em Estoque
+configurebutton=Configurar
+statuspaused=Pausada
+statusproblem=Problema
+statusinprogress=Em Andamento
+statusmissingforgefuel=Falta Combustível na Forja
+statusmissingforgepower=A forja requer energia de mana
+statusfinished=Concluída
+resumebutton=Retomar
+pausebutton=Pausar
+toggleprioritytask=Alternar Tarefa Prioritária
+prioritytask=Tarefa Prioritária
+deletebutton=Deletar
+keepword=Manter
+craftword=Fabricar
+unitsstocked=Unidades em Estoque
+units=Unidades
+craftingboardinvalidstation=O quadro não está vinculado a uma estação de trabalho válida
+craftinginputnotlinked=O armazenamento de entrada não está vinculado
+craftingoutputnotlinked=O armazenamento de saída não está vinculado
+craftingoutputfull=O armazenamento de saída está cheio
+craftingmissingingredients=Ingredientes faltando
+craftingmissingingredientslist=Ingredientes faltando: <ingredients>
+craftingautostockmissing=Transportar automaticamente ingredientes faltantes
+craftinginputfull=O armazenamento de entrada está cheio
+craftingdeliveryinprogress=Ingredientes faltando - entrega em andamento
+craftinganyinputs=Usar quaisquer ingredientes válidos disponíveis
+craftingnoinputsforanyrecipe=O armazenamento de entrada não tem todos os ingredientes para nenhuma das receitas
+craftingrecipeunavailable=A receita não está disponível na estação de trabalho vinculada
+donebutton=Pronto
+builderjobsavailable=Vagas de Construtor disponíveis
+carpenterjobsavailable=Vagas de Carpinteiro disponíveis
+
+[itemtooltip]
+dsreinforceditemtip=Reforçado: +<tier> de nível de resistência ao clima quando colocado
+dscrushingmilltip=Mói colheitas, tritura minérios e mói barras de metal. Faz tudo o que os moinhos inferiores fazem.
+dscrushingmilltier1=Tritura minério de cobre, ferro e ouro. Mói barras de cobre.
+dscrushingmilltier2=Também tritura minério de hera e mói barras de ferro.
+dscrushingmilltier3=Também tritura minério de tungstênio, glacial e de micélio, e mói barras glaciais.
+dscrushingmilltier4=Também tritura minério de fóssil ancestral e de aço noturno, e mói barras de aço noturno.
+dscrushingmilltier5=Também tritura minério de aranita. Tritura todos os minérios.
+reinforcementpastetip=Construtores a aplicam em blocos do vilarejo dentro de uma zona Reforçar Construções. Eleva um bloco de nível <from> para o nível <to>.
+blueprintemptytip=Clique [input=mouse2] para criar uma nova planta
+blueprintnonemptytip=Clique [input=mouse1] para posicionar esta planta no mundo\nClique [input=mouse2] para esvaziar esta planta (não pode ser restaurada)\nUse Page Up e Page Down para girar a planta antes de posicioná-la\nA planta não será consumida
+blueprinttoolhelp=\n\n\nSelecione a área da planta pressionando [input=mouse1] e arrastando.\n\nUse Ctrl + [input=mouse1] em um piso para excluir da planta esse tipo de piso\ne o objeto naquela célula, se houver.\n\nObjetos e pisos excluídos não farão parte da planta final\ne não podem ser adicionados novamente depois que a planta for criada.\n\nVocê não precisa excluir cada unidade do mesmo objeto ou piso.\nMarcar uma delas excluirá todas as unidades do mesmo tipo.\n\nPlantas podem ser renomeadas ou editadas em uma Mesa de Plantas.\n\nA edição se limita a remover mais objetos ou pisos da planta.\nPara trocar pisos ou objetos, ou mudar as dimensões da planta, crie uma nova planta.
+projecterasertip=Clique [input=mouse1] em uma obra posicionada para cancelá-la.\nO que já foi construído não será removido,\nmas todos os trabalhos serão cancelados
+inspectionglasstip=Enquanto selecionada na barra de atalhos, mostra os níveis de reforço quando aplicável.\n\nClique [input=mouse2] para <toggle> as prévias das plantas posicionadas.
+malignancegogglestip=Enquanto equipados, revelam os espaços onde criaturas hostis podem surgir
+shallowholedig=\n\nClique [input=mouse2] em um espaço de terra exposta [item=dirttile] para cavar um buraco no chão.\n
+dirtpiletip=\n\nClique [input=mouse2] em um buraco raso [item=shallowholetile] para enchê-lo de terra, ou\n[input=mouse2] em uma cova de carvão para cobri-la com terra.
+treasureshovel=Pode cavar buracos em cavernas.\n
+moldenchantoneatatime=Só é possível encantar um molde por vez.
+moldenchantfullhealth=Só é possível encantar um molde com durabilidade total.
+moldenchantalreadyenchanted=Este molde já está encantado.
+moldunbreakingtip=Inquebrável: este molde não perde mais durabilidade ao ser usado em receitas.
+
+
+[misc]
+settlerstarved=<settler> morreu de fome.
+settlementladdernosettlement=Esta escada não está dentro de um vilarejo.
+settlementladdernoaccess=Você não tem acesso a este vilarejo.
+settlementladderunsupportedlevel=Esta escada não está em um nível de vilarejo compatível.
+settlementladdersurfaceunavailable=Não foi possível acessar o nível da superfície do vilarejo.
+settlementladderupdatefailed=Não foi possível atualizar a escada do vilarejo.
+settlementladderremovefailed=Não foi possível remover a designação de escada do vilarejo.
+settlementladderdisabled=Escada do vilarejo desativada.
+settlementladderinvalidcounterpart=Esta escada não tem uma correspondente válida na superfície/caverna.
+settlementladderconflict=Esta escada entra em conflito com uma designação de escada do vilarejo já existente.
+settlementladderenabled=Escada do vilarejo ativada.
+settlementrestrictionotherlevel=Esta área de restrição pertence a outro nível. Vá até esse nível para editá-la.
+playersettlementbedset=Cama do jogador no vilarejo atribuída.
+playersettlementbedcleared=Cama do jogador no vilarejo removida.
+playersettlementbedoccupied=Esta cama já está atribuída a outro jogador.
+playersettlementbedreserved=Esta cama está reservada para um jogador.
+playersettlementbednosettlement=Esta cama não está dentro de um vilarejo.
+playersettlementbednoaccess=Você não tem acesso a este vilarejo.
+playersettlementbedinvalid=Esta não é uma cama de vilarejo válida.
+playersettlementbednotinbed=Você precisa estar deitado na cama para mudar a atribuição de cama do jogador no vilarejo.
+playersettlementbedfailed=Não foi possível mudar a atribuição de cama do jogador no vilarejo.
+crudetorchrequiresignitionsource=Você precisa de um Acendedor ou de uma Tocha acesa no inventário para acender uma Tocha Rústica nova.
+blueprintcreatedempty=Não é possível criar uma planta vazia
+blueprintcreatedempty2=Não é possível criar uma planta sem pisos ou objetos
+blueprintcreatednameless=Não é possível criar uma planta sem nome
+blueprintplaceoutsidesettlement1=Não é possível posicionar uma planta fora de um vilarejo
+blueprintplaceoutsidesettlement2=Uma planta só pode ser posicionada se estiver inteiramente dentro de um vilarejo
+blueprintplaceothersettlement=Uma planta só pode ser posicionada em um vilarejo ao qual você pertence
+blueprintplaceoverlap=Não é possível posicionar aqui: sobrepõe outra planta
+blueprintplaceunbreakable=Esta planta sobrepõe um objeto que não pode ser removido.\nMova a planta para outro lugar.
+blueprintplacefluid=Alguns objetos desta planta não têm um piso sólido embaixo deles.\nO piso provavelmente foi excluído quando a planta foi criada ou editada.\n\nEsses objetos não podem ser colocados sobre fluidos.\n\nPreencha os espaços de fluido afetados com pisos sólidos ou posicione a planta em outro lugar.
+projecteraseothersettlement=Você só pode cancelar obras em um vilarejo ao qual pertence.
+projecterased=Obra cancelada.
+sleepwarningraid=Tem uma invasão chegando!
+sleepwarningbarrierattack=Há zumbis atacando nossas defesas!
+sleepwarningbarrierbreach=Há zumbis rompendo nossas defesas!
+
+blueprintitemunavailable=O item de planta não está mais disponível.
+blueprintnameempty=O nome da planta não pode ficar vazio
+blueprintclipboardinvalid=A área de transferência não contém um JSON de planta válido
+[tech]
+crudeworkbench=Bancada Rústica
+transmutation=Estação de Transmutação
+
+[globalingredient]
+dsanyplank=Qualquer Tábua
+dsanyshaft=Qualquer Haste
+dsanymetalshaft=Qualquer Haste de Metal
+dsanyplate=Qualquer Placa
+dsanymetalplate=Qualquer Placa de Metal
+dsanyblade=Qualquer Lâmina
+dsanymetalblade=Qualquer Lâmina de Metal
+dsanypickaxehead=Qualquer Cabeça de Picareta
+dsanyaxehead=Qualquer Cabeça de Machado
+dsanyshovelhead=Qualquer Cabeça de Pá
+dsanypanel=Qualquer Painel
+
+[componenttype]
+pickaxehead=Cabeça de Picareta
+axehead=Cabeça de Machado
+shovelhead=Cabeça de Pá
+sickleblade=Lâmina de Foice
+shearsblade=Lâmina de Tesoura
+panel=Painel
+blade=Lâmina
+casing=Carcaça
+focus=Foco
+hinge=Dobradiça
+hook=Gancho
+ingredient=Ingrediente
+mechanism=Mecanismo
+nail=Prego
+pickplate=Placa de Picareta
+plank=Tábua
+plate=Placa
+shaft=Haste
+string=Barbante
+
+[materialclass]
+bone=Osso
+gem=Gema
+magic=Magia
+metal=Metal
+organic=Orgânico
+textile=Têxtil
+wood=Madeira
+
+[material]
+frost=Gélido
+amethyst=Ametista
+ancientfossil=Fóssil Ancestral
+arcanic=Arcano
+bamboo=Bambu
+birch=Bétula
+bloodplate=Placas de Sangue
+bone=Osso
+cloth=Tecido
+copper=Cobre
+crystal=Cristal
+deadwood=Madeira Morta
+demonic=Demoníaco
+dryad=Dríade
+emerald=Esmeralda
+feather=Pena
+metalworkhammer=Martelo de Metalurgia
+firemone=Fogo Fátuo
+glacial=Glacial
+gold=Ouro
+grass=Grama
+honeycomb=Favo de Mel
+iron=Ferro
+ivy=Hera
+magic=Magia
+maple=Ácer
+metal=Metal
+mycelium=Micélio
+nightsteel=Aço Noturno
+oak=Carvalho
+palm=Palmeira
+pine=Pinheiro
+quartz=Quartzo
+reinforced=Reforçado
+ruby=Rubi
+runic=Rúnico
+slime=Gosma
+spider=Aranha
+spiderite=Aranita
+spruce=Abeto
+tungsten=Tungstênio
+void=Vazio
+willow=Salgueiro
+wooden=Madeira
+
+[storyguide]
+guide1title=Primeiros passos no\nDynamic Settlements
+guide1objective=Você se sente muito fraco. Abra seu Diário na categoria Dynamic Settlements para aprender a ficar mais forte.\n\nPressione este botão para confirmar.
+guide1button=Prosseguir
+guide2title=Ferramentas primitivas
+guide2objective=Estas missões e entradas do diário vão guiar você por algumas das novas mecânicas do Dynamic Settlements.\n\nPara começar, interaja [input=mouse2] com uma das [item=surfacerocksmall] pedras pequenas espalhadas pela superfície.\n\nAliás, talvez seja bom procurar algumas frutinhas logo de cara.
+guide3title=Afie a pedra
+guide3objective=Obtenha uma [item=sharpenedstone] pedra afiada golpeando [input=mouse1] uma [item=surfacerocksmall] [item=surfacerock] rocha da superfície com uma [item=stone] pedra.
+guide4title=Obtenha hastes de madeira
+guide4objective=Golpeie [input=mouse1] uma árvore com uma [item=sharpenedstone] pedra afiada para obter algumas [item=woodenshaft] hastes de madeira.
+guide5title=Obtenha um pouco de grama
+guide5objective=Corte um pouco de [item=grass] grama da superfície com uma [item=sharpenedstone] pedra afiada.
+guide6title=Fabrique barbantes
+guide6objective=Com uma [item=sharpenedstone] pedra afiada na mão, interaja [input=mouse2] com qualquer toco de árvore para usá-lo como bancada rústica.\n\nUse a [item=grass] grama que você cortou para fabricar [item=string] barbantes.
+guide7title=Fabrique um machado rústico
+guide7objective=Use a bancada rústica para fabricar um [item=crudeaxe] machado rústico.
+guide8title=Obtenha alguns troncos
+guide8objective=Corte algumas árvores com seu [item=crudeaxe] machado rústico.
+guide9title=Obtenha algumas tábuas
+guide9objective=Com alguns <logicon> troncos na mão, coloque-os [input=mouse2] no chão e depois use seu machado [input=mouse2] neles para cortar algumas <plankicon> tábuas.\n\nO mesmo processo pode ser usado para cortar tábuas em hastes.
+guide10title=Fabrique algumas ferramentas
+guide10objective=Fabrique uma [item=woodsword] espada de madeira para se proteger.\n\nVocê também vai precisar fabricar uma [item=woodshovel] pá de madeira.
+guide11title=Faça um buraco
+guide11objective=Use [input=mouse1] sua [item=woodshovel] pá para expor a terra e depois cave mais duas vezes com [input=mouse2] para fazer um [item=shallowholetile] Buraco Raso.\n\nEsses buracos têm muitas utilidades. Você pode usá-los para fabricar coisas, acessar cavernas e se proteger em um aperto.\n\nVocê também pode cavar só uma vez para coletar terra, que será útil no futuro. A grama não vai crescer nesses espaços de terra fina, mas eles vão se recuperar aos poucos ao longo de alguns dias.
+guide12title=Faça um alçapão
+guide12objective=Fabrique um [item=trapdoor] alçapão na sua bancada. Você pode colocar esse alçapão sobre um [item=shallowholetile] buraco raso para criar um esconderijo contra inimigos. No entanto, será preciso remover o alçapão com um machado se quiser usar o buraco para outros fins.
+guide13title=Encontre Fogo Fátuo
+guide13objective=Procure algumas flores de [item=firemone] Fogo Fátuo. Elas surgem em biomas de floresta, então você deve encontrar algumas por perto.
+guide14title=Fogo!
+guide14objective=Fabrique um [item=firestarter] acendedor.
+guide15title=Faça algumas tochas rústicas
+guide15objective=Em breve você vai precisar de algumas [item=crudetorch] tochas rústicas para explorar cavernas. Para fazê-las, você precisa de flores de [item=firemone] Fogo Fátuo. Para acender uma tocha rústica, é preciso ter um [item=firestarter] acendedor em algum lugar do inventário. Mas lembre-se: essas tochas duram cerca de um ciclo de dia e noite antes de apagar. Não vá ficar preso na escuridão.
+guide16title=Fabrique uma picareta rústica
+guide16objective=Fabrique uma [item=crudepickaxe] picareta rústica na sua bancada.
+guide17title=Faça uma escada de caverna
+guide17objective=Fabrique uma [item=holecaveladder] Escada de Caverna na sua bancada. Você pode colocar a escada no [item=shallowholetile] buraco raso que cavou. É possível remover a escada do buraco a qualquer momento.
+guide18title=Hora de explorar cavernas
+guide18objective=Pule no buraco que você cavou e interaja [input=mouse2] com ele usando uma [item=crudepickaxe] picareta para cavar mais fundo. Mas só faça isso depois de colocar uma [item=holecaveladder] escada no buraco. Você vai se arrepender se esquecer.
+guide19title=Cave um pouco de argila
+guide19objective=Dentro de uma caverna você pode encontrar [item=clayrock] paredes de argila. Cave 16 pedaços de [item=clay] argila com sua [item=woodshovel] pá.
+guide20title=Faça alguns tijolos e moldes
+guide20objective=Use a [item=clay] argila que encontrou para fazer 8 [item=unfiredbrick] Tijolos Crus. Faça também um [item=unfiredsawblademold] Molde de Lâmina de Serra, um [item=unfiredthickplatemold] Molde de Placa Grossa e outros moldes que você possa querer mais tarde.
+guide21title=Vamos cozinhar comida
+guide21objective=Fabrique uma [item=campfire] fogueira e uma [item=roastingstation] grelha de madeira.\n\nLembre-se de que, ao contrário das forjas, as estações de cozinha usam troncos como combustível.
+guide22title=Vamos cozinhar argila
+guide22objective=Você tem uma nova entrada no Diário do Dynamic Settlements. Essas entradas vão ajudar a guiar você por algumas mecânicas.\n\nPara completar este objetivo, complete a nova entrada do Diário.
+guide23title=Vamos cozinhar metal
+guide23objective=Fabrique uma [item=forge] forja.\n\nForjas precisam de carvão para funcionar.\n\nAlguns itens de metal precisam de moldes (aqueles que você cozinhou na cova de queima) para serem fabricados. Coloque na forja o molde escolhido junto com 4 minérios ou 1 lingote. Isso derreterá o metal no molde e lhe dará o item.\n\nUse o guia de produção para ver o que dá para fazer com cada molde. Por enquanto, faça uma [item=thickironplate] placa grossa de ferro e uma [item=sawblade] lâmina de serra.
+guide24title=Vamos trabalhar com metal
+guide24objective=Faça uma Bigorna Rústica colocando [input=mouse2] uma [item=thickironplate] Placa Grossa de Ferro sobre um toco de árvore.\n\nVocê ainda não tem um martelo, então vai ter que improvisar. Com uma [item=stone] pedra na mão, interaja [input=mouse2] com a Bigorna Rústica para usá-la.\n\nVocê pode recuperar sua Placa Grossa de Ferro a qualquer momento.
+guide25title=Vamos cozinhar juntos
+guide25objective=Complete a nova entrada do Diário para prosseguir.
+guide26title=Faça uma bigorna de verdade
+guide26objective=Fabrique uma [item=ironanvil] Bigorna.
+guide27title=Faça uma serra
+guide27objective=Fabrique uma [item=saw] Serra na sua nova [item=ironanvil] Bigorna.
+guide27atitle=Faça uma bancada de verdade
+guide27aobjective=Fabrique uma [item=workstationduo] Bancada de Construção a partir da sua Bancada Rústica.\n\nNão deixe de usar seu [item=craftingguide] Guia de Produção para descobrir como fazer os componentes que você não conhece.\n\nVocê pode clicar neles no guia, e o livro navegará até eles automaticamente.
+defeatevilsprotectorobjective=Derrote o Protetor do Maligno para poder fundar um vilarejo.
+guide28title=Funde um vilarejo
+guide28objective=Fabrique uma [item=settlementflag] Bandeira do Vilarejo e funde um novo vilarejo
+guide29title=Fabrique uma Bancada de Carpintaria
+guide29objective=Fabrique uma [item=carpentersbench] Bancada de Carpintaria.
+guide30title=Fabrique uma Bancada de Paisagismo
+guide30objective=Fabrique uma [item=landscapingstation] Bancada de Paisagismo.
+guide31title=Fabrique um Boletim de Oportunidades de Emprego
+guide31objective=Fabrique um [item=jobrequestbulletin] Boletim de Oportunidades de Emprego.
+guide32title=Contrata-se
+guide32objective=Alguns trabalhadores especialistas só visitarão seu vilarejo se você buscar a ajuda deles.\n\nColoque um [item=jobrequestbulletin] Boletim de Oportunidades de Emprego em qualquer parede do seu vilarejo e interaja com ele para anunciar novas vagas de trabalho.\n\nAo fazer isso, eles começarão a visitar seu vilarejo de vez em quando.\n\nVocê pode parar de anunciar vagas interagindo com o boletim ou removendo-o.\n\nColoque seu boletim para completar este objetivo.
+guide33title=Crie um Quadro de Tarefas de Fabricação
+guide33objective=A fabricação automatizada pelos aldeões foi reformulada no Dynamic Settlements.\n\nQualquer aldeão pode fabricar em estações de trabalho, mas Bancadas de Carpintaria exigem Carpinteiros, Bigornas exigem Ferreiros e Mesas de Alquimia exigem Alquimistas.\n\nCrie um [item=craftingtaskboard] Quadro de Tarefas de Fabricação para saber mais.
+guide34title=Enxergando o perigo
+guide34objective=Fabrique os [item=malignancegoggles] Óculos da Malignidade.
+
+[journalguide]
+categorytitle=Dynamic Settlements
+earlyhealthtitle=Ficando Mais Forte
+earlyhealthbody=Você não se sente saudável. Complete os objetivos abaixo para ficar mais forte.
+earlyhealthkills=Mate criaturas hostis
+earlyhealthore=Minere rochas de minério de cobre, ferro ou ouro
+earlyhealthfoods=Coma alimentos diferentes (carne crua não vale)
+earlyhealthcave=Passe tempo em cavernas sem morrer
+journalguide22=Vamos cozinhar argila
+journalguide22title=Vamos cozinhar argila
+journalguide22body=No Dynamic Settlements você pode fazer Carvão usando uma Cova de Carvão e cozinhar Tijolos e Moldes usando uma Cova de Queima de Argila. As duas funcionam de forma parecida: você cava buracos e os enche com os itens que quer processar.\n\nCave três [item=shallowholetile] buracos. No primeiro, coloque [input=mouse2] uma pilha de 32 <logicon> troncos. Depois, cubra o buraco com um [item=dirtpile] monte de terra. Use um [item=firestarter] acendedor no buraco coberto para atear fogo. Isso produzirá carvão.\n\nNo segundo e no terceiro buracos, coloque [input=mouse2] [item=unfiredbrick] tijolos e <moldicon> moldes um por um até enchê-los (máximo de 8 por buraco). Depois, adicione 16 <logicon> troncos por cima e ateie fogo como antes.\n\nO cozimento leva o equivalente a um ciclo de dia e noite, contado a partir do momento em que foram acesos.\n\nAproveite esse tempo para coletar o máximo de [item=ironore] minério de ferro que puder e juntar comida, se precisar.\n\nComplete este objetivo recolhendo os itens abaixo.
+journalguide25=Vamos cozinhar juntos
+journalguide25title=Vamos cozinhar juntos
+journalguide25body=Um recurso central do Dynamic Settlements é o Vínculo entre Estações de Trabalho. Vamos começar com calma, com um exemplo.\n\nPara fabricar uma placa de metal em uma bigorna, é preciso aquecer o metal e moldá-lo enquanto está macio. Chamamos isso de Receita que Requer Forja, ou RRF.\n\nPara se preparar para fabricar uma RRF, basta abrir a interface da bigorna e vinculá-la a uma forja próxima. Isso permite que você fabrique RRFs.\n\nPara prosseguir, fabrique um [item=metalworkhammer] Martelo de Metalurgia.
+completedbutton=Concluído
+continuebutton=Continuar
+requireditems=Itens necessários:
+lockedcontainerstitle=Recipientes Trancados
+lockedcontainersbody=Parece que a maioria dos recipientes encontrados durante a exploração, se não todos, está trancada e bem presa ao chão.\n\nVocê poderia remover um deles com uma ferramenta forte o bastante, mas abri-lo exige uma Chave adequada. Recipientes diferentes podem exigir Chaves diferentes.\n\nCom as ferramentas e os materiais certos, você mesmo pode fazer Chaves ou pedir a um Ferreiro habilidoso que as faça.\n\nAlguns recipientes estão amarrados em vez de trancados. Esses podem ser abertos com um corte de uma ferramenta forte o bastante.
+lockedcontainersfindkey=Obtenha qualquer chave
+primitivecraftingtitle=Trabalho Manual
+primitivecraftingbody=A fabricação no Dynamic Settlements mudou um pouco. Muitos itens agora exigem componentes extras para serem fabricados.\n\n[item=oaklog] Troncos podem ser colocados no chão e cortados em Tábuas com um machado, e as Tábuas podem ser cortadas em [item=woodenshaft] Hastes de Madeira. Conforme progredir, você encontrará muitos outros materiais que precisam ser moldados, fundidos, cozidos ou montados antes de estarem prontos para uso.\n\nFabricar também leva tempo.
+hidingholestitle=Escondido Debaixo da Terra
+hidingholesbody=Um [item=shallowholetile] Buraco Raso coberto por um [item=trapdoor] Alçapão pode ser usado como esconderijo. Entre nele e feche o Alçapão acima de você, e a maioria dos inimigos vai perder você de vista.\n\nIsso pode salvar sua vida no começo, mas lembre-se de que um buraco coberto não pode ser usado para outros fins até que o Alçapão seja removido.
+moldsanddurabilitytitle=Nada Dura Para Sempre
+moldsanddurabilitybody=Moldes podem ser usados até 10 vezes antes de quebrar.\n\nOutros itens do Dynamic Settlements também podem usar durabilidade de maneiras diferentes. Por exemplo, você pode ver quanto tempo resta nas Tochas Rústicas antes que elas se apaguem.\n\nSe encontrar um mago, tente pedir que ele encante um dos seus moldes.
+moldenchantingtitle=Inquebrável
+moldenchantingbody=Magos podem encantar Moldes com Inquebrável. Um Molde Inquebrável não perde mais durabilidade ao ser usado em receitas.
+componentcraftingtitle=Construindo Equipamentos Melhores
+componentcraftingbody=Agora você conhece o básico da fabricação no Dynamic Settlements, mas equipamentos mais avançados exigirão peças mais avançadas.\n\nArmas, ferramentas e armaduras podem precisar de coisas como Lâminas, Cabeças de Ferramenta, Placas, Painéis e Hastes, feitos com os materiais apropriados, antes que o item final possa ser montado.\n\nVocê não precisa decorar todos eles. Use o guia de produção sempre que tiver dúvida sobre quais peças ou estações uma receita exige, ou sobre o que pode ser fabricado com determinado componente.
+foundstationstitle=Aprenda com a experiência
+foundstationsbody=Encontrar uma estação de trabalho avançada não significa que você já saiba usá-la.\n\nAntes que estações de um novo nível geradas naturalmente sejam úteis para você, é preciso aprender como elas funcionam fabricando uma por conta própria.\n\nQuando tiver alcançado o nível tecnológico necessário e fabricado essa estação, você poderá usar normalmente as estações equivalentes que encontrar ao explorar.
+treasureshoveltitle=Cavando Mais Fundo
+treasureshovelbody=Suas primeiras Pás eram boas o bastante para cavar buracos na superfície, mas o chão das cavernas é muito mais difícil de romper.\n\nA [item=treasureshovel] Pá do Tesouro é forte o bastante para cavar novos buracos no subterrâneo. Até onde será que você consegue cavar...
+farmchangestitle=A Vida na Fazenda
+farmchangesbody=A agricultura tem alguns cuidados a mais no Dynamic Settlements.\n\nColher cultivos maduros pode render [item=grass] Grama e [item=dirtpile] Montes de Terra, que são úteis, além da própria colheita.\n\nTenha cuidado com o que você deixa andar pelas suas plantações. Criaturas hostis, saqueadores e a maioria dos animais maiores podem pisotear a terra agrícola e destruir os cultivos em crescimento. Galinhas e outros animais pequenos são leves o bastante para não causar problemas.\n\nGalinhas adultas podem fornecer [item=feather] Penas, e Apiários podem produzir [item=honeycombfragment] Fragmentos de Favo de Mel, que são úteis para fabricar outras coisas.
+
+woodashfarmlandtitle=Cinza de Madeira e Terra Agrícola
+woodashfarmlandbody=A Cinza de Madeira [item=woodash] é um subproduto das covas de carvão e de queima.\nEla pode ser combinada com terra e fertilizante para fabricar terra agrícola.
+settlementintrotitle=Dinâmica do Vilarejo
+settlementintrobody=No Dynamic Settlements, os vilarejos podem fazer muito mais do que o normal.\n\nConforme seu vilarejo cresce, você pode recrutar trabalhadores especialistas, como Construtores e Carpinteiros, gerenciar suprimentos em estoque, automatizar a fabricação e a produção, construir edifícios inteiros a partir de Plantas, organizar defesas adequadas e expandir seu vilarejo para o subterrâneo.\n\nVocê não precisa aprender tudo de uma vez. Novas entradas do Diário aparecerão conforme você encontrar esses sistemas.
+happinessworktitle=Trabalhadores Felizes Trabalham Melhor
+happinessworkbody=A felicidade afeta a eficiência dos seus trabalhadores. Aldeões felizes conseguem carregar mais itens enquanto trabalham e se movem mais rápido ao transportá-los. Construtores felizes constroem e reparam mais rápido. Aldeões infelizes ainda farão seu trabalho, mas grandes quantidades de material levarão muito mais tempo para serem transportadas.\n\nManter seus trabalhadores confortáveis pode fazer uma diferença bem perceptível em um vilarejo movimentado.
+builderstitle=Construtores
+buildersbody=Construtores são especialistas em construção e manutenção.\n\nEles podem construir o que estiver salvo em Plantas, buscando os materiais necessários no armazenamento do vilarejo e removendo obstáculos comuns pelo caminho.\n\nConstrutores também consertam estruturas danificadas pelo vilarejo. Mantenha a prioridade de trabalho Construção ativada se quiser que eles cuidem dessas tarefas.\n\nMóveis danificados por aldeões Desajeitados serão consertados quando tiverem perdido pelo menos metade da vida.\n\nChuva e neve podem danificar as construções expostas do seu vilarejo com o tempo. Você precisará de Construtores para consertá-las antes que se desfaçam por completo.\n\nMateriais diferentes têm resistências diferentes ao desgaste do clima. Você pode inspecionar essa resistência usando a [item=inspectionglass] Lente de Inspeção.
+blueprintcreationtitle=Registrando uma Construção
+blueprintcreationbody=Uma Planta registra uma área do mundo para que seus Construtores possam recriá-la depois.\n\nSelecione a área que contém a estrutura que deseja salvar. Antes de finalizar, você pode excluir tipos de pisos ou objetos que não queira copiar.\n\nPlantas conseguem guardar construções complexas, incluindo fiação, componentes lógicos e objetos em camadas, como tochas sobre mesas.\n\nA Planta guarda apenas o desenho. Os materiais ainda precisam ser fornecidos na hora de construir.
+blueprintconstructiontitle=Construindo a partir de Plantas
+blueprintconstructionbody=Quando uma Planta é posicionada, seus Construtores começam a transformar a prévia na estrutura real.\n\nEles buscarão os materiais necessários no armazenamento do vilarejo e removerão objetos comuns que estiverem no caminho. Vários Construtores podem trabalhar juntos na mesma obra.\n\nSe a construção for bloqueada por qualquer motivo, uma mensagem de erro explicará qual é o problema. Podem ser materiais faltando, algo que não pode ser removido, um objeto sem o apoio adequado ou outra condição que impeça a construção.\n\nA Planta em si não é consumida. Você pode reutilizar o mesmo desenho quantas vezes quiser.
+blueprinttoolstitle=Gerenciando Suas Plantas
+blueprinttoolsbody=A Mesa de Plantas oferece mais controle sobre os desenhos que você já registrou.\n\nVocê pode renomear uma Planta, remover dela tipos de pisos ou objetos indesejados e copiar ou colar os dados da Planta para compartilhar desenhos com outros jogadores.
+projectmanagementtitle=Cancelando uma Obra
+projectmanagementbody=Nem toda obra precisa ser terminada.\n\nUm [item=projecteraser] Cancelador de Obras pode cancelar uma obra em andamento. Tudo o que seus Construtores já construíram permanecerá no mundo; apenas a parte inacabada da obra é removida.
+inspectionglasstitle=Inspecionando Objetos
+inspectionglassbody=A [item=inspectionglass] Lente de Inspeção pode ser usada para inspecionar objetos colocados no mundo, revelando sua vida/dano atual e seu nível de resistência ao clima.\n\nOs marcadores do lado esquerdo mostram o nível de resistência, de 0 a 4, e a barra à direita mostra a vida atual do objeto.\n\nCada nível de resistência aumenta o tempo que os objetos levam para ser danificados pelo clima, e o nível 4 é completamente imune a esse dano.\n\nA Lente de Inspeção também pode ser usada para mostrar ou ocultar as prévias de obras em andamento quando elas atrapalharem.\n\nDica: peça a um Construtor que se junte a você em um Grupo de Aventura para obter mais informações sobre os danos do clima.
+travellingbuildertitle=Um Construtor na Estrada
+travellingbuilderbody=Construções feitas em áreas selvagens, fora de vilarejos, também sofrem danos do clima. Você pode construir abrigos temporários que acabarão desmoronando.\n\nSe quiser que suas construções em áreas selvagens sejam permanentes, você precisa levar Construtores com você.\n\nFale com eles e peça que façam melhorias na estrada. Eles vão melhorar os blocos que você colocar para que se tornem permanentes. Você pode usar a [item=inspectionglass] Lente de Inspeção para verificar se um bloco já foi melhorado.
+stockmanagementtitle=Mantenha Este Baú Abastecido
+stockmanagementbody=Às vezes, um recipiente de armazenamento deve sempre manter certos suprimentos por perto.\n\nNa tela de configuração de um baú do vilarejo, clique em "Avançado" para mostrar as configurações de Estoque. Elas permitem escolher um item e dizer aos seus aldeões quantos devem ser mantidos naquele recipiente. Se a quantidade cair abaixo do valor "Reabastecer", os aldeões trarão mais dos outros armazenamentos do vilarejo até que a meta seja restaurada.\n\nItens mantidos em estoque e abaixo do limite são protegidos do transporte comum, de modo que os aldeões não podem retirá-los daquele baú.\n\nJogadores ainda podem retirar manualmente os itens em estoque. Baús vinculados a estações de trabalho como Armazenamento de Entrada também permitem que a fabricação automática use os itens em estoque.\n\nAs configurações de estoque prevalecem sobre a prioridade dos baús: um baú que precisa de estoque criará um trabalho de reabastecimento a partir de qualquer baú do vilarejo, de qualquer prioridade.
+carpenterstitle=Carpinteiros
+carpentersbody=Carpinteiros são trabalhadores especialistas em fabricação.\n\nEles são os únicos aldeões capazes de usar a Bancada de Carpintaria para fabricação automatizada.\n\nPara aproveitá-los ao máximo, vale a pena aprender como funcionam os Vínculos de Armazenamento das Estações de Trabalho e os Quadros de Tarefas de Fabricação.
+workstationlinkstitle=Abastecendo uma Oficina
+workstationlinksbody=Estações de trabalho automatizadas não usam diretamente os itens dos baús do vilarejo para fabricar. Em vez disso, elas pegam os ingredientes do Armazenamento de Entrada e colocam os produtos no Armazenamento de Saída.\n\nUse a interface da estação para vincular recipientes de entrada e de saída se quiser usar aldeões para automatizar a fabricação.\n\nBaús de entrada não precisam ser configurados como baús do vilarejo, mas isso é útil porque as configurações de Estoque podem manter abastecidos os ingredientes usados com frequência.
+craftingtaskstitle=Tarefas de Fabricação
+craftingtasksbody=[item=craftingtaskboard] Quadros de Tarefas de Fabricação permitem dizer aos seus aldeões o que uma estação de trabalho deve produzir.\n\nVocê pode mudar a ordem das tarefas, pausá-las, retomá-las ou removê-las sempre que suas necessidades de produção mudarem.\n\nSe uma tarefa não puder continuar, o Quadro informará o que a está impedindo, como ingredientes faltando ou falta de lugar para colocar o resultado.\n\nTarefas não concluídas são executadas uma por vez até a última e depois voltam para a primeira. Tarefas prioritárias são executadas repetidamente até serem concluídas, antes que as tarefas comuns continuem.
+craftingautostocktitle=Deixe Que Eles Busquem
+craftingautostockbody=Você não precisa manter cada oficina abastecida manualmente.\n\nQuando o Transporte Automático está ativado, uma estação de trabalho pode solicitar os ingredientes faltantes ao restante do armazenamento do vilarejo. Os aldeões levarão esses ingredientes ao Armazenamento de Entrada vinculado quando uma tarefa precisar deles.\n\nEsta é uma solução temporária, pois pode causar muitas viagens de transporte. O ideal é que os ingredientes usados com frequência sejam fornecidos por meios mais eficientes.
+autoforgingtitle=Forja Automática
+autoforgingbody=Para automatizar no Dynamic Settlements a produção de itens em Forjas, como [item=glass] Vidro, [item=ironbar] Lingotes e outros, certifique-se de que haja uma Bigorna de Ferro (ou melhor) perto da Forja. Vincule a Bigorna à Forja pela interface da Bigorna.\n\nAs tarefas de automação da Forja podem então ser configuradas com um [item=craftingtaskboard] Quadro de Tarefas de Fabricação.\n\nComplete esta entrada automatizando qualquer item em uma forja vinculada a uma bigorna.
+windmillstitle=Moinhos de Vento
+windmillsbody=Moinhos de vento põem o vento para trabalhar, moendo e triturando. O [item=grainmill] Moinho comum só mói colheitas, mas os <millicon> Moinhos Trituradores, mais fortes, também trituram minérios e moem barras de metal.\n\nO coração de todo moinho são suas <gearicon> Engrenagens Trituradoras. Coza um [item=unfiredcrushinggearmold] Molde de Engrenagem Trituradora como os outros moldes de argila e depois funda engrenagens a partir de barras ou minério em uma Forja. A engrenagem deve ser feita de um metal mais duro que os minérios que tritura, então cada novo metal que você alcança permite que o moinho lide com materiais mais resistentes.\n\nUm moinho pode ser construído do zero em uma Bigorna, usando suas engrenagens e <plateicon> placas. Você também pode melhorar um moinho no lugar onde ele está: abra-o e use o botão de melhoria, pagando as engrenagens e placas do próximo nível. As engrenagens e placas antigas são devolvidas a você. Cada moinho continua fazendo tudo o que os moinhos inferiores fazem.\n\nComplete esta entrada construindo qualquer Moinho Triturador ou melhorando um moinho até ele.
+orecrushingtitle=Aproveitando Melhor o Minério
+orecrushingbody=Uma Forja precisa de 4 <oreicon> minérios para fundir uma única barra. Com um Moinho Triturador, você pode obter muito mais de cada minério que extrai.\n\nTriture minério em um moinho para transformá-lo em <crushedicon> Minério Triturado. São necessários apenas 2 Minérios Triturados para fundir uma barra, o que dobra sua produção. Minérios mais duros precisam de moinhos com engrenagens mais fortes: passe o cursor sobre um moinho no inventário para ver o que ele consegue triturar. Você também pode usar o guia de produção.\n\nVá um passo além refinando o Minério Triturado em uma Mesa de Alquimia. Um único <refinedicon> Minério Triturado Refinado funde uma barra inteira, quatro vezes o que o minério bruto rende.\n\nFunda barras a partir de minério triturado ou refinado em uma Forja com um [item=ingotmold] Molde de Lingote, assim como o minério comum.\n\nComplete esta entrada refinando um pouco de Minério Triturado.
+reinforcingtitle=Reforçando Construções
+reinforcingbody=O clima desgasta até o vilarejo mais robusto, mas seus Construtores podem fazer suas construções durarem mais com <pasteicon> Pasta de Reforço.\n\nA pasta é misturada em uma Mesa de Alquimia a partir de <cropicon> colheitas moídas e <metalicon> metais moídos, ambos feitos em moinhos. Cada pasta eleva um bloco em um nível de resistência ao clima: a Pasta I leva um bloco do nível 0 ao nível 1, a Pasta II leva do nível 1 ao nível 2, e assim por diante até o nível 4, que é imune ao clima.\n\nMarque uma área com a zona Reforçar Construções nas zonas de trabalho do seu vilarejo e mantenha pasta no armazenamento do vilarejo. Os Construtores a aplicarão nas paredes, pisos e outros blocos lá dentro. Certifique-se de que a área cubra apenas o que você quer melhorar. Uma área sobre uma parede reforçará a parede. Uma área sobre uma casa também reforçará tudo o que estiver dentro dela. Você pode escolher se uma zona reforça cada bloco uma única vez ou continua até que tudo alcance o nível máximo.\n\nBlocos reforçados mantêm o nível extra quando são quebrados e colocados novamente. Confira o nível de um bloco com a [item=inspectionglass] Lente de Inspeção.\n\nComplete esta entrada fazendo um Construtor reforçar um bloco.
+automatedmetalworkingtitle=Uma Ferraria Automatizada
+automatedmetalworkingbody=A metalurgia pode ser automatizada como qualquer outra fabricação do vilarejo.\n\nFerreiros podem operar Bigornas, processar materiais em Forjas e realizar Receitas que Requerem Forja por meio de estações de trabalho vinculadas.\n\nAs mesmas regras continuam valendo: uma Receita que Requer Forja precisa de uma Forja vinculada adequada, e essa Forja precisa de Carvão suficiente para fornecer o calor.
+charcoalautomationtitle=Produção de Carvão
+charcoalautomationbody=O processo da Cova de Carvão que você aprendeu antes pode, com o tempo, ser entregue aos seus aldeões.\n\nCrie uma Zona de Covas de Carvão, e os trabalhadores poderão preparar covas dentro dela, trazer Troncos, cobri-los com Terra, acendê-los e recolher o Carvão quando estiver pronto.\n\nVocê pode mandar a zona manter uma quantidade desejada de Carvão ou deixá-la produzir continuamente.
+clayautomationtitle=Queima de Argila
+clayautomationbody=Aldeões podem automatizar as Covas de Queima de Argila.\n\nCrie uma Zona de Queima de Argila, e seus trabalhadores poderão trazer os itens crus e os Troncos, carregar as covas, acendê-las e recolher os produtos finais quando a queima terminar.\n\nCada tipo de item cozido pode ter sua própria quantidade desejada em estoque ou ser configurado para continuar sendo produzido sem limite.
+fishingareastitle=Onde Lançar a Linha
+fishingareasbody=Você pode deixar seus Pescadores pescarem onde quiserem, mas também pode criar Áreas de Pesca para controlar exatamente onde eles podem trabalhar.\n\nIsso permite que vilarejos que abrangem vários biomas atribuam Pescadores a biomas específicos e otimizem quais peixes são capturados.\n\nVocê pode até criar Áreas de Pesca dentro de cavernas para capturar peixes exclusivos delas.
+settlementdefencetitle=Paredes Não São Invencíveis
+settlementdefencebody=Uma cerca é útil, mas não é uma parede invisível.\n\nZumbis podem atacar portas, cercas e outras barreiras quando essas estruturas estão entre eles e algo que querem alcançar. Alguns inimigos podem até atacar seus animais.\n\nSe quiser que um vilarejo sobreviva a ataques sérios, construa as defesas esperando que os inimigos possam, em algum momento, tentar rompê-las.\n\nDica: fabrique um [item=warningbell] Sino de Alerta para aprender mais sobre defesas e completar esta entrada do Diário.
+warningbellstitle=Soe o Alarme
+warningbellsbody=[item=warningbell] Sinos de Alerta podem ajudar os Guardas a responder aos ataques antes que suas paredes já tenham caído.\n\nVocê pode colocar Sinos em cercas ou na parede imediatamente ao lado de uma porta. Se houver um ataque a essa porta, ou a qualquer cerca conectada a até 50 cercas de distância do Sino, um aviso prioritário soará e alertará os Guardas do seu vilarejo. Eles abandonarão outras tarefas e correrão para defender a estrutura atacada. Uma barreira que já foi rompida é tratada como uma ameaça ainda mais urgente.
+guarddutytitle=A noite chega, e agora começa a minha vigia
+guarddutybody=Criaturas hostis podem atacar seu vilarejo durante a noite. Zumbis podem, por exemplo, detectar e atacar animais da fazenda e romper cercas.\n\nGuardas podem ser designados para o Turno do Dia ou o Turno da Noite.\n\nGuardas da Noite patrulham enquanto a maioria dos aldeões dorme, e dormem durante o dia. Guardas do Dia seguem a rotina oposta.\n\nSeja qual for o turno escolhido, os Guardas ainda precisam de tempo para comer, relaxar e dormir. Um Guarda que nunca descansa direito acabará pagando por isso.
+guardfatiguetitle=Deixe-os Descansar
+guardfatiguebody=Ser arrancado da cama repetidas vezes para lutar é exaustivo.\n\nQuando o sono programado de um Guarda é interrompido por combate, ele acumula Fadiga. Guardas cansados se movem mais devagar, lutam pior e se ferem com mais facilidade. Se a situação ficar grave o bastante, eles podem se tornar completamente incapazes de continuar lutando.\n\nCada dia de sono adequado reduzirá o nível de Fadiga deles.
+malignancetitle=Enxergando o Perigo
+malignancebody=Os Óculos da Malignidade permitem ver algo que normalmente fica oculto: os lugares onde criaturas hostis podem surgir.\n\nUse-os enquanto inspeciona seu vilarejo para encontrar cômodos inseguros, cantos escuros, trechos de caverna ou outros lugares onde inimigos possam aparecer.\n\nSe algo continua surgindo onde você não espera, os Óculos são um bom ponto de partida para procurar o problema.
+sleepingtitle=O Vilarejo Nunca Dorme
+sleepingbody=No Dynamic Settlements, dormir não congela simplesmente o mundo até de manhã.\n\nVocê não pode dormir durante o dia e, ao dormir à noite, o mundo continua avançando enquanto você descansa.\n\nIsso significa que eventos importantes podem acontecer enquanto você dorme. Seu vilarejo pode ser atacado, seus animais podem ser abatidos, e você pode encontrar um vilarejo bem diferente pela manhã.\n\nConfira as configurações de sono do seu vilarejo para saber mais.
+sleepalarmstitle=Me Acorde Se Algo Acontecer
+sleepalarmsbody=As Configurações de Sono do vilarejo permitem decidir o que é importante o bastante para acordar você.\n\nVocê pode pedir para ser acordado quando uma Invasão começar, quando zumbis começarem a atacar as barreiras do seu vilarejo ou apenas quando essas barreiras forem de fato rompidas.\n\nQuando possível, seus Guardas se encarregarão de dar o alarme. Se tiver total confiança neles, você pode pedir que o deixem em paz e lidem sozinhos com aqueles saqueadores irritantes.
+cavesettlementstitle=Expandindo para o Subterrâneo
+cavesettlementsbody=Seu vilarejo não precisa parar na superfície.\n\nUma caverna diretamente abaixo do seu vilarejo pode se tornar outro nível dele. Para conectar os dois, atribua uma ou mais Escadas de Caverna como rotas de acesso do vilarejo.\n\nOs aldeões só usarão as Escadas de Caverna que você aprovar, o que lhe dá controle sobre por onde eles viajam entre os níveis.\n\nUm vilarejo pode ficar inteiramente na superfície, inteiramente em uma caverna ou nos dois níveis.\n\nZonas de trabalho podem ser atribuídas de forma independente em cada nível. Aldeões podem ter cama em qualquer um dos níveis, e Guardas podem ser designados para patrulhar qualquer um deles.
+caveresidentstitle=Morando no Subterrâneo
+caveresidentsbody=Aldeões podem morar no subterrâneo tão bem quanto na superfície.\n\nCamas colocadas em cômodos adequados da caverna podem ser atribuídas normalmente. Os aldeões também podem ter preferência entre morar na Superfície ou no Subterrâneo. Morar em um nível diferente não é diretamente prejudicial, mas eles recebem um bônus de felicidade quando podem morar onde preferem.\n\nTenha cuidado para não deixar aldeões presos em cavernas sem comida e sem acesso à superfície; eles não durarão muito nessas condições.
+caveinfrastructuretitle=Um Vilarejo, Dois Níveis
+caveinfrastructurebody=A superfície e a caverna pertencem ao mesmo vilarejo, mas muitas coisas são configuradas separadamente em cada nível.\n\nArmazenamento, Estações de Trabalho, zonas de trabalho, zonas de restrição e Áreas de Pesca podem ser atribuídos no subterrâneo sem interferir em suas versões da superfície.\n\nSeu vilarejo ainda compartilha seus habitantes e recursos gerais, mas cada nível pode ter seu próprio layout e propósito.
+crosslevellogisticstitle=Sobe Escada, Desce Escada
+crosslevellogisticsbody=Quando seus níveis estiverem conectados, os aldeões poderão trabalhar em ambos.\n\nEles podem transportar itens entre o Armazenamento da Superfície e o da Caverna, ir até Estações de Trabalho em outro nível e realizar muitos trabalhos comuns de produção onde quer que sejam necessários.\n\nA rota ainda importa. Se você desativar ou remover a Escada de que eles precisam, o trabalhador ou os recursos do outro lado podem ficar inacessíveis.
+crosslevelcommandstitle=Ordens por Todo o Vilarejo
+crosslevelcommandsbody=Níveis de vilarejo conectados também funcionam com comandos diretos aos aldeões.\n\nOs aldeões podem viajar entre a superfície e a caverna ao seguir você, ao ir para uma posição de Guarda, ao responder a ordens de combate ou ao viajar como parte do seu Grupo de Aventura.\n\nAssim como nos trabalhos normais, eles ainda precisam de pelo menos uma escada atribuída e disponível entre os níveis.
+caveguardstitle=Vigiando Lá Embaixo
+caveguardsbody=Um Guarda não precisa patrulhar o mesmo nível em que dorme.\n\nVocê pode designar Guardas para proteger a parte da Superfície ou a parte Subterrânea do seu vilarejo. O nível designado é independente de eles trabalharem no Turno do Dia ou no Turno da Noite.\n\nUse as duas configurações em conjunto se quiser proteção confiável em um grande vilarejo de vários níveis.
+undergroundthreatstitle=A Ameaça Vem Atrás
+undergroundthreatsbody=Mudar-se para o subterrâneo não torna seu vilarejo intocável.\n\nZumbis e outros inimigos terrestres adequados podem detectar alvos através dos níveis conectados do vilarejo e usar suas escadas para persegui-los em qualquer direção.\n\nCuidado: criaturas hostis podem usar qualquer escada, seja ela designada como escada do vilarejo ou não. Elas não ligam para as suas regras.
+multilevelraidstitle=Invasões no Subsolo
+multilevelraidsbody=Saqueadores veem a superfície e o subterrâneo do seu vilarejo como partes do mesmo alvo.\n\nUma Invasão pode ameaçar os dois níveis e dividir suas forças conforme a distribuição da sua riqueza.\n\nSe os saqueadores virem alvos tentadores no subterrâneo, eles podem cavar até a caverna e atacar por baixo, então garanta que todo nível importante tenha defesas adequadas.
+
+winteriscomingtitle=O Inverno Está Chegando
+winteriscomingbody=Você ergueu um vilarejo. Isso significa pessoas, sons, cheiros. Tudo isso atrairá a atenção de zumbis de todo o perímetro do vilarejo. Quanto maior a área do vilarejo, mais ele os atrairá.\n\nZumbis que vagarem perto do seu vilarejo ficarão tentados a olhar lá dentro. E, se sentirem cheiro de humanos por perto, mesmo atrás de paredes, vão persegui-los e tentar alcançá-los atravessando portas ou portões, se necessário. Talvez seja hora de contratar alguns guardas ou melhorar suas defesas.
+starvationtitle=Aldeões Famintos
+starvationbody=Aldeões precisam de um suprimento constante de comida. Se a Fome de um aldeão chegar a zero, ele começará a sofrer dano por inanição e não poderá recuperar vida até comer novamente. Se a inanição continuar, ele acabará desmaiando e ficará caído, precisando ser revivido como qualquer outro aldeão caído.\n\nUm aldeão preso no subterrâneo corre um perigo ainda maior. Se não tiver comida acessível nem uma rota do vilarejo utilizável de volta à superfície, ele cairá imediatamente quando a Fome chegar a zero. Mantenha os moradores das cavernas abastecidos ou garanta que eles tenham um caminho funcional de volta à superfície.
+interfacecontrolstitle=Atalhos de Interface
+interfacecontrolsbody=O Dynamic Settlements adiciona alguns atalhos de interface para facilitar a vida.\n\nSegure Ctrl e use a roda do mouse para mudar o zoom da tela. Ctrl com Numpad + ou Numpad - muda a escala da interface.\n\nE você pode apertar Pause no teclado para pausar o jogo no modo de um jogador.\n\nSe esses controles entrarem em conflito com outro mod ou com a configuração que você prefere, eles podem ser desativados nas configurações do Dynamic Settlements.
+
+[enchantment]
+dsunbreaking=[Inquebrável]
+
+[ui]
+dsmoddedweathertitle=Desgaste Climático de Peças de Outros Mods
+dsmoddedweatherhelp=Objetos e pisos adicionados por outros mods. O modo automático usa as regras do Dynamic Settlements, a receita da peça ou um material presente no nome. As mudanças têm efeito imediato para todos e são mantidas em todos os mundos desta instalação.
+dsmoddedweathersearch=Buscar nome ou mod
+dsmoddedweathershowall=Mostrar peças que não são de construção
+dsmoddedweathernomods=Nenhum outro mod adiciona objetos ou pisos posicionáveis.
+dsmoddedweathernomatch=Nada corresponde à busca.
+dsmoddedweatherdetail=<mod> - <source>
+dsmoddedweathersourcelaststation=Último nível da sua linha de estações
+dsmoddedweathersourcerules=Identificado pelas regras do Dynamic Settlements
+dsmoddedweathersourcerecipe=Deduzido pela receita
+dsmoddedweathersourcewall=Igual à sua parede
+dsmoddedweathersourcefence=Igual à sua cerca
+dsmoddedweathersourcename=Deduzido pelo nome
+dsmoddedweathersourceunknown=Nenhum material conhecido na receita ou no nome
+dsmoddedweathersourcenotbuilding=Não é uma peça de construção
+dsmoddedweathersourceowner=Definido pelo dono do servidor
+dsmoddedweatherauto=Automático (<tier>)
+dsmoddedweathernone=Nunca se desgasta
+dsmoddedweathertier0=0 - Madeira
+dsmoddedweathertier1=1 - Alvenaria da superfície
+dsmoddedweathertier2=2 - Reforçado
+dsmoddedweathertier3=3 - Pedra avançada
+dsmoddedweathertier4=4 - Fim de jogo (imune)

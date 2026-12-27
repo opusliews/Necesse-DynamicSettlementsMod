@@ -97,3 +97,4 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
 
 1.1.14:
  - Fixed bug with restriction zones not saving correctly
+ - Added portuguese language file

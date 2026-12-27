@@ -50,8 +50,8 @@ carpentertalk4=A proper workshop keeps a settlement running
 carpentertalk5=Planks, beams and benches are my specialty
 
 [settlement]
-buildertip=test string
-carpentertip=Carpenters can handle crafting tasks at the carpentry bench
+buildertip=Builders will construct buildings from your blueprints and repair damaged objects in your settlement.\n\nUse a Job Request Bulletin to hire more builders.
+carpentertip=Carpenters can handle crafting tasks at the carpentry bench\n\nUse a Job Request Bulletin to hire more carpenters.
 strandedfromsurface=I cannot reach my bed on the surface
 strandedfromcave=I cannot reach my bed underground
 surfacelevelpreference=I enjoy living on the surface
