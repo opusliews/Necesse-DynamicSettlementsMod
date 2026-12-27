@@ -894,6 +894,8 @@ public final class SettlementCrossLevelJobSystem {
 				if (Logging.logEnabled) Logging.logMessage("[CrossLevelJobs] Ignoring remote jobsLayer entry with mismatched level settler=" + human.getUniqueID() + " expected=" + remoteIdentifier + " job=" + job.getStringID() + " actual=" + (job.getLevel() == null ? "null" : job.getLevel().getIdentifier()));
 				continue;
 			}
+			// Jobs such as repair and construction are only registered for some settlers (builders).
+			if (handler.getJobHandler(job.getID()) == null) continue;
 			if (!worker.allowsFindingJobType(job.jobType)) {
 				if (Logging.logEnabled) Logging.logMessage("[CrossLevelJobs] Remote jobsLayer candidate rejected because worker does not allow job type settler=" + human.getUniqueID() + " level=" + remoteType + " job=" + job.getStringID() + " tile=" + job.getTileX() + "," + job.getTileY() + " type=" + job.jobType.getStringID());
 				continue;

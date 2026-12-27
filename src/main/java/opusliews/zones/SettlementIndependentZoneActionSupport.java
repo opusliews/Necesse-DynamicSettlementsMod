@@ -82,7 +82,15 @@ public final class SettlementIndependentZoneActionSupport {
 		return true;
 	}
 
-	public static boolean handleCloneRestrict(PacketReader reader, ServerSettlementData data, ServerClient client) {
+	/**
+	 * Returning false lets the vanilla handler read the same packet, so the original reader must not be advanced.
+	 */
+	private static PacketReader copyReader(PacketReader original) {
+		return new PacketReader(original);
+	}
+
+	public static boolean handleCloneRestrict(PacketReader original, ServerSettlementData data, ServerClient client) {
+		PacketReader reader = copyReader(original);
 		int uniqueID = reader.getNextInt();
 		LevelIdentifier owner = SettlementIndependentZoneSystem.getRestrictZoneLevel(data, uniqueID);
 		if (owner == null) return false;
@@ -91,7 +99,8 @@ public final class SettlementIndependentZoneActionSupport {
 		return true;
 	}
 
-	public static boolean handleChangeRestrict(PacketReader reader, ServerSettlementData data, ServerClient client) {
+	public static boolean handleChangeRestrict(PacketReader original, ServerSettlementData data, ServerClient client) {
+		PacketReader reader = copyReader(original);
 		int uniqueID = reader.getNextInt();
 		LevelIdentifier owner = SettlementIndependentZoneSystem.getRestrictZoneLevel(data, uniqueID);
 		if (owner == null) return false;
@@ -108,7 +117,8 @@ public final class SettlementIndependentZoneActionSupport {
 		return true;
 	}
 
-	public static boolean handleRenameRestrict(PacketReader reader, ServerSettlementData data) {
+	public static boolean handleRenameRestrict(PacketReader original, ServerSettlementData data) {
+		PacketReader reader = copyReader(original);
 		int uniqueID = reader.getNextInt();
 		LevelIdentifier owner = SettlementIndependentZoneSystem.getRestrictZoneLevel(data, uniqueID);
 		if (owner == null || SettlementIndependentZoneSystem.isSurfaceLevel(data, owner)) return false;
@@ -117,7 +127,8 @@ public final class SettlementIndependentZoneActionSupport {
 		return true;
 	}
 
-	public static boolean handleRecolorRestrict(PacketReader reader, ServerSettlementData data) {
+	public static boolean handleRecolorRestrict(PacketReader original, ServerSettlementData data) {
+		PacketReader reader = copyReader(original);
 		int uniqueID = reader.getNextInt();
 		LevelIdentifier owner = SettlementIndependentZoneSystem.getRestrictZoneLevel(data, uniqueID);
 		if (owner == null || SettlementIndependentZoneSystem.isSurfaceLevel(data, owner)) return false;
@@ -126,7 +137,8 @@ public final class SettlementIndependentZoneActionSupport {
 		return true;
 	}
 
-	public static boolean handleDeleteRestrict(PacketReader reader, ServerSettlementData data) {
+	public static boolean handleDeleteRestrict(PacketReader original, ServerSettlementData data) {
+		PacketReader reader = copyReader(original);
 		int uniqueID = reader.getNextInt();
 		LevelIdentifier owner = SettlementIndependentZoneSystem.getRestrictZoneLevel(data, uniqueID);
 		if (owner == null || SettlementIndependentZoneSystem.isSurfaceLevel(data, owner)) return false;

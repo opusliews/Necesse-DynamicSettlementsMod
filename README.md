@@ -94,3 +94,6 @@ Vanilla settlement workstation automation is disabled for Mana Forges; instead, 
  - Updated to Necesse 1.4.1
 
 1.1.13: Added filters to firing areas to set log types
+
+1.1.14:
+ - Fixed bug with restriction zones not saving correctly

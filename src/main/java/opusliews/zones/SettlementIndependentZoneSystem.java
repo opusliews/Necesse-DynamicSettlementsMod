@@ -326,10 +326,17 @@ public final class SettlementIndependentZoneSystem {
 
 	public static boolean isTileInRestriction(ServerSettlementData settlement, int uniqueID, LevelIdentifier levelIdentifier, int tileX, int tileY) {
 		if (uniqueID == 0) return true;
-		LevelIdentifier owner = getRestrictZoneLevel(settlement, uniqueID);
-		if (owner == null || levelIdentifier == null || !owner.equals(levelIdentifier)) return false;
-		RestrictZone zone = getRestrictZone(settlement, uniqueID);
-		return zone != null && zone.containsTile(tileX, tileY);
+		if (settlement == null || levelIdentifier == null) return false;
+		RestrictZone surface = settlement.getRestrictZone(uniqueID);
+		if (surface != null) return isSurfaceLevel(settlement, levelIdentifier) && surface.containsTile(tileX, tileY);
+		SettlementIndependentZonesLevelData data = getData(settlement, false);
+		return data != null && data.isTileInRestrict(settlement, uniqueID, levelIdentifier, tileX, tileY);
+	}
+
+	public static boolean isCustomRestrictZone(ServerSettlementData settlement, int uniqueID) {
+		if (settlement == null || uniqueID == 0) return false;
+		SettlementIndependentZonesLevelData data = getData(settlement, false);
+		return data != null && data.hasRestrict(settlement.uniqueID, uniqueID);
 	}
 
 	private static boolean containsRestrictName(List<RestrictZone> zones, String name) {

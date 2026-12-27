@@ -5,6 +5,7 @@ import necesse.entity.mobs.friendly.human.HumanMob;
 import necesse.level.maps.levelData.settlementData.LevelSettler;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.ZoneTester;
+import necesse.level.maps.levelData.settlementData.settler.SettlerMob;
 import opusliews.fishing.FishingAreaLevelData;
 import opusliews.zones.SettlementIndependentZoneSystem;
 
@@ -22,6 +23,18 @@ public final class SettlementLevelZoneSystem {
 		if (domain == null || !domain.containsLevel(human.getLevel().getIdentifier())) return null;
 		LevelIdentifier currentLevel = human.getLevel().getIdentifier();
 		return (tileX, tileY) -> isTileAllowed(levelSettler, domain, currentLevel, tileX, tileY);
+	}
+
+	/**
+	 * Vanilla wandering and target finding only know zones in the vanilla list. Returns null when vanilla can handle the zone.
+	 */
+	public static ZoneTester getCustomRestrictZoneTester(LevelSettler settler) {
+		if (settler == null || !SettlementIndependentZoneSystem.isCustomRestrictZone(settler.data, settler.restrictZoneUniqueID)) return null;
+		SettlerMob settlerMob = settler.getMob();
+		if (settlerMob == null || settlerMob.getMob() == null || settlerMob.getMob().getLevel() == null) return null;
+		LevelIdentifier currentLevel = settlerMob.getMob().getLevel().getIdentifier();
+		int restrictUniqueID = settler.restrictZoneUniqueID;
+		return (tileX, tileY) -> isTileInRestrictZone(settler.data, currentLevel, restrictUniqueID, tileX, tileY);
 	}
 
 	public static SettlementRouteRestriction getRouteRestriction(HumanMob human) {

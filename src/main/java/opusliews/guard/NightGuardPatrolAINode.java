@@ -15,6 +15,7 @@ import necesse.level.maps.Level;
 import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import necesse.level.maps.levelData.settlementData.ZoneTester;
 
+import opusliews.multilevelsettlement.SettlementLevelZoneSystem;
 import opusliews.jobs.SettlerWorkBreaks;
 
 public class NightGuardPatrolAINode extends MoveTaskAINode {
@@ -127,6 +128,11 @@ public class NightGuardPatrolAINode extends MoveTaskAINode {
 		});
 	}
 
+	private ZoneTester getPatrolZoneTester(GuardHumanMob guard) {
+		ZoneTester levelAware = SettlementLevelZoneSystem.getCurrentLevelJobRestriction(guard);
+		return levelAware != null ? levelAware : guard.levelSettler.isTileInSettlementBoundsAndRestrictZoneTester();
+	}
+
 	private Point findPatrolTarget(GuardHumanMob guard) {
 		ServerSettlementData settlement = guard.getSettlerSettlementServerData();
 		if (settlement == null || guard.levelSettler == null) {
@@ -138,7 +144,7 @@ public class NightGuardPatrolAINode extends MoveTaskAINode {
 			return null;
 		}
 
-		ZoneTester zoneTester = guard.levelSettler.isTileInSettlementBoundsAndRestrictZoneTester();
+		ZoneTester zoneTester = getPatrolZoneTester(guard);
 		Level level = guard.getLevel();
 		Point best = null;
 		int bestSpacing = -1;
@@ -193,7 +199,7 @@ public class NightGuardPatrolAINode extends MoveTaskAINode {
 		}
 
 		Level level = guard.getLevel();
-		ZoneTester zoneTester = guard.levelSettler.isTileInSettlementBoundsAndRestrictZoneTester();
+		ZoneTester zoneTester = getPatrolZoneTester(guard);
 		return zoneTester.containsTile(target.x, target.y)
 				&& (level.isCave || level.isOutside(target.x, target.y))
 				&& !level.isSolidTile(target.x, target.y)

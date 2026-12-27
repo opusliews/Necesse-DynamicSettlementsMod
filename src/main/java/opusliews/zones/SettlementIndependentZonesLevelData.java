@@ -5,6 +5,8 @@ import necesse.engine.save.SaveData;
 import necesse.engine.util.LevelIdentifier;
 import necesse.level.maps.Level;
 import necesse.level.maps.levelData.LevelData;
+import necesse.level.maps.levelData.settlementData.RestrictZone;
+import necesse.level.maps.levelData.settlementData.ServerSettlementData;
 import opusliews.logging.Logging;
 
 import java.util.ArrayList;
@@ -46,6 +48,36 @@ public class SettlementIndependentZonesLevelData extends LevelData {
 			if (entry.settlementUniqueID == settlementUniqueID && entry.uniqueID == uniqueID) return entry.copy();
 		}
 		return null;
+	}
+
+	public synchronized boolean hasRestrict(int settlementUniqueID, int uniqueID) {
+		for (RestrictEntry entry : restrictEntries) {
+			if (entry.settlementUniqueID == settlementUniqueID && entry.uniqueID == uniqueID) return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Tile checks run many times per job search, so the parsed zone is kept on the entry.
+	 * Every edit replaces the entry through putRestrict, which drops the cached zone.
+	 */
+	public synchronized boolean isTileInRestrict(ServerSettlementData settlement, int uniqueID, LevelIdentifier levelIdentifier, int tileX, int tileY) {
+		for (RestrictEntry entry : restrictEntries) {
+			if (entry.settlementUniqueID != settlement.uniqueID || entry.uniqueID != uniqueID) continue;
+			if (!entry.levelIdentifier.equals(levelIdentifier)) return false;
+			if (entry.parsedFor != settlement) {
+				entry.parsedFor = settlement;
+				entry.parsedZone = null;
+				try {
+					entry.parsedZone = new RestrictZone(settlement, entry.index, new LoadData(entry.saveScript), 0, 0);
+				}
+				catch (RuntimeException error) {
+					if (Logging.logEnabled) Logging.logMessage("[IndependentZones] Failed loading restriction uniqueID=" + uniqueID + " error=" + error.getMessage());
+				}
+			}
+			return entry.parsedZone != null && entry.parsedZone.containsTile(tileX, tileY);
+		}
+		return false;
 	}
 
 	public synchronized List<RestrictEntry> getRestricts(int settlementUniqueID) {
@@ -158,6 +190,8 @@ public class SettlementIndependentZonesLevelData extends LevelData {
 		public final int uniqueID;
 		public final int index;
 		public final String saveScript;
+		private ServerSettlementData parsedFor;
+		private RestrictZone parsedZone;
 
 		public RestrictEntry(int settlementUniqueID, LevelIdentifier levelIdentifier, int uniqueID, int index, String saveScript) {
 			this.settlementUniqueID = settlementUniqueID;
